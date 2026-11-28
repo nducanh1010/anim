@@ -61,6 +61,15 @@ Hệ màu của dự án sử dụng không gian màu OKLCH để giữ độ s�
 *   **Warm Paper Background** (oklch(98.5% 0.010 80) / `#faf7f2`): Màu nền chính mô phỏng chất liệu giấy in tự nhiên.
 *   **Warm Ink** (oklch(22% 0.014 80) / `#35322f`): Màu chữ nội dung chính, tạo độ tương phản dịu nhẹ hơn màu đen thuần.
 
+### OLED Dark Mode Palette (Fumadocs / Vercel Minimalist Tokens)
+Toàn bộ các biến màu giao diện trong Night Mode (`.dark`) được thay thế trực tiếp bằng bộ màu OLED tối giản:
+*   `--color-fd-background: #000;` $\to$ `--surface-0`, `--background` (Nền OLED đen thuần túy)
+*   `--color-fd-card: #0a0a0a;` $\to$ `--surface-1`, `--card`, `--sidebar` (Thân cửa sổ và card frosted glass)
+*   `--color-fd-popover: #0a0a0a;` $\to$ `--surface-2`, `--popover` (Menu thả và popover dropdown)
+*   `--color-fd-border: #ffffff24;` $\to$ `--rule`, `--border`, `--input` (Viền kính trắng mờ bán trong suốt 14% alpha)
+*   `--color-fd-accent: #ffffff12;` $\to$ `--accent`, `--accent-soft`, `--muted` (Hiệu ứng hover, active glass overlay 7% alpha)
+*   `--ink-strong` / `--foreground`: `#fafafa` (Chữ trắng tương phản chuẩn WCAG AAA trên nền OLED đen)
+
 ### Named Rules
 **The 10% Accent Rule.** Màu nhấn Teal chỉ được phép chiếm tối đa 10% diện tích màn hình ở bất kỳ giao diện nào. Màu nhấn càng ít xuất hiện thì giá trị định hướng hành động càng cao.
 

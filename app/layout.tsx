@@ -6,6 +6,11 @@ import Header from "@/components/header";
 import { SkipLink } from "@/components/skip-link";
 import Footer from "@/components/footer";
 import Hello from "@/components/hello";
+import { Geist } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+
 
 // Local script font for the handwritten signature role.
 // System fonts cover display, body, and mono. This is intentional: it
@@ -42,13 +47,13 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <ViewTransitions>
-      <html lang="en" className={dnCursive.variable} suppressHydrationWarning>
+      <html lang="en" className={cn("font-sans", dnCursive.variable, geist.variable)} suppressHydrationWarning>
         <head>
           <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         </head>
         <body className="bg-surface-0 text-ink font-body antialiased">
-          <SkipLink />
-          <Hello />
+          {/* <SkipLink /> */}
+          {/* <Hello /> */}
           <Header />
           <main
             id="main"

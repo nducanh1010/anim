@@ -23,7 +23,7 @@ export function DesktopContainer({ posts }: DesktopContainerProps) {
     <WindowProvider>
       <div
         ref={containerRef}
-        className="fixed inset-0 z-40 w-screen h-dvh overflow-hidden bg-surface-0"
+        className="fixed inset-0 z-40 w-screen h-dvh overflow-hidden bg-surface-0 dark:bg-black"
       >
         <DesktopCanvas>
           {/* Main Application Windows */}

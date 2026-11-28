@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useWindowManager } from '@/lib/os/window-context';
 import { WindowId } from '@/lib/os/types';
-import { ThemeToggle } from '@/components/theme-toggle';
+import SwitchButton from '@/components/kokonutui/switch-button';
 
 export function TopMenuBar() {
   const { windows, activeWindowId, toggleWindow, openWindow } = useWindowManager();
@@ -85,7 +85,7 @@ export function TopMenuBar() {
                 exit={{ opacity: 0, scale: 0.95, y: -4 }}
                 transition={{ duration: 0.14, ease: [0.23, 1, 0.32, 1] }}
                 style={{ transformOrigin: 'top left' }}
-                className="absolute top-8 left-0 w-48 py-1.5 rounded-xl bg-surface-0/90 dark:bg-palette-ink-9/90 backdrop-blur-2xl border border-rule/60 dark:border-white/10 shadow-2xl z-[110] text-xs font-mono"
+                className="absolute top-8 left-0 w-48 py-1.5 rounded-xl bg-surface-0/95 dark:bg-[#0a0a0a]/95 backdrop-blur-2xl border border-rule/60 dark:border-white/15 shadow-2xl z-[110] text-xs font-mono"
               >
                 <button
                   onClick={() => {
@@ -187,7 +187,12 @@ export function TopMenuBar() {
 
         <div className="h-3.5 w-px bg-rule/50" />
 
-        <ThemeToggle />
+        {/* Kokonut UI Switch Button (Adapted for macOS Status Bar) */}
+        <SwitchButton
+          size="sm"
+          showLabel={false}
+          className="h-7 w-7 rounded-md"
+        />
       </div>
     </header>
   );

@@ -85,9 +85,9 @@ export function WindowFrame({ id, children, dragConstraintsRef }: WindowFramePro
           }}
           className={`pointer-events-auto flex flex-col rounded-xl overflow-hidden transition-shadow duration-fast ${
             isActive
-              ? 'shadow-[0_24px_64px_-12px_rgba(0,0,0,0.35),0_0_0_1px_rgba(255,255,255,0.12)]'
-              : 'shadow-[0_12px_36px_-8px_rgba(0,0,0,0.2),0_0_0_1px_rgba(255,255,255,0.06)] opacity-95'
-          } bg-surface-0/90 dark:bg-palette-ink-9/90 backdrop-blur-2xl border border-rule/80 dark:border-white/10`}
+              ? 'shadow-[0_24px_64px_-12px_rgba(0,0,0,0.35),0_0_0_1px_rgba(255,255,255,0.12)] dark:shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.14)]'
+              : 'shadow-[0_12px_36px_-8px_rgba(0,0,0,0.2),0_0_0_1px_rgba(255,255,255,0.06)] dark:shadow-[0_12px_36px_-8px_rgba(0,0,0,0.6)] opacity-95'
+          } bg-surface-0/95 dark:bg-[#0a0a0a]/95 backdrop-blur-2xl border border-rule/80 dark:border-white/15`}
         >
           {/* Title Bar (Drag Handle) */}
           <TitleBar
@@ -102,7 +102,7 @@ export function WindowFrame({ id, children, dragConstraintsRef }: WindowFramePro
           />
 
           {/* Window Content Body */}
-          <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 text-ink selection:bg-accent/20">
+          <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 text-ink dark:text-[#e5e5e5] selection:bg-accent/20">
             {children}
           </div>
         </motion.div>
@@ -137,8 +137,8 @@ function TitleBar({
       onDoubleClick={onMaximize}
       className={`h-10 px-3.5 flex items-center justify-between border-b select-none cursor-grab active:cursor-grabbing transition-colors duration-fast ${
         isActive
-          ? 'bg-ink/5 dark:bg-white/5 border-rule/70 dark:border-white/10'
-          : 'bg-transparent border-rule/40 dark:border-white/5'
+          ? 'bg-ink/5 dark:bg-white/5 border-rule/70 dark:border-white/15'
+          : 'bg-transparent border-rule/40 dark:border-white/10'
       }`}
     >
       {/* Left: Traffic Lights (Clean Apple circles, no hover symbols) */}

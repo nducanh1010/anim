@@ -59,6 +59,12 @@
   --tracking-caps: 0.08em;
   --tracking-tight: -0.02em;
 
+    --color-fd-background: #faf7f2;
+  --color-fd-card: #f5f1ea;
+  --color-fd-popover: #faf7f2;
+  --color-fd-border: #00000018;
+  --color-fd-accent: #0000000a;
+
   /* SPACING */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -112,17 +118,35 @@
 
 /* DARK — semantic overrides only. Primitives unchanged. */
 .dark {
-  --surface-0: oklch(16% 0.014 80);
-  --surface-1: oklch(20% 0.014 80);
-  --surface-2: oklch(24% 0.014 80);
-  --ink-strong: oklch(96% 0.010 80);
-  --ink: oklch(88% 0.010 80);
-  --ink-mute: oklch(74% 0.010 80);
-  --ink-faint: oklch(58% 0.010 80);
-  --rule: oklch(35% 0.012 80 / 0.7);
-  --accent: oklch(72% 0.130 195);
-  --accent-soft: oklch(82% 0.080 195);
-  --accent-ink: oklch(14% 0.020 195);
+  --color-fd-background: #000;
+  --color-fd-card: #0a0a0a;
+  --color-fd-popover: #0a0a0a;
+  --color-fd-border: #ffffff24;
+  --color-fd-accent: #ffffff12;
+
+  --surface-0: var(--color-fd-background);
+  --surface-1: var(--color-fd-card);
+  --surface-2: var(--color-fd-popover);
+  --rule: var(--color-fd-border);
+  --accent: var(--color-fd-accent);
+  --accent-soft: var(--color-fd-accent);
+  --accent-ink: #fafafa;
+  --accent-foreground: #fafafa;
+
+  --ink-strong: #fafafa;
+  --ink: #e5e5e5;
+  --ink-mute: #a3a3a3;
+  --ink-faint: #737373;
+}
+
+.dark a {
+  color: var(--accent-foreground, #fafafa);
+}
+.dark a:hover {
+  color: #ffffff;
+}
+.dark .text-accent {
+  color: var(--accent-foreground, #fafafa);
 }
 
 /* =========================================================================
@@ -457,4 +481,85 @@ code:not(pre code) {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--ink-mute);
+}
+
+@layer base {
+  .theme {
+    --font-heading: var(--font-sans);
+    --font-sans: var(--font-sans);
+  }
+  :root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+  }
+  .dark {
+    --background: var(--color-fd-background);
+    --foreground: #fafafa;
+    --card: var(--color-fd-card);
+    --card-foreground: #fafafa;
+    --popover: var(--color-fd-popover);
+    --popover-foreground: #fafafa;
+    --primary: #fafafa;
+    --primary-foreground: #000000;
+    --secondary: var(--color-fd-card);
+    --secondary-foreground: #fafafa;
+    --muted: var(--color-fd-accent);
+    --muted-foreground: #a3a3a3;
+    --accent: var(--color-fd-accent);
+    --accent-foreground: #fafafa;
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: var(--color-fd-border);
+    --input: var(--color-fd-border);
+    --ring: var(--color-fd-border);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: var(--color-fd-card);
+    --sidebar-foreground: #fafafa;
+    --sidebar-primary: #fafafa;
+    --sidebar-primary-foreground: #000000;
+    --sidebar-accent: var(--color-fd-accent);
+    --sidebar-accent-foreground: #fafafa;
+    --sidebar-border: var(--color-fd-border);
+    --sidebar-ring: var(--color-fd-border);
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }

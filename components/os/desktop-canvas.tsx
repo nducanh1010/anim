@@ -51,22 +51,18 @@ export function DesktopCanvas({ children }: DesktopCanvasProps) {
   const canvasRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="relative w-screen h-dvh overflow-hidden select-none bg-surface-0 flex flex-col">
+    <div className="relative w-screen h-dvh overflow-hidden select-none bg-surface-0 dark:bg-black flex flex-col">
       {/* Top Menu Bar */}
       <TopMenuBar />
 
       {/* Studio Wallpaper Ground */}
       <div
         ref={canvasRef}
-        className="relative flex-1 w-full h-[calc(100dvh-2.25rem)] mt-9 overflow-hidden"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 50% 30%, oklch(99% 0.008 80) 0%, oklch(95% 0.012 80) 100%)',
-        }}
+        className="relative flex-1 w-full h-[calc(100dvh-2.25rem)] mt-9 overflow-hidden bg-[radial-gradient(circle_at_50%_30%,oklch(99%_0.008_80)_0%,oklch(95%_0.012_80)_100%)] dark:bg-[radial-gradient(circle_at_50%_25%,#111111_0%,#000000_100%)] dark:bg-black transition-colors duration-300"
       >
         {/* Subtle grid pattern for precision feel */}
         <div
-          className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+          className="absolute inset-0 opacity-[0.03] dark:opacity-[0.08] pointer-events-none"
           style={{
             backgroundImage:
               'linear-gradient(to right, var(--ink) 1px, transparent 1px), linear-gradient(to bottom, var(--ink) 1px, transparent 1px)',

@@ -38,6 +38,44 @@ export default {
         script: ["var(--font-script)", '"DN Cursive"', "cursive"],
       },
       colors: {
+        // Fumadocs / OLED Dark Theme tokens
+        fd: {
+          background: "var(--color-fd-background)",
+          card: "var(--color-fd-card)",
+          popover: "var(--color-fd-popover)",
+          border: "var(--color-fd-border)",
+          accent: "var(--color-fd-accent)",
+        },
+        // shadcn & Kokonut UI tokens
+        border: "var(--border)",
+        input: "var(--input)",
+        ring: "var(--ring)",
+        background: "var(--background)",
+        foreground: "var(--foreground)",
+        primary: {
+          DEFAULT: "var(--primary)",
+          foreground: "var(--primary-foreground)",
+        },
+        secondary: {
+          DEFAULT: "var(--secondary)",
+          foreground: "var(--secondary-foreground)",
+        },
+        destructive: {
+          DEFAULT: "var(--destructive)",
+          foreground: "var(--destructive-foreground)",
+        },
+        muted: {
+          DEFAULT: "var(--muted)",
+          foreground: "var(--muted-foreground)",
+        },
+        popover: {
+          DEFAULT: "var(--popover)",
+          foreground: "var(--popover-foreground)",
+        },
+        card: {
+          DEFAULT: "var(--card)",
+          foreground: "var(--card-foreground)",
+        },
         // semantic — every Tailwind color utility reads from the CSS layer
         surface: {
           0: "var(--surface-0)",

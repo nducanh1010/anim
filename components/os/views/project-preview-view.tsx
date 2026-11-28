@@ -29,7 +29,7 @@ export function ProjectPreviewView({
   return (
     <div className="flex flex-col h-full bg-surface-0 select-none overflow-y-auto">
       {/* Top Preview Media Container */}
-      <div className="relative w-full aspect-video sm:h-64 bg-palette-ink-9/5 dark:bg-white/5 border-b border-rule/50 flex items-center justify-center p-3">
+      <div className="relative w-full aspect-video sm:h-64 bg-ink/5 dark:bg-white/5 border-b border-rule/50 flex items-center justify-center p-3">
         <div className="relative w-full h-full rounded-md overflow-hidden shadow-inner bg-surface-1">
           <Image
             src={image}
