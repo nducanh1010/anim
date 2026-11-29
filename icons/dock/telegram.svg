@@ -1,0 +1,18 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tgBg" x1="32" y1="4" x2="32" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2EB5FA"/>
+      <stop offset="100%" stop-color="#1E96C8"/>
+    </linearGradient>
+    <filter id="tgShadow" x="-2" y="-1" width="68" height="68" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <!-- macOS Big Sur squircle container -->
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#tgBg)" filter="url(#tgShadow)"/>
+  <rect x="4" y="4" width="56" height="56" rx="14" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+  <!-- Official Telegram paper plane -->
+  <g transform="translate(13.5, 13.5) scale(1.54)">
+    <path d="M20.665 3.717L2.935 10.554C1.725 11.04 1.732 11.715 2.713 12.016L7.265 13.436L17.797 6.791C18.295 6.488 18.75 6.651 18.376 6.983L9.843 14.684L9.529 19.376C9.989 19.376 10.192 19.165 10.45 18.916L12.661 16.766L17.26 20.163C18.108 20.63 18.717 20.39 18.928 19.378L21.947 5.15C22.256 3.911 21.474 3.35 20.665 3.717Z" fill="#FFFFFF"/>
+  </g>
+</svg>
