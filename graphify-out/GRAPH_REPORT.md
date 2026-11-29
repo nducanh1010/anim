@@ -1,9 +1,9 @@
 # Graph Report - anim  (2026-11-30)
 
 ## Corpus Check
-- 103 files · ~326,069 words
+- 103 files · ~326,095 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 22 file(s) not represented in the graph (top: .css 5, .avif 5, (none) 4)
+- Unclassified: 23 file(s) not represented in the graph (top: .css 5, .avif 5, (none) 4)
 
 ## Summary
 - 971 nodes · 2101 edges · 53 communities (46 shown, 7 thin omitted)
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8f48104a`
+- Built from commit: `84c75899`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -83,16 +83,16 @@
 10. `handleGo()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `DesktopContainerProps` --references--> `Post`  [EXTRACTED]
+  components/os/desktop-container.tsx → lib/posts.ts
+- `JournalViewProps` --references--> `Post`  [EXTRACTED]
+  components/os/views/journal-view.tsx → lib/posts.ts
 - `DesktopIconProps` --references--> `WindowId`  [EXTRACTED]
   components/os/desktop-icon.tsx → lib/os/types.ts
 - `DockItemProps` --references--> `WindowId`  [EXTRACTED]
   components/os/dock.tsx → lib/os/types.ts
 - `TitleBarProps` --references--> `WindowId`  [EXTRACTED]
   components/os/window-frame.tsx → lib/os/types.ts
-- `WindowFrameProps` --references--> `WindowId`  [EXTRACTED]
-  components/os/window-frame.tsx → lib/os/types.ts
-- `DesktopContainerProps` --references--> `Post`  [EXTRACTED]
-  components/os/desktop-container.tsx → lib/posts.ts
 
 ## Import Cycles
 - None detected.

@@ -247,9 +247,9 @@
     "semantic_hash": ""
   },
   "components/os/views/about-view.tsx": {
-    "mtime": 1795974981.8368514,
-    "seen": 1795975017.519734,
-    "ast_hash": "bd9b6f12525feb34102a74714fdbdad0",
+    "mtime": 1795976614.3124871,
+    "seen": 1795976660.3589234,
+    "ast_hash": "363f9acd4a2c447a671efb5cb89dace3",
     "semantic_hash": ""
   },
   "components/os/views/journal-view.tsx": {

@@ -17,24 +17,24 @@ const TABS: TabItem[] = [
 ];
 
 const CAPABILITIES = [
-  'Anything',
-  'Cross-platform Mini-Apps with ByteDance Lynx (Native Rendering)',
-  'ReactJS & Next.js Web Architecture (SSR, Zustand)',
-  'Enterprise Angular Systems (NgRx, RxJS, PrimeNG)',
-  'Vue 3 & Nuxt Dashboards (Composition API, Vite)',
-  'Realtime Fault & Alert Telemetry (Network Fault Management)',
-  'Telecom Alarms, Group Rules & Automated SMS Dispatch',
-  'Provincial & Regional Drill-down Analytics (Chart.js)',
-  'Shift KPI Dashboards & Automated Ticket Creation Pipelines',
-  'SuperApp WebView Integration & Payment Sheet Safe-Areas',
-  'Mobile Autopay Flows (Mobile Top-up, Electricity & Water Bills)',
-  'Multi-language Localization (i18next, next-intl, @ngx-translate)',
-  'High-throughput Report Generation (Excel & CSV Export)',
-  'High-Performance Build Tooling (Rspack, Vite, Webpack)',
-  'AI-Assisted Development Workflows (Claude Code & Repo Agents)',
-  'Modern CSS, Tailwind & Responsive Mobile Design',
-  'RESTful API Architecture & Complex Data Reconciliation',
-  'CI/CD & Production Pipelines (GitLab CI, Jenkins, Docker)',
+  'Anything frontend',
+  'ByteDance Lynx Mini-Apps (Native rendering instead of DOM)',
+  'Mobile Viewport & Keyboard Physics (Safe-area handling)',
+  'Telecom Fault Management (nFM Infrastructure)',
+  'Realtime Telemetry & Alert Tables (Angular, NgRx, RxJS)',
+  'SMS Dispatch & Escalation Rules (Automated network alerts)',
+  'Provincial & Regional KPI Drill-downs (Chart.js)',
+  'SuperApp WebView Architecture (MyTV OTT checkout)',
+  'Next.js 15 & SSR Applications (App Router, Zustand)',
+  'Enterprise Vue 3 & Nuxt Dashboards (Composition API, Vite)',
+  'Multi-Tenant Admin CMS Systems (Omni-channel portals)',
+  'High-Throughput Data Export (Excel & CSV reconciliation)',
+  'Internationalization (next-intl, @ngx-translate, i18next)',
+  'Design Systems & Tailwind CSS (OLED dark mode contrast)',
+  'Modern Build Tooling (Rspack, Vite, Webpack bundling)',
+  'AI-Assisted Repo Workflows (Claude Code agent rules)',
+  'RESTful Architecture & Data Reconciliation (JSON streams)',
+  'CI/CD & Production Pipelines (GitLab CI, Docker, Jenkins)',
 ];
 
 function CheckmarkBadge() {
@@ -115,14 +115,15 @@ export function AboutView() {
         {/* TAB 1: ABOUT ME */}
         {activeTab === 'about' && (
           <div className="space-y-6 max-w-2xl animate-in fade-in duration-200">
-            {/* Lead Statement */}
-            <p className="text-[14.5px] sm:text-[15.5px] leading-relaxed text-ink-strong dark:text-zinc-100 font-normal tracking-[-0.01em]">
-              Frontend Developer, Cross-Platform Engineer, and UI Specialist based in Hanoi, but
-              honestly, I do way more than that... From high-throughput telecom fault management
-              systems with Angular and RxJS to native cross-platform mini-apps with ByteDance Lynx
-              and responsive Next.js web applications, I bring complex data and user interfaces
-              together into fast, reliable software.
-            </p>
+            {/* Lead Statement — tasteskill plain engineering copy */}
+            <div className="space-y-3">
+              <p className="text-[14.5px] sm:text-[15.5px] leading-relaxed text-ink-strong dark:text-zinc-100 font-normal tracking-[-0.01em]">
+                <strong className="font-semibold text-ink-strong dark:text-white">Frontend Engineer based in Hanoi.</strong> I build production interfaces across three ecosystems: native cross-platform mini-apps with ByteDance Lynx, real-time telecom fault management platforms with Angular &amp; RxJS, and high-performance web products with Next.js and Vue 3.
+              </p>
+              <p className="text-[13.5px] sm:text-[14px] leading-relaxed text-ink-mute dark:text-zinc-400">
+                Focused on viewport physics, clean state architecture, and systems that stay resilient when network connections drop.
+              </p>
+            </div>
 
             {/* Subhead */}
             <div className="pt-2">
@@ -161,17 +162,17 @@ export function AboutView() {
                 </div>
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full shrink-0 w-fit">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Available for opportunities
+                  Open for opportunities
                 </div>
               </div>
 
               {/* Metadata row */}
-              <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-ink-mute dark:text-zinc-400 pt-1">
-                <span>📍 Hanoi, Vietnam</span>
+              <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-ink-mute dark:text-zinc-400 pt-1 font-mono">
+                <span>Hanoi, Vietnam</span>
                 <span>•</span>
-                <span>✉️ ngn.ducanhwork@gmail.com</span>
+                <span>ngn.ducanhwork@gmail.com</span>
                 <span>•</span>
-                <span>📞 0357643988</span>
+                <span>0357643988</span>
               </div>
             </div>
 
@@ -206,31 +207,31 @@ export function AboutView() {
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-1 text-[11px] font-mono text-ink-mute dark:text-zinc-400">
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Angular</span>
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">NgRx</span>
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">RxJS</span>
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">PrimeNG</span>
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Chart.js</span>
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">@ngx-translate</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">Angular</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">NgRx</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">RxJS</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">PrimeNG</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">Chart.js</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">@ngx-translate</span>
                   </div>
                   <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
                     <li>
-                      Built alarm notification configuration, group rules, and dispatch history (SMS alerts to on-duty engineers) with manual dispatch flow.
+                      Architected alarm notification configuration, group rules, and dispatch history (SMS alerts to on-duty engineers) with manual dispatch flow.
                     </li>
                     <li>
-                      Built alarm dashboard with provincial &amp; regional drill-down for telecom connectivity drop monitoring.
+                      Engineered alarm dashboard with provincial &amp; regional drill-down for telecom connectivity drop monitoring.
                     </li>
                     <li>
-                      Built shift dashboard with shift-scoped KPI views and automated ticket creation configuration (alarm &rarr; ticket).
+                      Developed shift dashboard with shift-scoped KPI views and automated ticket creation (turning incoming alarms into actionable tickets).
                     </li>
                     <li>
-                      Built alarm, cell, RRU, site, and hardware report modules with Excel/CSV export and production data reconciliation.
+                      Built alarm, cell, RRU, site, and hardware report modules with high-throughput Excel/CSV export and production data reconciliation.
                     </li>
                     <li>
-                      Contributed to shared realtime alert table and incident ticket monitoring area with severity coloring and live actions.
+                      Contributed to the shared realtime alert table and incident monitoring interface with severity coloring and live comment/edit/ticket actions.
                     </li>
                     <li>
-                      Leveraged AI-assisted development workflow (Claude Code with repo-level agent rules).
+                      Maintained an AI-assisted development workflow with Claude Code and repository-level agent rules.
                     </li>
                   </ul>
                 </div>
@@ -246,21 +247,21 @@ export function AboutView() {
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-1 text-[11px] font-mono text-ink-mute dark:text-zinc-400">
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Lynx (ByteDance)</span>
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">ReactJS</span>
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Next.js</span>
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Zustand</span>
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">i18next / next-intl</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">Lynx (ByteDance)</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">ReactJS</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">Next.js</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">Zustand</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">next-intl</span>
                   </div>
                   <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
                     <li>
-                      Built autopay mini-app with ByteDance Lynx rendering native components instead of the DOM, handling mobile top-up, electricity, and water bill lookup, registration, and confirmation.
+                      Built autopay mini-app with ByteDance Lynx rendering native mobile components instead of the DOM for mobile top-up, electricity, and water bill payment flows.
                     </li>
                     <li>
-                      Handled on-screen keyboard avoidance and device safe areas in payment confirmation sheets for seamless small-screen mobile UX.
+                      Engineered on-screen keyboard avoidance and device safe-area management in payment confirmation sheets for seamless small-screen mobile UX.
                     </li>
                     <li>
-                      Built MyTV subscription landing page with Next.js and Zustand for package catalogue and checkout inside SuperApp WebView.
+                      Built MyTV subscription landing page with Next.js and Zustand for package catalogue browsing and checkout inside SuperApp WebView.
                     </li>
                   </ul>
                 </div>
@@ -276,15 +277,15 @@ export function AboutView() {
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-1 text-[11px] font-mono text-ink-mute dark:text-zinc-400">
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Vue 3</span>
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">TypeScript</span>
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Tailwind CSS</span>
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Nuxt</span>
-                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Vite</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">Vue 3</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">TypeScript</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">Tailwind CSS</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">Nuxt</span>
+                    <span className="px-1.5 py-0.5 rounded bg-ink/5 dark:bg-white/5">Vite</span>
                   </div>
                   <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
                     <li>
-                      Built and maintained Omni Channel admin CMS and BI dashboard platform for data exploration, data lake, and ticket views.
+                      Built and maintained Omni Channel admin CMS and BI dashboard platform for data exploration, data lake integration, and ticket views.
                     </li>
                     <li>
                       Delivered second-brand web properties and CMS using Vue 3 with Nuxt for public sites and a custom Vue admin app.
@@ -366,7 +367,7 @@ export function AboutView() {
             <div className="pt-4 border-t border-rule/50 dark:border-white/10 flex flex-wrap items-center gap-2.5">
               <button
                 onClick={handleCopyEmail}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-ink dark:bg-white text-white dark:text-black hover:opacity-90 transition-opacity flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-ink dark:bg-white text-white dark:text-black hover:opacity-90 active:scale-95 transition-all flex items-center gap-1.5"
               >
                 {copiedEmail ? (
                   <>
@@ -384,7 +385,7 @@ export function AboutView() {
 
               <button
                 onClick={handleCopyPhone}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] transition-colors flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] active:scale-95 transition-all flex items-center gap-1.5"
               >
                 {copiedPhone ? (
                   <>
@@ -404,7 +405,7 @@ export function AboutView() {
                 href="https://linkedin.com/in/dawork"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] transition-colors flex items-center gap-1"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] active:scale-95 transition-all flex items-center gap-1"
               >
                 <span>LinkedIn</span>
                 <span className="text-ink-mute dark:text-zinc-500">&rarr;</span>
@@ -414,7 +415,7 @@ export function AboutView() {
                 href="https://github.com/nducanh1010"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] transition-colors flex items-center gap-1"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] active:scale-95 transition-all flex items-center gap-1"
               >
                 <span>GitHub</span>
                 <span className="text-ink-mute dark:text-zinc-500">&rarr;</span>
@@ -442,7 +443,7 @@ export function AboutView() {
                 <div className="flex items-center gap-2">
                   <span className="text-[#f59e0b] text-sm">◆</span>
                   <h4 className="text-[13px] font-semibold text-ink-strong dark:text-white">
-                    Cross-Platform &amp; Native Engines
+                    Native Runtimes &amp; Engine Internals
                   </h4>
                 </div>
                 <p className="text-xs text-ink-mute dark:text-zinc-400 leading-relaxed">
@@ -455,7 +456,7 @@ export function AboutView() {
                 <div className="flex items-center gap-2">
                   <span className="text-[#f59e0b] text-sm">◆</span>
                   <h4 className="text-[13px] font-semibold text-ink-strong dark:text-white">
-                    Reactive Telecom Telemetry
+                    Reactive Architecture &amp; Telemetry
                   </h4>
                 </div>
                 <p className="text-xs text-ink-mute dark:text-zinc-400 leading-relaxed">
@@ -481,7 +482,7 @@ export function AboutView() {
                 <div className="flex items-center gap-2">
                   <span className="text-[#f59e0b] text-sm">◆</span>
                   <h4 className="text-[13px] font-semibold text-ink-strong dark:text-white">
-                    Interface Craft &amp; Hanoi Rituals
+                    Tactile Hardware &amp; Hanoi Rituals
                   </h4>
                 </div>
                 <p className="text-xs text-ink-mute dark:text-zinc-400 leading-relaxed">
