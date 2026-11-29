@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 const links: { href: string; label: string }[] = [
   { href: "/rss.xml", label: "rss" },
   { href: "https://github.com/ducanh", label: "github" },
-  { href: "mailto:hello@example.com", label: "email" },
+  { href: "mailto:ngn.ducanhwork@gmail.com", label: "email" },
 ];
 
 export default function Footer() {

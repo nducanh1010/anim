@@ -33,6 +33,32 @@ export function WindowProvider({ children }: { children: React.ReactNode }) {
   const [windows, setWindows] = useState<Record<WindowId, WindowState>>(createInitialState);
   const [activeWindowId, setActiveWindowId] = useState<WindowId | null>('works');
   const [topZIndex, setTopZIndex] = useState<number>(10);
+  const [isRainWallpaper, setIsRainWallpaper] = useState<boolean>(true);
+
+  React.useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('next_anim:rain_wallpaper');
+      if (saved !== null) {
+        setIsRainWallpaper(saved === 'true');
+      } else {
+        setIsRainWallpaper(true);
+      }
+    } catch {
+      // ignore sandbox/storage errors
+    }
+  }, []);
+
+  const toggleRainWallpaper = useCallback(() => {
+    setIsRainWallpaper((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('next_anim:rain_wallpaper', String(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
 
   const focusWindow = useCallback((id: WindowId) => {
     setTopZIndex((prevTop) => {
@@ -223,6 +249,8 @@ export function WindowProvider({ children }: { children: React.ReactNode }) {
       toggleWindow,
       updateWindowPosition,
       updateWindowSize,
+      isRainWallpaper,
+      toggleRainWallpaper,
     }),
     [
       windows,
@@ -235,6 +263,8 @@ export function WindowProvider({ children }: { children: React.ReactNode }) {
       toggleWindow,
       updateWindowPosition,
       updateWindowSize,
+      isRainWallpaper,
+      toggleRainWallpaper,
     ]
   );
 

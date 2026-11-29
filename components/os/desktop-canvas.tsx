@@ -3,6 +3,7 @@
 
 import React, { useRef } from 'react';
 import { TopMenuBar } from './top-menu-bar';
+import RainGlassBackground from '@/components/kokonutui/rain-glass-background';
 import { DesktopIcon } from './desktop-icon';
 import { DesktopProjectItem } from './desktop-project-item';
 import { INITIAL_WINDOWS, WindowId } from '@/lib/os/types';
@@ -44,7 +45,7 @@ const DESKTOP_PROJECTS = [
 ];
 
 export function DesktopCanvas({ children }: DesktopCanvasProps) {
-  const { windows, openWindow, closeWindow } = useWindowManager();
+  const { windows, openWindow, closeWindow, isRainWallpaper } = useWindowManager();
   const iconList = Object.values(INITIAL_WINDOWS).filter((w) =>
     ['works', 'about', 'journal', 'terminal'].includes(w.id)
   );
@@ -60,15 +61,18 @@ export function DesktopCanvas({ children }: DesktopCanvasProps) {
         ref={canvasRef}
         className="relative flex-1 w-full h-[calc(100dvh-2.25rem)] mt-9 overflow-hidden bg-[radial-gradient(circle_at_50%_30%,oklch(99%_0.008_80)_0%,oklch(95%_0.012_80)_100%)] dark:bg-[radial-gradient(circle_at_50%_25%,#111111_0%,#000000_100%)] dark:bg-black transition-colors duration-300"
       >
-        {/* Subtle grid pattern for precision feel */}
-        <div
-          className="absolute inset-0 opacity-[0.03] dark:opacity-[0.08] pointer-events-none"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, var(--ink) 1px, transparent 1px), linear-gradient(to bottom, var(--ink) 1px, transparent 1px)',
-            backgroundSize: '32px 32px',
-          }}
-        />
+        {/* Dynamic Rain Glass Wallpaper (Interactive Fog Wipe Enabled) */}
+        {isRainWallpaper && (
+          <div className="absolute inset-0 z-0 overflow-hidden">
+            <RainGlassBackground
+              rain={0.16}
+              interactive={true}
+              className="w-full h-full min-h-0 bg-transparent cursor-crosshair sm:cursor-default"
+            />
+          </div>
+        )}
+
+
 
         {/* System Desktop Icons (Left side) */}
         <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-10 flex flex-row sm:flex-col gap-4 sm:gap-5 flex-wrap">

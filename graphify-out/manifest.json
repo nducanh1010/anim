@@ -493,15 +493,15 @@
     "semantic_hash": "0f8d844507bb807ed4f04717f884a966"
   },
   "next.config.ts": {
-    "mtime": 1795531382.635507,
-    "seen": 1795543897.550462,
-    "ast_hash": "436a15c89866e9335aeccb423e41a0be",
-    "semantic_hash": "436a15c89866e9335aeccb423e41a0be"
+    "mtime": 1795977324.5158625,
+    "seen": 1795977821.4502807,
+    "ast_hash": "87842ddb4ac3f2a6c9ca0a1288390767",
+    "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1795976932.264856,
-    "seen": 1795976969.0318944,
-    "ast_hash": "868468283908222be07c0ce469406ec6",
+    "mtime": 1795977510.521065,
+    "seen": 1795977821.4502807,
+    "ast_hash": "184d7edcfed4394b8951f014a14878ec",
     "semantic_hash": ""
   },
   "postcss.config.mjs": {
@@ -1846,18 +1846,6 @@
     "mtime": 1795955204.7558062,
     "seen": 1795955247.81905,
     "ast_hash": "81b3f8ac7616d1ae6000e5c363779942",
-    "semantic_hash": ""
-  },
-  "paseo.json": {
-    "mtime": 1795943873.6858127,
-    "seen": 1795944082.3708346,
-    "ast_hash": "8a80554c91d9fca8acb82f023de02f11",
-    "semantic_hash": ""
-  },
-  "screenshot.png": {
-    "mtime": 1795973659.935637,
-    "seen": 1795974463.607958,
-    "ast_hash": "487275427083f144bab2cc3e4e8e0fb3",
     "semantic_hash": ""
   },
   "public/icons/dock/telegram.svg": {

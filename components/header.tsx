@@ -10,7 +10,7 @@ export default function Header() {
   return (
     <>
       <Navbar ref={stickyElement} />
-      <StickyCursor stickyElement={stickyElement} />
+      {/* <StickyCursor stickyElement={stickyElement} /> */}
     </>
   );
 }

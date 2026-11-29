@@ -65,7 +65,7 @@ export function TerminalView() {
       case 'contact':
         response = (
           <p className="text-ink">
-            Email: <span className="text-accent">ducanh.dev@example.com</span> | GitHub: <span className="text-accent">github.com/ducanh</span>
+            Email: <span className="text-accent">ngn.ducanhwork@gmail.com</span> | GitHub: <span className="text-accent">github.com/ducanh</span>
           </p>
         );
         break;

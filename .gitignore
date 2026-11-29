@@ -42,3 +42,6 @@ next-env.d.ts
 
 # graphify cache
 graphify-out/cache/
+
+screenshot.png
+paseo.json

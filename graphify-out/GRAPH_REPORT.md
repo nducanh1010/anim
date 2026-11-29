@@ -1,17 +1,17 @@
 # Graph Report - anim  (2026-11-30)
 
 ## Corpus Check
-- 103 files · ~326,086 words
+- 102 files · ~326,109 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 23 file(s) not represented in the graph (top: .css 5, .avif 5, (none) 4)
+- Unclassified: 24 file(s) not represented in the graph (top: (none) 5, .css 5, .avif 5)
 
 ## Summary
-- 973 nodes · 2107 edges · 48 communities (44 shown, 4 thin omitted)
+- 975 nodes · 2109 edges · 47 communities (44 shown, 3 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 41 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6e2fbe18`
+- Built from commit: `340daef9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,7 +22,7 @@
 - posts.ts
 - live-accept.mjs
 - live-browser.js
-- visitors/page.tsx
+- next-view-transitions
 - handleClick
 - design-parser.mjs
 - live-server.mjs
@@ -33,7 +33,7 @@
 - live-session-store.mjs
 - barPaletteForTheme
 - compilerOptions
-- ripple/app/page.js
+- about-view.tsx
 - createLiveBrowserSessionState
 - live-inject.mjs
 - refreshParamsPanel
@@ -41,7 +41,7 @@
 - sync-agents-skills.mjs
 - critique-storage.mjs
 - pull-hig.mjs
-- lucide-react@^1.80.0
+- remark
 - desktop-container.tsx
 - readLiveServerInfo
 - cleanup-deprecated.mjs
@@ -55,7 +55,6 @@
 - desktop-canvas.tsx
 - button.tsx
 - next
-- hello.tsx
 - live-poll.mjs
 - react
 - graveyard-view.tsx
@@ -78,21 +77,21 @@
 10. `el()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `DockItemProps` --references--> `WindowId`  [EXTRACTED]
-  components/os/dock.tsx → lib/os/types.ts
 - `frame()` --indirect_call--> `texture()`  [INFERRED]
   .agents/skills/impeccable/scripts/live-browser.js → components/kokonutui/rain-glass-background.tsx
 - `generateStaticParams()` --calls--> `getAllPosts()`  [EXTRACTED]
   app/blog/[slug]/page.tsx → lib/posts.ts
 - `generateMetadata()` --calls--> `getPostBySlug()`  [EXTRACTED]
   app/blog/[slug]/page.tsx → lib/posts.ts
-- `RootLayout()` --calls--> `Header()`  [EXTRACTED]
-  app/layout.tsx → components/header.tsx
+- `BlogIndex()` --calls--> `getAllPosts()`  [EXTRACTED]
+  app/blog/page.tsx → lib/posts.ts
+- `Home()` --calls--> `getAllPosts()`  [EXTRACTED]
+  app/page.tsx → lib/posts.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (48 total, 4 thin omitted)
+## Communities (47 total, 3 thin omitted)
 
 ### Community 0 - "components.json"
 Cohesion: 0.09
@@ -107,8 +106,8 @@ Cohesion: 0.07
 Nodes (28): RippleShader, RippleShaderComponent(), RippleShaderProps, Model(), setNewWave(), trackMousePos(), ModelProps, fragmentShader (+20 more)
 
 ### Community 3 - "posts.ts"
-Cohesion: 0.11
-Nodes (25): BlogIndex(), metadata, formatDate(), generateMetadata(), generateStaticParams(), Params, PostPage(), Home() (+17 more)
+Cohesion: 0.16
+Nodes (18): formatDate(), generateMetadata(), generateStaticParams(), Params, PostPage(), PostBody(), Props, getAllPosts() (+10 more)
 
 ### Community 4 - "live-accept.mjs"
 Cohesion: 0.10
@@ -118,9 +117,9 @@ Nodes (38): hasGeneratedHeader(), HEADER_MARKERS, isGeneratedFile(), isGitIgnore
 Cohesion: 0.10
 Nodes (41): bufferToBase64(), buildCollapsible(), buildColorModels(), buildListHtml(), buildRadiiModels(), buildTypographyModels(), captureElementToBlob(), collectFontCssText() (+33 more)
 
-### Community 6 - "visitors/page.tsx"
-Cohesion: 0.53
-Nodes (4): metadata, VisitorsPage(), Now(), Section()
+### Community 6 - "next-view-transitions"
+Cohesion: 0.36
+Nodes (6): BlogIndex(), metadata, formatDate(), PostList(), next-view-transitions@^0.3.5, next-view-transitions
 
 ### Community 7 - "handleClick"
 Cohesion: 0.12
@@ -147,8 +146,8 @@ Cohesion: 0.16
 Nodes (19): CRITIQUE_DIR, firstExisting(), getDesignSidecarCandidates(), getDesignSidecarPath(), getImpeccableDir(), getLegacyLiveConfigPath(), getLegacyLiveServerPath(), getLiveAnnotationsDir() (+11 more)
 
 ### Community 13 - "dependencies"
-Cohesion: 0.08
-Nodes (24): dependencies, clsx@^2.1.1, framer-motion@^12.42.2, geist@^1.3.1, gh-pages@^6.3.0, gray-matter@^4.0.3, next@15.1.5, react@^19.0.0 (+16 more)
+Cohesion: 0.07
+Nodes (27): dependencies, clsx@^2.1.1, framer-motion@^12.42.2, geist@^1.3.1, gh-pages@^6.3.0, gray-matter@^4.0.3, gsap@^3.12.7, @gsap/react@^2.1.2 (+19 more)
 
 ### Community 14 - "live-session-store.mjs"
 Cohesion: 0.18
@@ -161,6 +160,10 @@ Nodes (28): barPaletteForTheme(), buildConfirmedRow(), buildDesignHeader(), buil
 ### Community 16 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
+
+### Community 17 - "about-view.tsx"
+Cohesion: 0.33
+Nodes (6): AboutView(), CAPABILITIES, CheckmarkBadge(), TabId, TabItem, TABS
 
 ### Community 18 - "createLiveBrowserSessionState"
 Cohesion: 0.20
@@ -191,8 +194,8 @@ Cohesion: 0.07
 Nodes (65): abstractOf(), ALL_PLATFORMS, anchorEntries(), anchorMapFor(), cellText(), collapseBlankLines(), collectReferences(), coveredPlatformsLine() (+57 more)
 
 ### Community 26 - "desktop-container.tsx"
-Cohesion: 0.13
-Nodes (19): DesktopContainer(), DesktopContainerProps, AboutView(), CAPABILITIES, CheckmarkBadge(), TabId, TabItem, TABS (+11 more)
+Cohesion: 0.18
+Nodes (13): Home(), DesktopContainer(), DesktopContainerProps, JournalView(), JournalViewProps, ProjectPreviewView(), ProjectPreviewViewProps, CommandOutput (+5 more)
 
 ### Community 27 - "readLiveServerInfo"
 Cohesion: 0.36
@@ -211,59 +214,55 @@ Cohesion: 0.22
 Nodes (6): compat, __dirname, eslintConfig, __filename, @eslint/eslintrc@^3, @eslint/eslintrc
 
 ### Community 31 - "nav.tsx"
-Cohesion: 0.18
-Nodes (13): Header(), Magnetic, MagneticProps, items, Navbar(), NavItem, StickyCursor(), StickyCursorProps (+5 more)
+Cohesion: 0.15
+Nodes (13): Magnetic, MagneticProps, items, Navbar(), NavItem, StickyCursor(), StickyCursorProps, MoonIcon() (+5 more)
 
 ### Community 32 - "image-distortion/app/page.js"
 Cohesion: 0.29
 Nodes (3): Home(), lenis@^1.1.20, lenis
 
 ### Community 33 - "scripts"
-Cohesion: 0.33
-Nodes (6): scripts, build, dev, lint, start, sync:agents
+Cohesion: 0.25
+Nodes (8): scripts, build, deploy, deploy:gh-io, dev, lint, start, sync:agents
 
 ### Community 36 - "desktop-canvas.tsx"
-Cohesion: 0.16
-Nodes (22): DESKTOP_PROJECTS, DesktopCanvas(), DesktopCanvasProps, DesktopIcon(), DesktopIconProps, DesktopProjectItem(), DesktopProjectItemProps, TopMenuBar() (+14 more)
+Cohesion: 0.15
+Nodes (24): DESKTOP_PROJECTS, DesktopCanvas(), DesktopCanvasProps, DesktopIcon(), DesktopIconProps, DesktopProjectItem(), DesktopProjectItemProps, Dock() (+16 more)
 
 ### Community 37 - "button.tsx"
 Cohesion: 0.25
 Nodes (8): Button(), buttonVariants, @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @base-ui/react, class-variance-authority, cn
 
 ### Community 38 - "next"
-Cohesion: 0.11
-Nodes (9): Dock(), DockItem(), DockItemProps, inter, metadata, inter, metadata, nextConfig (+1 more)
-
-### Community 39 - "hello.tsx"
-Cohesion: 0.29
-Nodes (6): greetings, Hello(), gsap@^3.12.7, @gsap/react@^2.1.2, gsap, @gsap/react
+Cohesion: 0.09
+Nodes (13): metadata, VisitorsPage(), Now(), Section(), inter, metadata, Home(), Scene (+5 more)
 
 ### Community 40 - "live-poll.mjs"
 Cohesion: 0.50
 Nodes (6): completionAckForAcceptResult(), completionTypeForAcceptResult(), buildPollReplyPayload(), pollCli(), postReply(), readServerInfo()
 
 ### Community 41 - "react"
-Cohesion: 0.18
-Nodes (5): Home(), Header, Framer(), index(), react
+Cohesion: 0.25
+Nodes (4): Home(), Header, Framer(), index()
 
 ### Community 42 - "graveyard-view.tsx"
-Cohesion: 0.29
-Nodes (6): GlitchText(), GlitchTextProps, SpoilerText(), SpoilerTextProps, GRAVEYARD_PROJECTS, GraveyardProject
+Cohesion: 0.26
+Nodes (8): GlitchText(), GlitchTextProps, SpoilerText(), SpoilerTextProps, GraveyardView(), GRAVEYARD_PROJECTS, GraveyardProject, framer-motion
 
 ### Community 43 - "ref_node_fs"
 Cohesion: 0.18
 Nodes (10): detectCsp(), INLINE_HEADER_SIGNALS, LAYOUT_EXTS, MONOREPO_HELPER_SIGNALS, NUXT_ROUTE_RULES_SIGNALS, NUXT_SECURITY_SIGNALS, SCAN_EXTS, SKIP_DIRS (+2 more)
 
 ### Community 45 - "pin.mjs"
-Cohesion: 0.23
+Cohesion: 0.21
 Nodes (9): __dirname, findHarnessDirs(), generatePinnedSkill(), HARNESS_DIRS, loadCommandMetadata(), pin(), root, unpin() (+1 more)
 
 ### Community 46 - "switch-button.tsx"
-Cohesion: 0.07
-Nodes (37): frame(), dnCursive, geist, metadata, RootLayout(), themeScript, Footer(), links (+29 more)
+Cohesion: 0.06
+Nodes (40): frame(), dnCursive, geist, metadata, RootLayout(), themeScript, Footer(), links (+32 more)
 
 ### Community 47 - "ref_node_path"
-Cohesion: 0.27
+Cohesion: 0.31
 Nodes (9): cli(), DESIGN_NAMES, FALLBACK_DIRS, firstExisting(), LEGACY_NAMES, loadContext(), PRODUCT_NAMES, resolveContextDir() (+1 more)
 
 ### Community 48 - "live.mjs"
@@ -271,12 +270,12 @@ Cohesion: 0.44
 Nodes (8): __dirname, ensureServerRunning(), globToRegex(), resolveFiles(), liveCli(), runScript(), safeParse(), scanForDrift()
 
 ## Knowledge Gaps
-- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `image-distortion/app/page.js`, `image-distortion/components/Model.jsx`, `desktop-canvas.tsx`, `next`, `hello.tsx`, `graveyard-view.tsx`, `package.json`, `dependencies`, `switch-button.tsx`, `desktop-container.tsx`, `nav.tsx`?**
+- **Why does `react` connect `nav.tsx` to `image-distortion/app/page.js`, `image-distortion/components/Model.jsx`, `desktop-canvas.tsx`, `react`, `graveyard-view.tsx`, `package.json`, `dependencies`, `switch-button.tsx`, `about-view.tsx`, `desktop-container.tsx`?**
   _High betweenness centrality (0.311) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `handleClick()` (e.g. with `init()` and `teardown()`) actually correct?**
   _`handleClick()` has 2 INFERRED edges - model-reasoned connections that need verification._
