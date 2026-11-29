@@ -55,7 +55,7 @@ export function TopMenuBar() {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-[100] h-9 border-b border-rule/40 bg-surface-0/75 backdrop-blur-xl px-3 flex items-center justify-between text-xs font-mono select-none">
+    <header className="fixed top-0 left-0 right-0 z-[100] h-9 border-b border-rule/40 bg-surface-0/75 backdrop-blur-xl px-3 flex items-center justify-between text-[13px] font-sans select-none">
       {/* Left: Apple Icon & System Menu */}
       <div className="flex items-center gap-1 sm:gap-2">
         <div ref={appleMenuRef} className="relative">
@@ -85,39 +85,42 @@ export function TopMenuBar() {
                 exit={{ opacity: 0, scale: 0.95, y: -4 }}
                 transition={{ duration: 0.14, ease: [0.23, 1, 0.32, 1] }}
                 style={{ transformOrigin: 'top left' }}
-                className="absolute top-8 left-0 w-48 py-1.5 rounded-xl bg-surface-0/95 dark:bg-[#0a0a0a]/95 backdrop-blur-2xl border border-rule/60 dark:border-white/15 shadow-2xl z-[110] text-xs font-mono"
+                className="absolute top-8 left-0 w-52 p-1.5 rounded-xl bg-surface-0/95 dark:bg-[#0a0a0a]/95 backdrop-blur-2xl border border-rule/60 dark:border-white/15 shadow-2xl z-[110] text-[13px] font-sans"
               >
                 <button
                   onClick={() => {
                     openWindow('about');
                     setAppleMenuOpen(false);
                   }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-accent hover:text-white transition-colors duration-fast flex items-center justify-between"
+                  className="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-accent hover:text-white dark:hover:bg-white/10 dark:hover:text-white transition-colors duration-fast flex items-center justify-between group"
                 >
-                  <span>About This Folio</span>
+                  <span className="font-normal text-ink-strong group-hover:text-white">About This Folio</span>
+                  <span className="text-[11px] font-mono text-ink-mute group-hover:text-white/80">⌘I</span>
                 </button>
                 <button
                   onClick={() => {
                     openWindow('works');
                     setAppleMenuOpen(false);
                   }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-accent hover:text-white transition-colors duration-fast"
+                  className="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-accent hover:text-white dark:hover:bg-white/10 dark:hover:text-white transition-colors duration-fast flex items-center justify-between group"
                 >
-                  <span>Selected Projects</span>
+                  <span className="font-normal text-ink-strong group-hover:text-white">Selected Projects</span>
+                  <span className="text-[11px] font-mono text-ink-mute group-hover:text-white/80">⌘1</span>
                 </button>
                 <button
                   onClick={() => {
                     openWindow('terminal');
                     setAppleMenuOpen(false);
                   }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-accent hover:text-white transition-colors duration-fast"
+                  className="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-accent hover:text-white dark:hover:bg-white/10 dark:hover:text-white transition-colors duration-fast flex items-center justify-between group"
                 >
-                  <span>Open Terminal...</span>
+                  <span className="font-normal text-ink-strong group-hover:text-white">Open Terminal...</span>
+                  <span className="text-[11px] font-mono text-ink-mute group-hover:text-white/80">⌘T</span>
                 </button>
 
-                <div className="h-px bg-rule/40 dark:bg-white/10 my-1 mx-2" />
+                <div className="h-px bg-rule/30 dark:bg-white/10 my-1 mx-1.5" />
 
-                <div className="px-3 py-1 text-[10px] text-ink-faint flex items-center justify-between">
+                <div className="px-2.5 py-1 text-[11px] font-mono text-ink-faint flex items-center justify-between">
                   <span>Version</span>
                   <span>macOS Folio 2.0</span>
                 </div>
@@ -128,7 +131,7 @@ export function TopMenuBar() {
 
         <button
           onClick={() => toggleWindow('about')}
-          className="px-2 py-1 rounded font-display font-bold text-ink-strong tracking-tight hover:bg-ink/10 transition-colors duration-fast active:scale-95 hidden xs:block"
+          className="px-2 py-1 rounded font-sans font-semibold text-ink-strong tracking-tight hover:bg-ink/10 transition-colors duration-fast active:scale-95 hidden xs:block text-[13px]"
           title="Creative Technologist"
         >
           anhnd<span className="text-accent">.</span>
@@ -147,12 +150,12 @@ export function TopMenuBar() {
               <button
                 key={item.id}
                 onClick={() => toggleWindow(item.id)}
-                className={`px-2 py-0.5 rounded transition-all duration-fast flex items-center gap-1.5 active:scale-95 ${
+                className={`px-2.5 py-1 rounded-md transition-all duration-fast flex items-center gap-1.5 text-[13px] active:scale-95 ${
                   isActive
                     ? 'bg-ink/15 text-ink-strong font-medium shadow-sm'
                     : isOpen
-                    ? 'text-ink-strong hover:bg-ink/10'
-                    : 'text-ink-mute hover:text-ink-strong hover:bg-ink/5'
+                    ? 'text-ink-strong font-normal hover:bg-ink/10'
+                    : 'text-ink-mute hover:text-ink-strong font-normal hover:bg-ink/5'
                 }`}
               >
                 {isOpen && <span className="w-1.5 h-1.5 rounded-full bg-accent" />}
@@ -175,7 +178,7 @@ export function TopMenuBar() {
         </div>
 
         {/* Live Clock (HCMC GMT+7) */}
-        <div className="text-ink-mute text-[11px] tabular-nums tracking-tight">
+        <div className="text-ink-mute text-[12px] font-mono tabular-nums tracking-tight">
           {mounted && timeStr ? (
             <span>
               {timeStr} <span className="text-ink-faint hidden sm:inline">(GMT+7)</span>

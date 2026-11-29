@@ -141,19 +141,31 @@ function TitleBar({
           : 'bg-transparent border-rule/40 dark:border-white/10'
       }`}
     >
-      {/* Left: Traffic Lights (Clean Apple circles, no hover symbols) */}
-      <div className="flex items-center gap-2 py-1">
+      {/* Left: Traffic Lights (Clean Apple circles with micro-icons on hover) */}
+      <div className="flex items-center gap-2 py-1 group/traffic">
         {/* Close (Red) */}
         <button
           onClick={(e) => {
             e.stopPropagation();
             onClose();
           }}
-          className={`w-3 h-3 rounded-full transition-all duration-fast active:scale-90 ${
-            isActive ? 'bg-[#ff5f57]' : 'bg-ink/20 dark:bg-white/20 hover:bg-[#ff5f57]'
+          className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
+            isActive ? 'bg-[#ff5f57]' : 'bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#ff5f57]'
           }`}
           aria-label="Close window"
-        />
+        >
+          <svg
+            className="w-2 h-2 text-black/60 opacity-0 group-hover/traffic:opacity-100 transition-opacity"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+          >
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="6" y1="18" x2="18" y2="6" />
+          </svg>
+        </button>
 
         {/* Minimize (Yellow) */}
         <button
@@ -161,11 +173,22 @@ function TitleBar({
             e.stopPropagation();
             onMinimize();
           }}
-          className={`w-3 h-3 rounded-full transition-all duration-fast active:scale-90 ${
-            isActive ? 'bg-[#febc2e]' : 'bg-ink/20 dark:bg-white/20 hover:bg-[#febc2e]'
+          className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
+            isActive ? 'bg-[#febc2e]' : 'bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#febc2e]'
           }`}
           aria-label="Minimize window"
-        />
+        >
+          <svg
+            className="w-2 h-2 text-black/60 opacity-0 group-hover/traffic:opacity-100 transition-opacity"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          >
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
 
         {/* Maximize (Green) */}
         <button
@@ -173,18 +196,26 @@ function TitleBar({
             e.stopPropagation();
             onMaximize();
           }}
-          className={`w-3 h-3 rounded-full transition-all duration-fast active:scale-90 ${
-            isActive ? 'bg-[#28c840]' : 'bg-ink/20 dark:bg-white/20 hover:bg-[#28c840]'
+          className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
+            isActive ? 'bg-[#28c840]' : 'bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#28c840]'
           }`}
           aria-label={isMaximized ? 'Restore window' : 'Maximize window'}
-        />
+        >
+          <svg
+            className="w-1.5 h-1.5 text-black/60 opacity-0 group-hover/traffic:opacity-100 transition-opacity"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M4 4h7L4 11V4zm16 16h-7l7-7v7z" />
+          </svg>
+        </button>
       </div>
 
-      {/* Center: Title */}
+      {/* Center: Title (SF Pro Text Medium) */}
       <div className="flex items-center justify-center flex-1 mx-3 truncate">
         <span
-          className={`text-xs font-mono tracking-tight truncate ${
-            isActive ? 'text-ink-strong font-medium' : 'text-ink-mute'
+          className={`text-[13px] font-sans font-medium tracking-tight truncate ${
+            isActive ? 'text-ink-strong' : 'text-ink-mute'
           }`}
         >
           {title}
