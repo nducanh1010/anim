@@ -217,9 +217,9 @@
     "semantic_hash": ""
   },
   "components/os/desktop-container.tsx": {
-    "mtime": 1795625925.9933672,
-    "seen": 1795626183.0570774,
-    "ast_hash": "af27ebade74dd481b621f6798e1567e2",
+    "mtime": 1795838937.4264138,
+    "seen": 1795839620.674262,
+    "ast_hash": "25417a7c3d92bda21722c3d6d79bc253",
     "semantic_hash": ""
   },
   "components/os/desktop-icon.tsx": {
@@ -235,9 +235,9 @@
     "semantic_hash": ""
   },
   "components/os/dock.tsx": {
-    "mtime": 1795626816.2651742,
-    "seen": 1795626841.3058896,
-    "ast_hash": "6f8ffd351b452088748f4d6ec296dd61",
+    "mtime": 1795838959.502261,
+    "seen": 1795839620.6752615,
+    "ast_hash": "05c77642dc3ab7cbfa21de9ed16c7f28",
     "semantic_hash": ""
   },
   "components/os/top-menu-bar.tsx": {
@@ -475,9 +475,9 @@
     "semantic_hash": "8f84d783b4706931420d94e2153786a7"
   },
   "lib/os/types.ts": {
-    "mtime": 1795546657.6614258,
-    "seen": 1795546947.351637,
-    "ast_hash": "860378d51105e4a43915342d31a87585",
+    "mtime": 1795838937.4384139,
+    "seen": 1795839620.6782649,
+    "ast_hash": "a2ded92e173a165978173f20e23c8e6a",
     "semantic_hash": ""
   },
   "lib/os/window-context.tsx": {
@@ -499,9 +499,9 @@
     "semantic_hash": "436a15c89866e9335aeccb423e41a0be"
   },
   "package.json": {
-    "mtime": 1795620209.571019,
-    "seen": 1795621489.295371,
-    "ast_hash": "1620bf30c5eeb2f90f5ffbbb912e009b",
+    "mtime": 1795838937.4384139,
+    "seen": 1795839620.6782649,
+    "ast_hash": "c5bcbef1af295da9219541cc076f1f0d",
     "semantic_hash": ""
   },
   "postcss.config.mjs": {
@@ -511,11 +511,10 @@
     "semantic_hash": "3507368dae6e94b0070b0a10efa15a05"
   },
   "skills-lock.json": {
-    "mtime": 1795541514.9677656,
-    "seen": 1795543897.5514617,
-    "ast_hash": "ab0e1836fda64214ae1dfa7ad62fd4ce",
-    "semantic_hash": "ab0e1836fda64214ae1dfa7ad62fd4ce",
-    "ast_empty": true
+    "mtime": 1795838937.439414,
+    "seen": 1795839620.6782649,
+    "ast_hash": "2742150e5c8f36a9d30ac15de939ef10",
+    "semantic_hash": ""
   },
   "tailwind.config.ts": {
     "mtime": 1795625901.157884,
@@ -551,54 +550,6 @@
     "mtime": 1795510742.4916658,
     "seen": 1795544424.5220733,
     "ast_hash": "b99a2b1de6f54f2fe69982884cc8461f",
-    "semantic_hash": ""
-  },
-  ".agents/skills/gsap-core/SKILL.md": {
-    "mtime": 1783438098.042551,
-    "seen": 1795544424.5220733,
-    "ast_hash": "442e31452152be4115b904fad0fa5487",
-    "semantic_hash": ""
-  },
-  ".agents/skills/gsap-frameworks/SKILL.md": {
-    "mtime": 1783438098.043551,
-    "seen": 1795544424.5220733,
-    "ast_hash": "fbd4d542ae797fbe3a6eb34682b7d93f",
-    "semantic_hash": ""
-  },
-  ".agents/skills/gsap-performance/SKILL.md": {
-    "mtime": 1783438098.043551,
-    "seen": 1795544424.5220733,
-    "ast_hash": "70536cc5c8f8c017be0a4ed8104b9845",
-    "semantic_hash": ""
-  },
-  ".agents/skills/gsap-plugins/SKILL.md": {
-    "mtime": 1783438098.043551,
-    "seen": 1795544424.5220733,
-    "ast_hash": "466d8913c840ca9b1d2abdecde473e2c",
-    "semantic_hash": ""
-  },
-  ".agents/skills/gsap-react/SKILL.md": {
-    "mtime": 1783438098.0445511,
-    "seen": 1795544424.5220733,
-    "ast_hash": "daa3ecc330a1ab075aab9475824af231",
-    "semantic_hash": ""
-  },
-  ".agents/skills/gsap-scrolltrigger/SKILL.md": {
-    "mtime": 1783438098.0445511,
-    "seen": 1795544424.5220733,
-    "ast_hash": "9aa0d62e6b138cee09bafe595da0319f",
-    "semantic_hash": ""
-  },
-  ".agents/skills/gsap-timeline/SKILL.md": {
-    "mtime": 1783438098.0445511,
-    "seen": 1795544424.5220733,
-    "ast_hash": "07da4abbe71ed29f1babd34be3b960b3",
-    "semantic_hash": ""
-  },
-  ".agents/skills/gsap-utils/SKILL.md": {
-    "mtime": 1783438098.0445511,
-    "seen": 1795544424.5220733,
-    "ast_hash": "ef6b75ec2464a7d95a7bb5cfa88cfa79",
     "semantic_hash": ""
   },
   ".agents/skills/impeccable/SKILL.md": {
@@ -1061,6 +1012,36 @@
     "mtime": 1795624382.5461004,
     "seen": 1795624492.0613458,
     "ast_hash": "cea6d7674288ef6e310340abe8006023",
+    "semantic_hash": ""
+  },
+  "components/kokonutui/glitch-text.tsx": {
+    "mtime": 1795838937.4264138,
+    "seen": 1795839620.674262,
+    "ast_hash": "265c43c1fef4dbbb7bd707da5360bc2d",
+    "semantic_hash": ""
+  },
+  "components/kokonutui/spoiler-text.tsx": {
+    "mtime": 1795838937.4264138,
+    "seen": 1795839620.674262,
+    "ast_hash": "cccf246715a65ba601c11c262fa27cb8",
+    "semantic_hash": ""
+  },
+  "components/os/views/graveyard-view.tsx": {
+    "mtime": 1795838937.427414,
+    "seen": 1795839620.6752615,
+    "ast_hash": "61894750f7d3608c450b6b51eaaba173",
+    "semantic_hash": ""
+  },
+  "lib/os/graveyard-data.ts": {
+    "mtime": 1795838937.437414,
+    "seen": 1795839620.6782649,
+    "ast_hash": "e9b41379a86952799cc55f31139e9670",
+    "semantic_hash": ""
+  },
+  "scripts/sync-agents-skills.mjs": {
+    "mtime": 1795838937.4384139,
+    "seen": 1795839620.6782649,
+    "ast_hash": "ed8e3c17d5d9effd0cae89e52c466abe",
     "semantic_hash": ""
   },
   "package-lock.json": {
