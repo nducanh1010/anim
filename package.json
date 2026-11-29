@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "deploy": "gh-pages -d out --dotfiles",
+    "deploy:gh-io": "gh-pages -d out -r https://github.com/nducanh1010/nducanh1010.github.io.git -b gh-pages -t --nojekyll",
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
