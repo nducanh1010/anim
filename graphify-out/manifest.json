@@ -247,9 +247,9 @@
     "semantic_hash": ""
   },
   "components/os/views/about-view.tsx": {
-    "mtime": 1795976614.3124871,
-    "seen": 1795976660.3589234,
-    "ast_hash": "363f9acd4a2c447a671efb5cb89dace3",
+    "mtime": 1795976924.9232795,
+    "seen": 1795976969.0278938,
+    "ast_hash": "e9365d2610569f05fa7014fb56bd4777",
     "semantic_hash": ""
   },
   "components/os/views/journal-view.tsx": {
@@ -499,9 +499,9 @@
     "semantic_hash": "436a15c89866e9335aeccb423e41a0be"
   },
   "package.json": {
-    "mtime": 1795838937.4384139,
-    "seen": 1795839620.6782649,
-    "ast_hash": "c5bcbef1af295da9219541cc076f1f0d",
+    "mtime": 1795976932.264856,
+    "seen": 1795976969.0318944,
+    "ast_hash": "868468283908222be07c0ce469406ec6",
     "semantic_hash": ""
   },
   "postcss.config.mjs": {
@@ -1867,9 +1867,9 @@
     "semantic_hash": ""
   },
   "package-lock.json": {
-    "mtime": 1795620209.7866411,
-    "seen": 1795621489.3023725,
-    "ast_hash": "c8044def04ae31b56da7d387333448bf",
+    "mtime": 1795976932.467989,
+    "seen": 1795976969.0508933,
+    "ast_hash": "90c1dc06fa4bb5f09df7c3a7f06d8a6f",
     "semantic_hash": ""
   }
 }

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 
-type TabId = 'about' | 'cv' | 'interests';
+type TabId = 'about' | 'cv'; // | 'interests';
 
 interface TabItem {
   id: TabId;
@@ -13,7 +13,7 @@ interface TabItem {
 const TABS: TabItem[] = [
   { id: 'about', label: 'About me', count: '18' },
   { id: 'cv', label: 'CV', count: '48' },
-  { id: 'interests', label: 'Interests', count: '∞' },
+  // { id: 'interests', label: 'Interests', count: '∞' },
 ];
 
 const CAPABILITIES = [
@@ -424,10 +424,10 @@ export function AboutView() {
           </div>
         )}
 
-        {/* TAB 3: INTERESTS */}
+        {/* TAB 3: INTERESTS (Tạm thời comment out) */}
+        {/*
         {activeTab === 'interests' && (
           <div className="space-y-6 max-w-2xl animate-in fade-in duration-200">
-            {/* Header */}
             <div className="border-b border-rule/50 dark:border-white/10 pb-4">
               <h2 className="text-base sm:text-lg font-semibold text-ink-strong dark:text-white mb-1">
                 Infinite Curiosities (∞)
@@ -438,7 +438,6 @@ export function AboutView() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Card 1 */}
               <div className="p-4 rounded-xl border border-rule/50 dark:border-white/10 bg-surface-1/30 dark:bg-white/[0.02] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="text-[#f59e0b] text-sm">◆</span>
@@ -451,7 +450,6 @@ export function AboutView() {
                 </p>
               </div>
 
-              {/* Card 2 */}
               <div className="p-4 rounded-xl border border-rule/50 dark:border-white/10 bg-surface-1/30 dark:bg-white/[0.02] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="text-[#f59e0b] text-sm">◆</span>
@@ -464,7 +462,6 @@ export function AboutView() {
                 </p>
               </div>
 
-              {/* Card 3 */}
               <div className="p-4 rounded-xl border border-rule/50 dark:border-white/10 bg-surface-1/30 dark:bg-white/[0.02] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="text-[#f59e0b] text-sm">◆</span>
@@ -477,7 +474,6 @@ export function AboutView() {
                 </p>
               </div>
 
-              {/* Card 4 */}
               <div className="p-4 rounded-xl border border-rule/50 dark:border-white/10 bg-surface-1/30 dark:bg-white/[0.02] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="text-[#f59e0b] text-sm">◆</span>
@@ -492,6 +488,7 @@ export function AboutView() {
             </div>
           </div>
         )}
+        */}
       </div>
     </div>
   );
