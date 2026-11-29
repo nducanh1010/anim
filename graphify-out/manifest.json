@@ -241,15 +241,15 @@
     "semantic_hash": ""
   },
   "components/os/top-menu-bar.tsx": {
-    "mtime": 1795941003.9537766,
-    "seen": 1795941040.9240446,
-    "ast_hash": "aad8acb3b1ab7633bef5dc5b6a797161",
+    "mtime": 1795974920.8157246,
+    "seen": 1795975017.519734,
+    "ast_hash": "b14c13fc7c6cd50881c5551decaff559",
     "semantic_hash": ""
   },
   "components/os/views/about-view.tsx": {
-    "mtime": 1795974500.6180434,
-    "seen": 1795974505.4126022,
-    "ast_hash": "2ad193e672d50cfd09713b4bc62d6e9b",
+    "mtime": 1795974981.8368514,
+    "seen": 1795975017.519734,
+    "ast_hash": "bd9b6f12525feb34102a74714fdbdad0",
     "semantic_hash": ""
   },
   "components/os/views/journal-view.tsx": {
@@ -475,9 +475,9 @@
     "semantic_hash": "8f84d783b4706931420d94e2153786a7"
   },
   "lib/os/types.ts": {
-    "mtime": 1795974314.1676643,
-    "seen": 1795974463.5899596,
-    "ast_hash": "33836a9ce00c47d0808a72e2c2f1f7b1",
+    "mtime": 1795974912.2892165,
+    "seen": 1795975017.523734,
+    "ast_hash": "53d8b9cbebb85047c323acbb03de4ee8",
     "semantic_hash": ""
   },
   "lib/os/window-context.tsx": {

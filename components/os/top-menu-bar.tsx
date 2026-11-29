@@ -7,7 +7,7 @@ import { WindowId } from '@/lib/os/types';
 import SwitchButton from '@/components/kokonutui/switch-button';
 
 export function TopMenuBar() {
-  const { windows, activeWindowId, toggleWindow, openWindow } = useWindowManager();
+  const { windows, activeWindowId, toggleWindow, openWindow, isRainWallpaper, toggleRainWallpaper } = useWindowManager();
   const [mounted, setMounted] = useState(false);
   const [timeStr, setTimeStr] = useState<string>('');
   const [appleMenuOpen, setAppleMenuOpen] = useState(false);
@@ -118,6 +118,22 @@ export function TopMenuBar() {
                   <span className="text-[11px] font-mono text-ink-mute group-hover:text-white/80">⌘T</span>
                 </button>
 
+                <button
+                  onClick={() => {
+                    toggleRainWallpaper();
+                    setAppleMenuOpen(false);
+                  }}
+                  className="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-accent hover:text-white dark:hover:bg-white/10 dark:hover:text-white transition-colors duration-fast flex items-center justify-between group"
+                >
+                  <span className="font-normal text-ink-strong group-hover:text-white flex items-center gap-2">
+                    <span>Rain Glass Wallpaper</span>
+                    {isRainWallpaper && <span className="w-1.5 h-1.5 rounded-full bg-accent" />}
+                  </span>
+                  <span className="text-[11px] font-mono text-ink-mute group-hover:text-white/80">
+                    {isRainWallpaper ? 'ON' : 'OFF'}
+                  </span>
+                </button>
+
                 <div className="h-px bg-rule/30 dark:bg-white/10 my-1 mx-1.5" />
 
                 <div className="px-2.5 py-1 text-[11px] font-mono text-ink-faint flex items-center justify-between">
@@ -177,18 +193,45 @@ export function TopMenuBar() {
           <span>Available for work</span>
         </div>
 
-        {/* Live Clock (HCMC GMT+7) */}
+        {/* Live Clock (Hanoi GMT+7) */}
         <div className="text-ink-mute text-[12px] font-mono tabular-nums tracking-tight">
           {mounted && timeStr ? (
             <span>
-              {timeStr} <span className="text-ink-faint hidden sm:inline">(GMT+7)</span>
+              {timeStr} <span className="text-ink-faint hidden sm:inline">(Hanoi GMT+7)</span>
             </span>
           ) : (
-            <span>HCMC</span>
+            <span>Hanoi</span>
           )}
         </div>
 
         <div className="h-3.5 w-px bg-rule/50" />
+
+        {/* Rain Glass Wallpaper Quick Toggle */}
+        <button
+          onClick={toggleRainWallpaper}
+          className={`h-7 w-7 rounded-md flex items-center justify-center transition-all duration-fast active:scale-95 outline-none ${
+            isRainWallpaper
+              ? 'bg-ink/15 text-accent shadow-sm'
+              : 'text-ink-mute hover:text-ink-strong hover:bg-ink/5'
+          }`}
+          title={isRainWallpaper ? 'Turn off Rainy Wallpaper' : 'Turn on Rainy Wallpaper'}
+          aria-label="Toggle Rain Glass Wallpaper"
+        >
+          <svg
+            className="w-3.5 h-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+            <path d="M16 14v6" />
+            <path d="M8 14v6" />
+            <path d="M12 16v6" />
+          </svg>
+        </button>
 
         {/* Kokonut UI Switch Button (Adapted for macOS Status Bar) */}
         <SwitchButton

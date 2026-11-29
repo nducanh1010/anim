@@ -18,23 +18,23 @@ const TABS: TabItem[] = [
 
 const CAPABILITIES = [
   'Anything',
-  'Creative Direction & Design Engineering',
-  'Interactive Web Experiences (React 19, Next.js 15)',
-  'Motion Design & Micro-physics (Framer Motion, Spring physics)',
-  'GLSL Shaders & WebGL Canvas (Three.js, R3F)',
-  'Tactile UI Systems & Apple HIG Guidelines',
-  'High-Craft Design Systems (Tailwind CSS, OKLCH)',
-  'Fluid & Responsive Layout Architecture',
-  'Smooth Scroll & Parallax Experiences (Lenis)',
-  'Kinetic Typography & Variable Fonts',
-  'Custom Audio & Sound Micro-interactions',
-  '60/120fps Performance Optimization',
-  'Native Desktop & macOS UI Metaphors',
-  'Interactive Spatial Prototyping',
-  'Dark Mode & OLED Contrast Architecture',
-  'Modern Component Registries (Kokonut UI, Radix)',
-  'Technical Writing & Design Philosophy',
-  'Real-time Generative Art & Visual Computing',
+  'Cross-platform Mini-Apps with ByteDance Lynx (Native Rendering)',
+  'ReactJS & Next.js Web Architecture (SSR, Zustand)',
+  'Enterprise Angular Systems (NgRx, RxJS, PrimeNG)',
+  'Vue 3 & Nuxt Dashboards (Composition API, Vite)',
+  'Realtime Fault & Alert Telemetry (Network Fault Management)',
+  'Telecom Alarms, Group Rules & Automated SMS Dispatch',
+  'Provincial & Regional Drill-down Analytics (Chart.js)',
+  'Shift KPI Dashboards & Automated Ticket Creation Pipelines',
+  'SuperApp WebView Integration & Payment Sheet Safe-Areas',
+  'Mobile Autopay Flows (Mobile Top-up, Electricity & Water Bills)',
+  'Multi-language Localization (i18next, next-intl, @ngx-translate)',
+  'High-throughput Report Generation (Excel & CSV Export)',
+  'High-Performance Build Tooling (Rspack, Vite, Webpack)',
+  'AI-Assisted Development Workflows (Claude Code & Repo Agents)',
+  'Modern CSS, Tailwind & Responsive Mobile Design',
+  'RESTful API Architecture & Complex Data Reconciliation',
+  'CI/CD & Production Pipelines (GitLab CI, Jenkins, Docker)',
 ];
 
 function CheckmarkBadge() {
@@ -58,11 +58,18 @@ function CheckmarkBadge() {
 export function AboutView() {
   const [activeTab, setActiveTab] = useState<TabId>('about');
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText('ngn.ducanhwork@gmail.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
+  };
+
+  const handleCopyPhone = () => {
+    navigator.clipboard.writeText('0357643988');
+    setCopiedPhone(true);
+    setTimeout(() => setCopiedPhone(false), 2000);
   };
 
   return (
@@ -110,10 +117,11 @@ export function AboutView() {
           <div className="space-y-6 max-w-2xl animate-in fade-in duration-200">
             {/* Lead Statement */}
             <p className="text-[14.5px] sm:text-[15.5px] leading-relaxed text-ink-strong dark:text-zinc-100 font-normal tracking-[-0.01em]">
-              Creative Developer, Design Engineer, and Interaction Specialist sometimes, but
-              honestly, I do way more than that... To put it simply, I bring ideas to life
-              through code and motion, crafting tactile digital surfaces and interfaces people
-              genuinely love using.
+              Frontend Developer, Cross-Platform Engineer, and UI Specialist based in Hanoi, but
+              honestly, I do way more than that... From high-throughput telecom fault management
+              systems with Angular and RxJS to native cross-platform mini-apps with ByteDance Lynx
+              and responsive Next.js web applications, I bring complex data and user interfaces
+              together into fast, reliable software.
             </p>
 
             {/* Subhead */}
@@ -142,109 +150,223 @@ export function AboutView() {
           <div className="space-y-6 max-w-2xl animate-in fade-in duration-200">
             {/* Header info */}
             <div className="border-b border-rule/50 dark:border-white/10 pb-4">
-              <div className="flex items-center justify-between mb-2">
-                <h2 className="text-base sm:text-lg font-semibold text-ink-strong dark:text-white">
-                  Curriculum Vitae
-                </h2>
-                <div className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                <div>
+                  <h2 className="text-lg sm:text-xl font-bold text-ink-strong dark:text-white">
+                    Nguyễn Đức Anh
+                  </h2>
+                  <p className="text-xs sm:text-[13px] font-medium text-ink-mute dark:text-zinc-300 mt-0.5">
+                    Frontend Developer — ReactJS / Lynx / Next.js / Angular / Vue
+                  </p>
+                </div>
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full shrink-0 w-fit">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Available for collaborations
+                  Available for opportunities
                 </div>
               </div>
-              <p className="text-xs text-ink-mute dark:text-zinc-400">
-                48 Months of Design Engineering, Creative Production &amp; Frontend Architecture.
-              </p>
+
+              {/* Metadata row */}
+              <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-ink-mute dark:text-zinc-400 pt-1">
+                <span>📍 Hanoi, Vietnam</span>
+                <span>•</span>
+                <span>✉️ ngn.ducanhwork@gmail.com</span>
+                <span>•</span>
+                <span>📞 0357643988</span>
+              </div>
             </div>
 
-            {/* Experience */}
-            <div className="space-y-4">
+            {/* Experience Section */}
+            <div className="space-y-5">
               <h4 className="text-[12px] font-mono uppercase tracking-wider text-ink-faint dark:text-zinc-500">
-                Experience
+                Professional Experience
               </h4>
 
-              <div className="space-y-3">
-                <div className="border-l-2 border-[#f59e0b] pl-3.5 py-0.5">
-                  <div className="flex items-baseline justify-between text-[13px]">
-                    <span className="font-semibold text-ink-strong dark:text-white">
-                      Lead Creative Developer &amp; Design Engineer
-                    </span>
-                    <span className="text-xs font-mono text-ink-mute dark:text-zinc-500">
-                      2024 — Present
-                    </span>
+              {/* Company: Vivas */}
+              <div className="space-y-4">
+                <div className="flex items-baseline justify-between border-b border-rule/30 dark:border-white/10 pb-1.5">
+                  <div>
+                    <h3 className="text-[14px] font-bold text-ink-strong dark:text-white">
+                      Frontend Developer — Vivas
+                    </h3>
+                    <span className="text-xs text-ink-mute dark:text-zinc-400">Hanoi, Vietnam</span>
                   </div>
-                  <p className="text-[12.5px] text-ink-mute dark:text-zinc-400 mt-1">
-                    Directing interactive web experiences, bespoke spring physics, tactile UI
-                    frameworks, and WebGL canvas simulations.
-                  </p>
+                  <span className="text-xs font-mono text-[#f59e0b] font-medium">
+                    10/2024 — Present
+                  </span>
                 </div>
 
-                <div className="border-l-2 border-rule/70 dark:border-white/20 pl-3.5 py-0.5">
+                {/* Project 1: nFM */}
+                <div className="border-l-2 border-[#f59e0b] pl-3.5 py-0.5 space-y-1.5">
                   <div className="flex items-baseline justify-between text-[13px]">
                     <span className="font-semibold text-ink-strong dark:text-white">
-                      Senior Frontend Engineer
+                      nFM — Network Fault Management
                     </span>
                     <span className="text-xs font-mono text-ink-mute dark:text-zinc-500">
-                      2022 — 2024
+                      Nov 2025 — Present
                     </span>
                   </div>
-                  <p className="text-[12.5px] text-ink-mute dark:text-zinc-400 mt-1">
-                    Building scalable Next.js architectures, design system component libraries, and
-                    60/120fps motion optimization.
-                  </p>
+                  <div className="flex flex-wrap gap-1 text-[11px] font-mono text-ink-mute dark:text-zinc-400">
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Angular</span>
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">NgRx</span>
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">RxJS</span>
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">PrimeNG</span>
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Chart.js</span>
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">@ngx-translate</span>
+                  </div>
+                  <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
+                    <li>
+                      Built alarm notification configuration, group rules, and dispatch history (SMS alerts to on-duty engineers) with manual dispatch flow.
+                    </li>
+                    <li>
+                      Built alarm dashboard with provincial &amp; regional drill-down for telecom connectivity drop monitoring.
+                    </li>
+                    <li>
+                      Built shift dashboard with shift-scoped KPI views and automated ticket creation configuration (alarm &rarr; ticket).
+                    </li>
+                    <li>
+                      Built alarm, cell, RRU, site, and hardware report modules with Excel/CSV export and production data reconciliation.
+                    </li>
+                    <li>
+                      Contributed to shared realtime alert table and incident ticket monitoring area with severity coloring and live actions.
+                    </li>
+                    <li>
+                      Leveraged AI-assisted development workflow (Claude Code with repo-level agent rules).
+                    </li>
+                  </ul>
                 </div>
 
-                <div className="border-l-2 border-rule/70 dark:border-white/20 pl-3.5 py-0.5">
+                {/* Project 2: Minapp GDS */}
+                <div className="border-l-2 border-rule/70 dark:border-white/20 pl-3.5 py-0.5 space-y-1.5">
                   <div className="flex items-baseline justify-between text-[13px]">
                     <span className="font-semibold text-ink-strong dark:text-white">
-                      Creative Technologist
+                      Minapp GDS — SuperApp Mini-App &amp; Landing Page (MyTV OTT)
                     </span>
                     <span className="text-xs font-mono text-ink-mute dark:text-zinc-500">
-                      2020 — 2022
+                      Oct 2024 — Present
                     </span>
                   </div>
-                  <p className="text-[12.5px] text-ink-mute dark:text-zinc-400 mt-1">
-                    Experimental web typography, Three.js shaders, generative art, and tactile web
-                    interfaces.
-                  </p>
+                  <div className="flex flex-wrap gap-1 text-[11px] font-mono text-ink-mute dark:text-zinc-400">
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Lynx (ByteDance)</span>
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">ReactJS</span>
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Next.js</span>
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Zustand</span>
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">i18next / next-intl</span>
+                  </div>
+                  <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
+                    <li>
+                      Built autopay mini-app with ByteDance Lynx rendering native components instead of the DOM, handling mobile top-up, electricity, and water bill lookup, registration, and confirmation.
+                    </li>
+                    <li>
+                      Handled on-screen keyboard avoidance and device safe areas in payment confirmation sheets for seamless small-screen mobile UX.
+                    </li>
+                    <li>
+                      Built MyTV subscription landing page with Next.js and Zustand for package catalogue and checkout inside SuperApp WebView.
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Project 3: Omni Channel */}
+                <div className="border-l-2 border-rule/70 dark:border-white/20 pl-3.5 py-0.5 space-y-1.5">
+                  <div className="flex items-baseline justify-between text-[13px]">
+                    <span className="font-semibold text-ink-strong dark:text-white">
+                      Omni Channel, BI Dashboard &amp; Brand Portals
+                    </span>
+                    <span className="text-xs font-mono text-ink-mute dark:text-zinc-500">
+                      Apr 2025 — Aug 2026
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1 text-[11px] font-mono text-ink-mute dark:text-zinc-400">
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Vue 3</span>
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">TypeScript</span>
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Tailwind CSS</span>
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Nuxt</span>
+                    <span className="px-1.5 py-0.2 rounded bg-ink/5 dark:bg-white/5">Vite</span>
+                  </div>
+                  <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
+                    <li>
+                      Built and maintained Omni Channel admin CMS and BI dashboard platform for data exploration, data lake, and ticket views.
+                    </li>
+                    <li>
+                      Delivered second-brand web properties and CMS using Vue 3 with Nuxt for public sites and a custom Vue admin app.
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
 
-            {/* Core Stack */}
+            {/* Education & Languages */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="p-3.5 rounded-lg border border-rule/50 dark:border-white/10 bg-surface-1/30 dark:bg-white/[0.02] space-y-1">
+                <h4 className="text-[11px] font-mono uppercase tracking-wider text-ink-faint dark:text-zinc-500">
+                  Education
+                </h4>
+                <div className="text-[13px] font-semibold text-ink-strong dark:text-white">
+                  Bachelor of Information Technology
+                </div>
+                <div className="text-xs text-ink-mute dark:text-zinc-400">
+                  Hanoi University of Natural Resources and Environment (2024)
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-lg border border-rule/50 dark:border-white/10 bg-surface-1/30 dark:bg-white/[0.02] space-y-1">
+                <h4 className="text-[11px] font-mono uppercase tracking-wider text-ink-faint dark:text-zinc-500">
+                  Languages
+                </h4>
+                <div className="text-xs text-ink-strong dark:text-zinc-200">
+                  <span className="font-semibold">Vietnamese:</span> Native
+                </div>
+                <div className="text-xs text-ink-strong dark:text-zinc-200">
+                  <span className="font-semibold">English:</span> Working proficiency (business communication)
+                </div>
+              </div>
+            </div>
+
+            {/* Technical Skills Matrix */}
             <div className="space-y-3 pt-2">
               <h4 className="text-[12px] font-mono uppercase tracking-wider text-ink-faint dark:text-zinc-500">
-                Core Technologies
+                Technical Skills
               </h4>
-              <div className="flex flex-wrap gap-1.5 text-xs">
-                {[
-                  'React 19',
-                  'Next.js 15',
-                  'TypeScript',
-                  'Tailwind CSS',
-                  'Framer Motion',
-                  'Three.js',
-                  'GLSL Shaders',
-                  'GSAP',
-                  'Lenis',
-                  'Apple HIG',
-                  'OKLCH Colors',
-                  'Kokonut UI',
-                ].map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 rounded-md bg-ink/[0.04] dark:bg-white/[0.06] border border-rule/40 dark:border-white/10 text-ink dark:text-zinc-300 font-mono text-[11px]"
-                  >
-                    {tech}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div className="p-2.5 rounded-md bg-ink/[0.03] dark:bg-white/[0.03] border border-rule/40 dark:border-white/10">
+                  <span className="font-semibold text-ink-strong dark:text-white block mb-1">
+                    Languages &amp; Core:
                   </span>
-                ))}
+                  <span className="text-ink-mute dark:text-zinc-400 font-mono text-[11px]">
+                    TypeScript, JavaScript (ES6+), HTML5, CSS3/SCSS
+                  </span>
+                </div>
+                <div className="p-2.5 rounded-md bg-ink/[0.03] dark:bg-white/[0.03] border border-rule/40 dark:border-white/10">
+                  <span className="font-semibold text-ink-strong dark:text-white block mb-1">
+                    Frameworks:
+                  </span>
+                  <span className="text-ink-mute dark:text-zinc-400 font-mono text-[11px]">
+                    ReactJS, Lynx (native), Next.js, Angular, Vue 3, Nuxt
+                  </span>
+                </div>
+                <div className="p-2.5 rounded-md bg-ink/[0.03] dark:bg-white/[0.03] border border-rule/40 dark:border-white/10">
+                  <span className="font-semibold text-ink-strong dark:text-white block mb-1">
+                    State &amp; Reactive:
+                  </span>
+                  <span className="text-ink-mute dark:text-zinc-400 font-mono text-[11px]">
+                    NgRx, RxJS, Redux, Zustand, RESTful APIs
+                  </span>
+                </div>
+                <div className="p-2.5 rounded-md bg-ink/[0.03] dark:bg-white/[0.03] border border-rule/40 dark:border-white/10">
+                  <span className="font-semibold text-ink-strong dark:text-white block mb-1">
+                    Tooling &amp; DevOps:
+                  </span>
+                  <span className="text-ink-mute dark:text-zinc-400 font-mono text-[11px]">
+                    Rspack, Vite, PrimeNG, Chart.js, Git, GitLab CI, Docker
+                  </span>
+                </div>
               </div>
             </div>
 
-            {/* Contact Actions */}
-            <div className="pt-4 border-t border-rule/50 dark:border-white/10 flex flex-wrap items-center gap-3">
+            {/* Quick Contact & Action Buttons */}
+            <div className="pt-4 border-t border-rule/50 dark:border-white/10 flex flex-wrap items-center gap-2.5">
               <button
                 onClick={handleCopyEmail}
-                className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-ink dark:bg-white text-white dark:text-black hover:opacity-90 transition-opacity flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-ink dark:bg-white text-white dark:text-black hover:opacity-90 transition-opacity flex items-center gap-1.5"
               >
                 {copiedEmail ? (
                   <>
@@ -255,17 +377,44 @@ export function AboutView() {
                   </>
                 ) : (
                   <>
-                    <span>Copy Email</span>
-                    <span className="text-[11px] opacity-70">ngn.ducanhwork@gmail.com</span>
+                    <span>✉️ Copy Email</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                onClick={handleCopyPhone}
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] transition-colors flex items-center gap-1.5"
+              >
+                {copiedPhone ? (
+                  <>
+                    <svg className="w-3.5 h-3.5 text-emerald-500" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.2">
+                      <path d="M2.5 6.2L4.8 8.5L9.5 3.8" />
+                    </svg>
+                    <span>Copied 0357643988!</span>
+                  </>
+                ) : (
+                  <>
+                    <span>📞 0357643988</span>
                   </>
                 )}
               </button>
 
               <a
-                href="https://github.com/ducanh"
+                href="https://linkedin.com/in/dawork"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] transition-colors flex items-center gap-1"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] transition-colors flex items-center gap-1"
+              >
+                <span>LinkedIn</span>
+                <span className="text-ink-mute dark:text-zinc-500">&rarr;</span>
+              </a>
+
+              <a
+                href="https://github.com/nducanh1010"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] transition-colors flex items-center gap-1"
               >
                 <span>GitHub</span>
                 <span className="text-ink-mute dark:text-zinc-500">&rarr;</span>
@@ -283,67 +432,60 @@ export function AboutView() {
                 Infinite Curiosities (∞)
               </h2>
               <p className="text-xs text-ink-mute dark:text-zinc-400">
-                The disciplines, objects, and obsessions outside the editor that train my taste.
+                The engineering paradigms, architectures, and habits that define my approach to building software.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Card 1: Hardware & Tactile Tools */}
+              {/* Card 1 */}
               <div className="p-4 rounded-xl border border-rule/50 dark:border-white/10 bg-surface-1/30 dark:bg-white/[0.02] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="text-[#f59e0b] text-sm">◆</span>
                   <h4 className="text-[13px] font-semibold text-ink-strong dark:text-white">
-                    Hardware &amp; Tactility
+                    Cross-Platform &amp; Native Engines
                   </h4>
                 </div>
                 <p className="text-xs text-ink-mute dark:text-zinc-400 leading-relaxed">
-                  Custom mechanical keyboards (brass weight, lubed tactile switches), Dieter Rams &amp;
-                  1960s Braun audio functionalism, Teenage Engineering OP-1, physical dials &amp; rotary
-                  encoders.
+                  ByteDance Lynx internals, native component hierarchy without DOM overhead, SuperApp mini-app ecosystems, mobile safe-area mechanics, and virtual keyboard avoidance.
                 </p>
               </div>
 
-              {/* Card 2: Visual Systems & Typography */}
+              {/* Card 2 */}
               <div className="p-4 rounded-xl border border-rule/50 dark:border-white/10 bg-surface-1/30 dark:bg-white/[0.02] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="text-[#f59e0b] text-sm">◆</span>
                   <h4 className="text-[13px] font-semibold text-ink-strong dark:text-white">
-                    Visual Systems &amp; Print
+                    Reactive Telecom Telemetry
                   </h4>
                 </div>
                 <p className="text-xs text-ink-mute dark:text-zinc-400 leading-relaxed">
-                  Swiss Style (International Typographic Style), Josef Müller-Brockmann grid
-                  structures, visionOS liquid glass refraction, brutalist editorial print &amp; 35mm
-                  monochrome film grain.
+                  High-frequency alarm streams with RxJS, state machines in NgRx, province-level geographic drill-downs, fault-tolerant telemetry, and shift-scoped KPI monitoring.
                 </p>
               </div>
 
-              {/* Card 3: Math & Computation */}
+              {/* Card 3 */}
               <div className="p-4 rounded-xl border border-rule/50 dark:border-white/10 bg-surface-1/30 dark:bg-white/[0.02] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="text-[#f59e0b] text-sm">◆</span>
                   <h4 className="text-[13px] font-semibold text-ink-strong dark:text-white">
-                    Math &amp; Graphics
+                    Modern Tooling &amp; AI Workflows
                   </h4>
                 </div>
                 <p className="text-xs text-ink-mute dark:text-zinc-400 leading-relaxed">
-                  Fragment shaders (Raymarching, SDFs), spring-mass-damper physics equations,
-                  real-time fluid dynamics on GPU, zero-dependency canvas engines.
+                  Rspack, Vite, Next.js App Router, agentic development workflows with Claude Code and custom repo-level rules, high-throughput Excel/CSV export workers.
                 </p>
               </div>
 
-              {/* Card 4: Atmosphere & Rituals */}
+              {/* Card 4 */}
               <div className="p-4 rounded-xl border border-rule/50 dark:border-white/10 bg-surface-1/30 dark:bg-white/[0.02] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="text-[#f59e0b] text-sm">◆</span>
                   <h4 className="text-[13px] font-semibold text-ink-strong dark:text-white">
-                    Atmosphere &amp; Rituals
+                    Interface Craft &amp; Hanoi Rituals
                   </h4>
                 </div>
                 <p className="text-xs text-ink-mute dark:text-zinc-400 leading-relaxed">
-                  Raindrops running down window panes, single-origin V60 pour-over coffee (light
-                  roast Ethiopia &amp; Kenya), late-night coding with ambient electronica (Brian Eno,
-                  Jon Hopkins).
+                  Dark Mode OLED contrast, tactile micro-interactions, responsive mobile web design, custom mechanical switches, and specialty pour-over coffee around Hanoi.
                 </p>
               </div>
             </div>
