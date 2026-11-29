@@ -41,6 +41,8 @@ export interface WindowContextValue {
   toggleWindow: (id: WindowId) => void;
   updateWindowPosition: (id: WindowId, position: { x: number; y: number }) => void;
   updateWindowSize: (id: WindowId, size: { width: number; height: number }) => void;
+  isRainWallpaper: boolean;
+  toggleRainWallpaper: () => void;
 }
 
 export const INITIAL_WINDOWS: Record<WindowId, WindowConfig> = {
@@ -56,12 +58,12 @@ export const INITIAL_WINDOWS: Record<WindowId, WindowConfig> = {
   },
   about: {
     id: 'about',
-    title: 'About.txt',
-    label: 'About.txt',
+    title: 'Information about: Anh Nguyen, ngn.ducanhwork@gmail.com',
+    label: 'About me',
     iconName: 'file-text',
-    defaultPosition: { x: 60, y: 110 },
-    defaultSize: { width: 540, height: 460 },
-    minSize: { width: 360, height: 320 },
+    defaultPosition: { x: 120, y: 70 },
+    defaultSize: { width: 720, height: 530 },
+    minSize: { width: 480, height: 380 },
     initiallyOpen: false,
   },
   journal: {

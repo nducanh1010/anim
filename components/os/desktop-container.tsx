@@ -32,7 +32,7 @@ export function DesktopContainer({ posts }: DesktopContainerProps) {
             <WorksView />
           </WindowFrame>
 
-          <WindowFrame id="about" dragConstraintsRef={containerRef}>
+          <WindowFrame id="about" dragConstraintsRef={containerRef} noPadding>
             <AboutView />
           </WindowFrame>
 

@@ -9,9 +9,10 @@ interface WindowFrameProps {
   id: WindowId;
   children: React.ReactNode;
   dragConstraintsRef?: React.RefObject<HTMLDivElement | null>;
+  noPadding?: boolean;
 }
 
-export function WindowFrame({ id, children, dragConstraintsRef }: WindowFrameProps) {
+export function WindowFrame({ id, children, dragConstraintsRef, noPadding }: WindowFrameProps) {
   const {
     windows,
     activeWindowId,
@@ -102,7 +103,13 @@ export function WindowFrame({ id, children, dragConstraintsRef }: WindowFramePro
           />
 
           {/* Window Content Body */}
-          <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 text-ink dark:text-[#e5e5e5] selection:bg-accent/20">
+          <div
+            className={`flex-1 min-h-0 text-ink dark:text-[#e5e5e5] selection:bg-accent/20 ${
+              noPadding
+                ? 'overflow-hidden flex flex-col'
+                : 'overflow-y-auto overflow-x-hidden p-4 sm:p-6'
+            }`}
+          >
             {children}
           </div>
         </motion.div>
@@ -123,6 +130,7 @@ interface TitleBarProps {
 }
 
 function TitleBar({
+  id,
   title,
   isActive,
   isMaximized,
@@ -141,89 +149,103 @@ function TitleBar({
           : 'bg-transparent border-rule/40 dark:border-white/10'
       }`}
     >
-      {/* Left: Traffic Lights (Clean Apple circles with micro-icons on hover) */}
-      <div className="flex items-center gap-2 py-1 group/traffic">
-        {/* Close (Red) */}
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onClose();
-          }}
-          className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
-            isActive ? 'bg-[#ff5f57]' : 'bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#ff5f57]'
-          }`}
-          aria-label="Close window"
-        >
-          <svg
-            className="w-2 h-2 text-black/60 opacity-0 group-hover/traffic:opacity-100 transition-opacity"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
+      {/* Left: Traffic Lights & (if about) left-aligned title like ByChudy */}
+      <div className="flex items-center gap-3.5 min-w-0">
+        <div className="flex items-center gap-2 py-1 group/traffic shrink-0">
+          {/* Close (Red) */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
+            className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
+              isActive ? 'bg-[#ff5f57]' : 'bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#ff5f57]'
+            }`}
+            aria-label="Close window"
           >
-            <line x1="6" y1="6" x2="18" y2="18" />
-            <line x1="6" y1="18" x2="18" y2="6" />
-          </svg>
-        </button>
+            <svg
+              className="w-2 h-2 text-black/60 opacity-0 group-hover/traffic:opacity-100 transition-opacity"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+            >
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="6" y1="18" x2="18" y2="6" />
+            </svg>
+          </button>
 
-        {/* Minimize (Yellow) */}
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onMinimize();
-          }}
-          className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
-            isActive ? 'bg-[#febc2e]' : 'bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#febc2e]'
-          }`}
-          aria-label="Minimize window"
-        >
-          <svg
-            className="w-2 h-2 text-black/60 opacity-0 group-hover/traffic:opacity-100 transition-opacity"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3.5"
-            strokeLinecap="round"
+          {/* Minimize (Yellow) */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onMinimize();
+            }}
+            className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
+              isActive ? 'bg-[#febc2e]' : 'bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#febc2e]'
+            }`}
+            aria-label="Minimize window"
           >
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-        </button>
+            <svg
+              className="w-2 h-2 text-black/60 opacity-0 group-hover/traffic:opacity-100 transition-opacity"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            >
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
 
-        {/* Maximize (Green) */}
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onMaximize();
-          }}
-          className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
-            isActive ? 'bg-[#28c840]' : 'bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#28c840]'
-          }`}
-          aria-label={isMaximized ? 'Restore window' : 'Maximize window'}
-        >
-          <svg
-            className="w-1.5 h-1.5 text-black/60 opacity-0 group-hover/traffic:opacity-100 transition-opacity"
-            viewBox="0 0 24 24"
-            fill="currentColor"
+          {/* Maximize (Green) */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onMaximize();
+            }}
+            className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
+              isActive ? 'bg-[#28c840]' : 'bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#28c840]'
+            }`}
+            aria-label={isMaximized ? 'Restore window' : 'Maximize window'}
           >
-            <path d="M4 4h7L4 11V4zm16 16h-7l7-7v7z" />
-          </svg>
-        </button>
+            <svg
+              className="w-1.5 h-1.5 text-black/60 opacity-0 group-hover/traffic:opacity-100 transition-opacity"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M4 4h7L4 11V4zm16 16h-7l7-7v7z" />
+            </svg>
+          </button>
+        </div>
+
+        {id === 'about' && (
+          <span
+            className={`text-[13px] font-sans font-medium tracking-tight truncate ${
+              isActive ? 'text-ink-strong dark:text-zinc-100' : 'text-ink-mute dark:text-zinc-500'
+            }`}
+          >
+            {title}
+          </span>
+        )}
       </div>
 
-      {/* Center: Title (SF Pro Text Medium) */}
-      <div className="flex items-center justify-center flex-1 mx-3 truncate">
-        <span
-          className={`text-[13px] font-sans font-medium tracking-tight truncate ${
-            isActive ? 'text-ink-strong' : 'text-ink-mute'
-          }`}
-        >
-          {title}
-        </span>
-      </div>
+      {/* Center: Title (SF Pro Text Medium) for windows other than about */}
+      {id !== 'about' && (
+        <div className="flex items-center justify-center flex-1 mx-3 truncate">
+          <span
+            className={`text-[13px] font-sans font-medium tracking-tight truncate ${
+              isActive ? 'text-ink-strong' : 'text-ink-mute'
+            }`}
+          >
+            {title}
+          </span>
+        </div>
+      )}
 
       {/* Right spacer for symmetrical centering */}
-      <div className="w-12 flex justify-end">
+      <div className="w-12 flex justify-end shrink-0">
         {isMaximized && (
           <span className="text-[10px] font-mono text-ink-faint uppercase tracking-wider">
             Expanded
