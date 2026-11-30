@@ -8,7 +8,7 @@ export function MailView() {
 
   const initialDraft: DraftEmail = {
     from: '',
-    toName: 'Nguyễn Đức Anh',
+    toName: 'Duc Anh Nguyen',
     toEmail: 'ngn.ducanhwork@gmail.com',
     subject: 'Project Inquiry & Collaboration',
     body: 'Hi Duc Anh,\n\nI was reviewing your portfolio and wanted to reach out regarding a potential frontend engineering project / collaboration.\n\nBest regards,',
@@ -29,7 +29,7 @@ export function MailView() {
             New Message
           </h2>
           <p className="text-xs font-mono text-ink-mute">
-            To: <span className="text-accent font-medium">Nguyễn Đức Anh (ngn.ducanhwork@gmail.com)</span>
+            To: <span className="text-accent font-medium">Duc Anh Nguyen (ngn.ducanhwork@gmail.com)</span>
           </p>
         </div>
 
@@ -45,7 +45,7 @@ export function MailView() {
           draft={initialDraft}
           undoSeconds={5}
           onSend={handleSend}
-          className="w-full shadow-md"
+          className="w-full "
         />
 
         {sentSuccess && (

@@ -43,7 +43,7 @@ export function DesktopCanvas({ children }: DesktopCanvasProps) {
 
 
         {/* System Desktop Icons (Left side) */}
-        <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-10 hover:z-[9999] flex flex-row sm:flex-col gap-4 sm:gap-5 flex-wrap transition-[z-index]">
+        <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-[2] flex flex-row sm:flex-col gap-4 sm:gap-5 flex-wrap">
           {iconList.map((item) => (
             <DesktopIcon
               key={item.id}

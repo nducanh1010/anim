@@ -79,7 +79,7 @@ export function Dock() {
 
   return (
     <footer
-      className="fixed right-2.5 sm:right-auto sm:left-1/2 top-1/2 -translate-y-1/2 sm:top-auto sm:bottom-3 sm:-translate-x-1/2 sm:translate-y-0 z-50 flex flex-col sm:flex-row items-center sm:items-end gap-1.5 p-1.5 sm:px-3 sm:py-1.5 rounded-2xl bg-surface-0/80 dark:bg-surface-0/80 backdrop-blur-2xl border border-rule/50 dark:border-white/10 shadow-[0_20px_48px_-8px_rgba(0,0,0,0.35)] dark:shadow-[0_24px_56px_-8px_rgba(0,0,0,0.65)] select-none"
+      className="fixed bottom-[max(0.625rem,env(safe-area-inset-bottom))] sm:bottom-3 left-1/2 -translate-x-1/2 z-40 flex flex-row items-center sm:items-end gap-1.5 p-1.5 sm:px-3 sm:py-1.5 rounded-2xl bg-surface-0/85 dark:bg-[#121212]/85 backdrop-blur-2xl border border-rule/50 dark:border-white/10 shadow-[0_20px_48px_-8px_rgba(0,0,0,0.35)] dark:shadow-[0_24px_56px_-8px_rgba(0,0,0,0.65)] select-none max-w-[calc(100vw-1.5rem)]"
     >
       {/* Works — Projects */}
       <DockItem
@@ -112,7 +112,7 @@ export function Dock() {
       <DockItem
         label="Telegram"
         iconPath="/icons/dock/telegram.svg"
-        href="https://t.me/ducanh"
+        href="https://t.me/ducanhnh"
       />
 
       {/* Terminal — zsh */}
@@ -124,7 +124,7 @@ export function Dock() {
         onClick={() => toggleWindow('terminal')}
       />
 
-      <div className="w-5 h-px sm:w-px sm:h-5 bg-rule/50 dark:bg-white/10 my-0.5 sm:my-0 sm:mx-0.5 self-center" />
+      <div className="w-px h-5 bg-rule/50 dark:bg-white/10 mx-0.5 self-center" />
 
       {/* Bin of ideas (The Graveyard) */}
       <DockItem

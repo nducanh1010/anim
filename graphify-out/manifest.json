@@ -169,9 +169,9 @@
     "semantic_hash": ""
   },
   "components/footer.tsx": {
-    "mtime": 1795973630.7782984,
-    "seen": 1796041920.4175863,
-    "ast_hash": "2e18d66ce75964d1723a243f330042ac",
+    "mtime": 1796062168.0786912,
+    "seen": 1796062230.0669572,
+    "ast_hash": "1f666c656ca67036da7cdf6fe43d913b",
     "semantic_hash": ""
   },
   "components/header.tsx": {
@@ -211,9 +211,9 @@
     "semantic_hash": ""
   },
   "components/os/desktop-canvas.tsx": {
-    "mtime": 1796056895.0793128,
-    "seen": 1796057011.9465554,
-    "ast_hash": "fd2184ad1070f63e4460bb1d4ffd5504",
+    "mtime": 1796065227.3683114,
+    "seen": 1796065300.7623007,
+    "ast_hash": "931c57e18f68279e4e44d4eb1681809f",
     "semantic_hash": ""
   },
   "components/os/desktop-container.tsx": {
@@ -235,9 +235,9 @@
     "semantic_hash": ""
   },
   "components/os/dock.tsx": {
-    "mtime": 1796060379.3130102,
-    "seen": 1796060583.527051,
-    "ast_hash": "9de99b03316b6ef87733d851e64505f8",
+    "mtime": 1796065197.5395446,
+    "seen": 1796065300.7632995,
+    "ast_hash": "6cd2d2885aad0c1293ab81ab3561780d",
     "semantic_hash": ""
   },
   "components/os/top-menu-bar.tsx": {
@@ -247,9 +247,9 @@
     "semantic_hash": ""
   },
   "components/os/views/about-view.tsx": {
-    "mtime": 1796060502.195446,
-    "seen": 1796060583.527051,
-    "ast_hash": "0a77bc59272d0b51c6eb9222dcc7375c",
+    "mtime": 1796065151.3215284,
+    "seen": 1796065300.7632995,
+    "ast_hash": "f0965a3d6274122d50c51459084154fc",
     "semantic_hash": ""
   },
   "components/os/views/journal-view.tsx": {
@@ -271,9 +271,9 @@
     "semantic_hash": ""
   },
   "components/os/window-frame.tsx": {
-    "mtime": 1795974364.5008187,
-    "seen": 1796041920.4175863,
-    "ast_hash": "0e40bc7ca59c21ab763a3736dc9de090",
+    "mtime": 1796065214.089843,
+    "seen": 1796065300.7653,
+    "ast_hash": "73d324b8ac490b8dcafced026ca51f00",
     "semantic_hash": ""
   },
   "components/post/post-body.tsx": {
@@ -475,9 +475,9 @@
     "semantic_hash": "8f84d783b4706931420d94e2153786a7"
   },
   "lib/os/types.ts": {
-    "mtime": 1796060399.7756996,
-    "seen": 1796060583.5383756,
-    "ast_hash": "8e33367a9986bb82bcba202b481dab24",
+    "mtime": 1796065168.965873,
+    "seen": 1796065300.7713034,
+    "ast_hash": "08bf1521297dd35eca52c2bcc7403102",
     "semantic_hash": ""
   },
   "lib/os/window-context.tsx": {
@@ -1879,9 +1879,9 @@
     "semantic_hash": ""
   },
   "components/os/views/terminal/contact-card.tsx": {
-    "mtime": 1796041851.1578205,
-    "seen": 1796041920.4175863,
-    "ast_hash": "7a2903b9c966a873e2313ed3087fa462",
+    "mtime": 1796062172.2562473,
+    "seen": 1796062230.0709577,
+    "ast_hash": "402ca38b193772c6c2124e97c0649534",
     "semantic_hash": ""
   },
   "components/os/views/terminal/project-card.tsx": {
@@ -1921,9 +1921,9 @@
     "semantic_hash": ""
   },
   "lib/terminal/assistant-engine.ts": {
-    "mtime": 1796041851.18282,
-    "seen": 1796041920.4175863,
-    "ast_hash": "079e8f3514e50613871d0506539e4d27",
+    "mtime": 1796065176.8390968,
+    "seen": 1796065300.772303,
+    "ast_hash": "9f9b6ed37719ea70ad6f61ed85d7e091",
     "semantic_hash": ""
   },
   ".agents/skills/setup-matt-pocock-skills/SKILL.md": {
@@ -11395,9 +11395,9 @@
     "semantic_hash": ""
   },
   "components/os/views/mail-view.tsx": {
-    "mtime": 1796060422.6000612,
-    "seen": 1796060583.5284495,
-    "ast_hash": "c32878a3ca7a6e8c558b88b022afe3e5",
+    "mtime": 1796065163.689409,
+    "seen": 1796065300.7632995,
+    "ast_hash": "ec49df8676b0c7e5ace60dc2448c3a1b",
     "semantic_hash": ""
   },
   "package-lock.json": {

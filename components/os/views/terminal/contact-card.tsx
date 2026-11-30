@@ -13,14 +13,14 @@ export function ContactCard() {
     },
     {
       label: 'Telegram',
-      value: '@ducanh',
-      href: 'https://t.me/ducanh',
+      value: '@ducanhnh',
+      href: 'https://t.me/ducanhnh',
       sub: 'Direct messaging',
     },
     {
       label: 'GitHub',
-      value: 'github.com/ducanh',
-      href: 'https://github.com/ducanh',
+      value: 'github.com/nducanh1010',
+      href: 'https://github.com/nducanh1010',
       sub: 'Open-source & repositories',
     },
     {

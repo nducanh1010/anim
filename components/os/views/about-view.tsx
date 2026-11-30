@@ -154,7 +154,7 @@ export function AboutView() {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
                 <div>
                   <h2 className="text-lg sm:text-xl font-bold text-ink-strong dark:text-white">
-                    Nguyễn Đức Anh
+                    Duc Anh Nguyen
                   </h2>
                   <p className="text-xs sm:text-[13px] font-medium text-ink-mute dark:text-zinc-300 mt-0.5">
                     Frontend Developer — ReactJS / Lynx / Next.js / Angular / Vue
@@ -408,6 +408,16 @@ export function AboutView() {
                 className="px-3 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] active:scale-95 transition-all flex items-center gap-1"
               >
                 <span>LinkedIn</span>
+                <span className="text-ink-mute dark:text-zinc-500">&rarr;</span>
+              </a>
+
+              <a
+                href="https://t.me/ducanhnh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] active:scale-95 transition-all flex items-center gap-1"
+              >
+                <span>Telegram</span>
                 <span className="text-ink-mute dark:text-zinc-500">&rarr;</span>
               </a>
 

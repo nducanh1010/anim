@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React, { useRef } from 'react';
-import { motion, AnimatePresence, useDragControls } from 'framer-motion';
-import { useWindowManager } from '@/lib/os/window-context';
-import { WindowId } from '@/lib/os/types';
+import React, { useRef } from "react";
+import { motion, AnimatePresence, useDragControls } from "framer-motion";
+import { useWindowManager } from "@/lib/os/window-context";
+import { WindowId } from "@/lib/os/types";
 
 interface WindowFrameProps {
   id: WindowId;
@@ -12,7 +12,12 @@ interface WindowFrameProps {
   noPadding?: boolean;
 }
 
-export function WindowFrame({ id, children, dragConstraintsRef, noPadding }: WindowFrameProps) {
+export function WindowFrame({
+  id,
+  children,
+  dragConstraintsRef,
+  noPadding,
+}: WindowFrameProps) {
   const {
     windows,
     activeWindowId,
@@ -32,8 +37,8 @@ export function WindowFrame({ id, children, dragConstraintsRef, noPadding }: Win
       setIsMobile(window.innerWidth < 640);
     };
     checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   const isMounted = Boolean(win && win.isOpen && !win.isMinimized);
@@ -53,7 +58,7 @@ export function WindowFrame({ id, children, dragConstraintsRef, noPadding }: Win
             scale: 1,
             y: 0,
             transition: {
-              type: 'spring',
+              type: "spring",
               duration: 0.45,
               bounce: 0.15, // Apple's spring approach (Emil Kowalski)
             },
@@ -76,18 +81,22 @@ export function WindowFrame({ id, children, dragConstraintsRef, noPadding }: Win
           onPointerDown={() => focusWindow(id)}
           style={{
             zIndex: win.zIndex,
-            position: 'absolute',
+            position: "absolute",
             top: isExpanded ? 8 : win.position.y,
             left: isExpanded ? 8 : win.position.x,
-            width: isExpanded ? 'calc(100% - 16px)' : win.size.width,
-            height: isExpanded ? 'calc(100% - 16px)' : win.size.height,
-            maxWidth: 'calc(100vw - 16px)',
-            maxHeight: 'calc(100dvh - 3.5rem)',
+            width: isExpanded ? "calc(100% - 16px)" : win.size.width,
+            height: isExpanded
+              ? isMobile
+                ? "calc(100% - 76px)"
+                : "calc(100% - 16px)"
+              : win.size.height,
+            maxWidth: "calc(100vw - 16px)",
+            maxHeight: isMobile ? "calc(100dvh - 6.75rem)" : "calc(100dvh - 3.5rem)",
           }}
           className={`pointer-events-auto flex flex-col rounded-xl overflow-hidden transition-shadow duration-fast ${
             isActive
-              ? 'shadow-[0_24px_64px_-12px_rgba(0,0,0,0.35),0_0_0_1px_rgba(255,255,255,0.12)] dark:shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.14)]'
-              : 'shadow-[0_12px_36px_-8px_rgba(0,0,0,0.2),0_0_0_1px_rgba(255,255,255,0.06)] dark:shadow-[0_12px_36px_-8px_rgba(0,0,0,0.6)] opacity-95'
+              ? "shadow-[0_24px_64px_-12px_rgba(0,0,0,0.35),0_0_0_1px_rgba(255,255,255,0.12)] dark:shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.14)]"
+              : "shadow-[0_12px_36px_-8px_rgba(0,0,0,0.2),0_0_0_1px_rgba(255,255,255,0.06)] dark:shadow-[0_12px_36px_-8px_rgba(0,0,0,0.6)] opacity-95"
           } bg-surface-0/95 dark:bg-[#0a0a0a]/95 backdrop-blur-2xl border border-rule/80 dark:border-white/15`}
         >
           {/* Title Bar (Drag Handle) */}
@@ -106,8 +115,8 @@ export function WindowFrame({ id, children, dragConstraintsRef, noPadding }: Win
           <div
             className={`flex-1 min-h-0 text-ink dark:text-[#e5e5e5] selection:bg-accent/20 ${
               noPadding
-                ? 'overflow-hidden flex flex-col'
-                : 'overflow-y-auto overflow-x-hidden p-4 sm:p-6'
+                ? "overflow-hidden flex flex-col"
+                : "overflow-y-auto overflow-x-hidden p-4 sm:p-6"
             }`}
           >
             {children}
@@ -145,8 +154,8 @@ function TitleBar({
       onDoubleClick={onMaximize}
       className={`h-10 px-3.5 flex items-center justify-between border-b select-none cursor-grab active:cursor-grabbing transition-colors duration-fast ${
         isActive
-          ? 'bg-ink/5 dark:bg-white/5 border-rule/70 dark:border-white/15'
-          : 'bg-transparent border-rule/40 dark:border-white/10'
+          ? "bg-ink/5 dark:bg-white/5 border-rule/70 dark:border-white/15"
+          : "bg-transparent border-rule/40 dark:border-white/10"
       }`}
     >
       {/* Left: Traffic Lights & (if about) left-aligned title like ByChudy */}
@@ -159,22 +168,12 @@ function TitleBar({
               onClose();
             }}
             className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
-              isActive ? 'bg-[#ff5f57]' : 'bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#ff5f57]'
+              isActive
+                ? "bg-[#ff5f57]"
+                : "bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#ff5f57]"
             }`}
             aria-label="Close window"
-          >
-            <svg
-              className="w-2 h-2 text-black/60 opacity-0 group-hover/traffic:opacity-100 transition-opacity"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-            >
-              <line x1="6" y1="6" x2="18" y2="18" />
-              <line x1="6" y1="18" x2="18" y2="6" />
-            </svg>
-          </button>
+          ></button>
 
           {/* Minimize (Yellow) */}
           <button
@@ -183,21 +182,12 @@ function TitleBar({
               onMinimize();
             }}
             className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
-              isActive ? 'bg-[#febc2e]' : 'bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#febc2e]'
+              isActive
+                ? "bg-[#febc2e]"
+                : "bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#febc2e]"
             }`}
             aria-label="Minimize window"
-          >
-            <svg
-              className="w-2 h-2 text-black/60 opacity-0 group-hover/traffic:opacity-100 transition-opacity"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-            >
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
-          </button>
+          ></button>
 
           {/* Maximize (Green) */}
           <button
@@ -206,24 +196,20 @@ function TitleBar({
               onMaximize();
             }}
             className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
-              isActive ? 'bg-[#28c840]' : 'bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#28c840]'
+              isActive
+                ? "bg-[#28c840]"
+                : "bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#28c840]"
             }`}
-            aria-label={isMaximized ? 'Restore window' : 'Maximize window'}
-          >
-            <svg
-              className="w-1.5 h-1.5 text-black/60 opacity-0 group-hover/traffic:opacity-100 transition-opacity"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path d="M4 4h7L4 11V4zm16 16h-7l7-7v7z" />
-            </svg>
-          </button>
+            aria-label={isMaximized ? "Restore window" : "Maximize window"}
+          ></button>
         </div>
 
-        {id === 'about' && (
+        {id === "about" && (
           <span
             className={`text-[13px] font-sans font-medium tracking-tight truncate ${
-              isActive ? 'text-ink-strong dark:text-zinc-100' : 'text-ink-mute dark:text-zinc-500'
+              isActive
+                ? "text-ink-strong dark:text-zinc-100"
+                : "text-ink-mute dark:text-zinc-500"
             }`}
           >
             {title}
@@ -232,11 +218,11 @@ function TitleBar({
       </div>
 
       {/* Center: Title (SF Pro Text Medium) for windows other than about */}
-      {id !== 'about' && (
+      {id !== "about" && (
         <div className="flex items-center justify-center flex-1 mx-3 truncate">
           <span
             className={`text-[13px] font-sans font-medium tracking-tight truncate ${
-              isActive ? 'text-ink-strong' : 'text-ink-mute'
+              isActive ? "text-ink-strong" : "text-ink-mute"
             }`}
           >
             {title}

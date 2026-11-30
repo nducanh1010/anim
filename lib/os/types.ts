@@ -65,7 +65,7 @@ export const INITIAL_WINDOWS: Record<WindowId, WindowConfig> = {
   },
   about: {
     id: "about",
-    title: "Information about: Nguyễn Đức Anh, ngn.ducanhwork@gmail.com",
+    title: "Information about: Duc Anh Nguyen, ngn.ducanhwork@gmail.com",
     label: "About me",
     iconName: "file-text",
     defaultPosition: { x: 120, y: 70 },
