@@ -5,7 +5,6 @@ import React, { useRef } from 'react';
 import { TopMenuBar } from './top-menu-bar';
 import RainGlassBackground from '@/components/kokonutui/rain-glass-background';
 import { DesktopIcon } from './desktop-icon';
-import { DesktopProjectItem } from './desktop-project-item';
 import { INITIAL_WINDOWS, WindowId } from '@/lib/os/types';
 import { useWindowManager } from '@/lib/os/window-context';
 
@@ -13,41 +12,10 @@ interface DesktopCanvasProps {
   children?: React.ReactNode;
 }
 
-const DESKTOP_PROJECTS = [
-  {
-    id: 'kinetic-type',
-    title: 'Kinetic Motion Library',
-    filename: 'Kinetic_Type.jpg',
-    image: '/images/1.jpg',
-    defaultPosition: { x: 140, y: 30 },
-  },
-  {
-    id: 'spatial-studio',
-    title: 'Spatial Studio OS',
-    filename: 'Spatial_Studio.png',
-    image: '/images/2.jpg',
-    defaultPosition: { x: 300, y: 55 },
-  },
-  {
-    id: 'fluid-canvas',
-    title: 'WebGL Fluid Simulation',
-    filename: 'Fluid_Canvas.jpg',
-    image: '/images/3.jpg',
-    defaultPosition: { x: 140, y: 185 },
-  },
-  {
-    id: 'fintech-system',
-    title: 'Fintech Surface System',
-    filename: 'Fintech_System.png',
-    image: '/images/4.jpg',
-    defaultPosition: { x: 300, y: 210 },
-  },
-];
-
 export function DesktopCanvas({ children }: DesktopCanvasProps) {
-  const { windows, openWindow, closeWindow, isRainWallpaper } = useWindowManager();
+  const { isRainWallpaper } = useWindowManager();
   const iconList = Object.values(INITIAL_WINDOWS).filter((w) =>
-    ['works', 'about', 'journal', 'terminal'].includes(w.id)
+    ['journal', 'terminal'].includes(w.id)
   );
   const canvasRef = useRef<HTMLDivElement>(null);
 
@@ -84,34 +52,6 @@ export function DesktopCanvas({ children }: DesktopCanvasProps) {
               iconName={item.iconName}
             />
           ))}
-        </div>
-
-        {/* Draggable Desktop Project Items (ByChudy concept) */}
-        <div className="hidden md:block">
-          {DESKTOP_PROJECTS.map((proj) => {
-            const isWinOpen =
-              windows[proj.id as WindowId]?.isOpen &&
-              !windows[proj.id as WindowId]?.isMinimized;
-            return (
-              <DesktopProjectItem
-                key={proj.id}
-                id={proj.id}
-                title={proj.title}
-                filename={proj.filename}
-                image={proj.image}
-                defaultPosition={proj.defaultPosition}
-                dragConstraintsRef={canvasRef}
-                isOpen={isWinOpen}
-                onToggle={() => {
-                  if (isWinOpen) {
-                    closeWindow(proj.id as WindowId);
-                  } else {
-                    openWindow(proj.id as WindowId);
-                  }
-                }}
-              />
-            );
-          })}
         </div>
 
         {/* Windows Layer (rendered as children) */}

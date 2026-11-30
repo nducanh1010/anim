@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { useWindowManager } from '@/lib/os/window-context';
 import { WindowId } from '@/lib/os/types';
 
@@ -58,27 +59,24 @@ export function DesktopIcon({ id, label, iconName }: DesktopIconProps) {
           </div>
         )}
 
-        {iconName === 'book-open' && (
-          <div className="w-10 h-10 rounded-lg bg-surface-1 border border-rule/60 shadow-md flex items-center justify-center text-ink-strong">
-            <svg
-              className="w-6 h-6 text-signature"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-            </svg>
-          </div>
+        {(id === 'journal' || iconName === 'book-open') && (
+          <Image
+            src="/icons/dock/pages.svg"
+            alt={label}
+            width={44}
+            height={44}
+            className="w-11 h-11 object-contain drop-shadow-md select-none pointer-events-none"
+          />
         )}
 
-        {iconName === 'terminal' && (
-          <div className="w-10 h-10 rounded-lg bg-palette-ink-9 border border-rule/40 shadow-md flex items-center justify-center text-accent">
-            <span className="font-mono text-xs font-bold">&gt;_</span>
-          </div>
+        {(id === 'terminal' || iconName === 'terminal') && (
+          <Image
+            src="/images/terminal.png"
+            alt={label}
+            width={44}
+            height={44}
+            className="w-11 h-11 object-contain drop-shadow-md select-none pointer-events-none"
+          />
         )}
 
         {/* Indicator dot if window is currently open */}
