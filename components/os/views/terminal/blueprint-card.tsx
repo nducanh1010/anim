@@ -21,7 +21,7 @@ export function BlueprintCard({ blueprint }: BlueprintCardProps) {
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span className="text-[10px] font-mono tracking-widest uppercase text-ink-mute dark:text-neutral-400">
-            Executive Project Blueprint
+            Project Breakdown
           </span>
         </div>
         <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-surface-0 dark:bg-white/10 border border-rule/60 dark:border-white/10 text-ink-strong dark:text-white">
@@ -45,7 +45,7 @@ export function BlueprintCard({ blueprint }: BlueprintCardProps) {
       {/* 3 Configured Studio Skills Matrix */}
       <div className="space-y-2">
         <div className="text-[11px] font-mono uppercase tracking-wider text-ink-faint dark:text-neutral-500">
-          Applied Studio Disciplines
+          Tech Stack & Responsibilities
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
           {/* Frontend */}
@@ -113,7 +113,7 @@ export function BlueprintCard({ blueprint }: BlueprintCardProps) {
       {/* Milestone Phases */}
       <div className="space-y-1.5 pt-1">
         <div className="text-[11px] font-mono uppercase tracking-wider text-ink-faint dark:text-neutral-500">
-          Delivery Roadmap
+          Roadmap
         </div>
         <div className="space-y-1.5">
           {blueprint.milestones.map((m, idx) => (
@@ -146,13 +146,13 @@ export function BlueprintCard({ blueprint }: BlueprintCardProps) {
           </span>
         </div>
         <div className="p-2 rounded-lg bg-surface-0 dark:bg-white/[0.03]">
-          <span className="text-[10px] font-mono text-ink-faint dark:text-neutral-500 uppercase block">Est. Effort</span>
+          <span className="text-[10px] font-mono text-ink-faint dark:text-neutral-500 uppercase block">Effort</span>
           <span className="text-xs font-semibold text-ink-strong dark:text-white font-mono mt-0.5 block">
             {blueprint.estimate.effort}
           </span>
         </div>
         <div className="p-2 rounded-lg bg-surface-0 dark:bg-white/[0.03]">
-          <span className="text-[10px] font-mono text-ink-faint dark:text-neutral-500 uppercase block">Target Budget</span>
+          <span className="text-[10px] font-mono text-ink-faint dark:text-neutral-500 uppercase block">Estimated Budget</span>
           <span className="text-xs font-semibold text-accent dark:text-accent font-mono mt-0.5 block">
             {blueprint.estimate.budgetBracket}
           </span>

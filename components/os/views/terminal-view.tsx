@@ -24,43 +24,43 @@ const STORAGE_KEY = 'next_anim:assistant_ui_chat_v3';
 const SEARCH_TOOLS: SearchTool[] = [
   {
     id: 'spec',
-    label: 'Instant Blueprint',
-    hint: '1-prompt AI architecture, scope & quotation',
+    label: 'Estimate project',
+    hint: 'Scope, tech stack, timeline, and quote',
     icon: FileText,
     color: '#0ea5e9',
-    activity: 'Synthesizing executive project blueprint',
-    placeholder: "Describe your project (e.g. 'Next.js SaaS with Playwright QA')...",
+    activity: 'Estimating project',
+    placeholder: "Describe what you want to build...",
   },
   {
     id: 'services',
-    label: 'Core Services',
-    hint: 'Frontend · QA Automation · API Integration',
+    label: 'Services',
+    hint: 'Frontend, testing, and API integration',
     icon: Telescope,
     color: '#8b5cf6',
-    activity: 'Querying studio engineering disciplines',
-    placeholder: 'Ask about Frontend, QA testing, or APIs...',
+    activity: 'Checking services',
+    placeholder: 'Ask about frontend or QA work...',
   },
   {
     id: 'works',
-    label: 'Selected Works',
-    hint: 'Verified client case studies & outcomes',
+    label: 'Projects',
+    hint: 'Three recent builds and deliverables',
     icon: Globe,
     color: '#10b981',
-    activity: 'Fetching verified case studies',
-    placeholder: 'Ask about featured projects or case studies...',
+    activity: 'Loading projects',
+    placeholder: 'Ask about past work and case studies...',
   },
   {
     id: 'contact',
-    label: 'Direct Contact',
-    hint: 'Email, Telegram & GitHub links',
+    label: 'Contact',
+    hint: 'Email, Telegram, and GitHub',
     icon: Lightbulb,
     color: '#f97316',
-    activity: 'Retrieving studio communication channels',
-    placeholder: 'Ask how to reach or book a call with Anh...',
+    activity: 'Finding contact details',
+    placeholder: 'Ask how to reach Anh directly...',
   },
 ];
 
-const SEARCH_MODELS = ['anhnd Agent', 'Studio QA Model', 'Executive Spec Gen'];
+const SEARCH_MODELS = ['anhnd Agent', 'Studio QA Model', 'Spec Planner'];
 
 interface ToolCallsBlockProps {
   blueprint: ProjectBlueprint;
@@ -74,8 +74,8 @@ function ToolCallsBlock({ blueprint, onSendEmail, onScrollToBottom }: ToolCallsB
       {
         id: `call-scope-${blueprint.id}`,
         tool: 'analyze_scope',
-        running: 'Deconstructing prompt & domain scope...',
-        done: 'Scope deconstructed',
+        running: 'Reviewing project scope...',
+        done: 'Scope reviewed',
         detail: blueprint.title,
         result: `${blueprint.deliverables.length} deliverables`,
         duration: 850,
@@ -83,17 +83,17 @@ function ToolCallsBlock({ blueprint, onSendEmail, onScrollToBottom }: ToolCallsB
       {
         id: `call-stack-${blueprint.id}`,
         tool: 'evaluate_tech_stack',
-        running: 'Selecting optimal frontend & QA automation stack...',
-        done: 'Architecture defined',
+        running: 'Checking tech stack and test setup...',
+        done: 'Stack selected',
         detail: `${blueprint.skills.frontend.stack[0]} + ${blueprint.skills.qa.stack[0]}`,
-        result: 'Optimal stack',
+        result: 'Stack ready',
         duration: 1050,
       },
       {
         id: `call-effort-${blueprint.id}`,
         tool: 'estimate_timeline_budget',
-        running: 'Calculating milestone roadmap & effort...',
-        done: 'Milestone roadmap calculated',
+        running: 'Estimating schedule and milestones...',
+        done: 'Schedule estimated',
         detail: `${blueprint.estimate.timeline} · ${blueprint.estimate.effort}`,
         result: blueprint.estimate.timeline,
         duration: 900,
@@ -101,10 +101,10 @@ function ToolCallsBlock({ blueprint, onSendEmail, onScrollToBottom }: ToolCallsB
       {
         id: `call-spec-${blueprint.id}`,
         tool: 'generate_project_spec',
-        running: 'Synthesizing executive blueprint & email proposal...',
-        done: 'Blueprint & email ready',
-        detail: 'Pre-filled email draft ready for one-click submission',
-        result: 'Ready to review',
+        running: 'Writing proposal and email draft...',
+        done: 'Proposal ready',
+        detail: 'Email draft ready to review and send',
+        result: 'Draft ready',
         duration: 750,
       },
     ],
@@ -112,7 +112,6 @@ function ToolCallsBlock({ blueprint, onSendEmail, onScrollToBottom }: ToolCallsB
   );
 
   useEffect(() => {
-    // Smooth auto scroll as tools run
     const timer = setTimeout(() => {
       onScrollToBottom();
     }, 1200);
@@ -136,13 +135,13 @@ function ToolCallsBlock({ blueprint, onSendEmail, onScrollToBottom }: ToolCallsB
             <div className="space-y-1.5 pt-1">
               <div className="text-[10px] font-mono uppercase tracking-wider text-ink-faint dark:text-neutral-500 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-                One-Click Editable Proposal Draft (@kokonutui/ai-send):
+                Review and send proposal:
               </div>
               <AISend
                 draft={blueprint.emailDraft}
                 onSend={onSendEmail}
                 undoSeconds={5}
-                message="Review your executive project proposal draft below:"
+                message="Here is your proposal draft. Edit anything in place before sending:"
               />
             </div>
           </div>
@@ -235,7 +234,7 @@ export function TerminalView() {
     setTimeout(() => {
       const blueprint = generateProjectBlueprint(promptText);
       addBotMessage(
-        'Analyzing requirements and executing studio agent skills in real-time:',
+        'Looking at requirements and building a project plan:',
         'ai-tool-calls',
         blueprint
       );
@@ -248,20 +247,20 @@ export function TerminalView() {
       case 'spec':
       case 'brief':
       case 'quote':
-        addUserMessage('Instant Project Blueprint');
+        addUserMessage('Estimate a project');
         setTimeout(() => {
           addBotMessage(
-            'Describe your project in any format (features, stack, or goal) or select a quick 1-click prompt below. The studio agent will deconstruct the requirements, select the optimal architecture, estimate the timeline & cost, and produce an executive blueprint:',
+            'Tell me what you are building, or pick an example below. I will break down the stack, timeline, and cost estimate:',
             'quick-pills'
           );
         }, 150);
         break;
 
       case 'services':
-        addUserMessage('Explore services');
+        addUserMessage('View services');
         setTimeout(() => {
           addBotMessage(
-            'Anh specializes in 3 core engineering disciplines. Which area matches your project goals?',
+            'Here are the three areas Anh takes on. Which one fits what you need?',
             'services'
           );
         }, 150);
@@ -269,20 +268,20 @@ export function TerminalView() {
 
       case 'works':
       case 'projects':
-        addUserMessage('View selected works');
+        addUserMessage('View recent projects');
         setTimeout(() => {
           addBotMessage(
-            'Here are 3 featured case studies highlighting real-world technical problems, solutions, and measurable outcomes:',
+            'Three recent projects, what went into them, and how they turned out:',
             'projects'
           );
         }, 150);
         break;
 
       case 'contact':
-        addUserMessage('Direct contact');
+        addUserMessage('Contact Anh');
         setTimeout(() => {
           addBotMessage(
-            'Feel free to connect directly via any of the communication channels below:',
+            'Here is how to reach Anh directly:',
             'contact-card'
           );
         }, 150);
@@ -321,15 +320,14 @@ export function TerminalView() {
     const raw = query.trim();
     if (!raw) return;
 
-    // Simulate reading sources for AIInputSearch trace
     options.onSource({
       domain: 'anhnd.studio',
-      title: 'Studio Disciplines & QA Standards',
+      title: 'Studio disciplines and testing setup',
       color: '#0ea5e9',
     });
     options.onSource({
-      domain: 'kokonutui.com',
-      title: 'Design Engineering & Primitives',
+      domain: 'github.com/ducanh',
+      title: 'Repositories and code samples',
       color: '#8b5cf6',
     });
 
@@ -350,7 +348,6 @@ export function TerminalView() {
       return;
     }
 
-    // Check for direct slash command
     const lower = raw.toLowerCase();
     if (lower.startsWith('/')) {
       const cmd = lower.replace('/', '').trim();
@@ -361,7 +358,6 @@ export function TerminalView() {
       if (cmd === 'clear') return handleIntent('clear');
     }
 
-    // Default: Run 1-Click AI Spec Generator with Tool Calls
     executePromptSpec(raw);
   };
 
@@ -370,13 +366,13 @@ export function TerminalView() {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     addBotMessage(
-      `🎉 Brief successfully sent to Anh (ngn.ducanhwork@gmail.com)!\n\n• Subject: ${draft.subject}\n• Sender: ${draft.from}\n\nAnh will review your requirements and follow up within 2–4 business hours. Thank you!`
+      `Brief sent to Anh at ngn.ducanhwork@gmail.com.\n\n• Subject: ${draft.subject}\n• From: ${draft.from}\n\nHe usually reviews new inquiries and replies within a few hours.`
     );
   };
 
   return (
     <div className="flex flex-col h-full w-full bg-surface-0 dark:bg-[#121316] text-ink dark:text-neutral-100 font-sans select-text overflow-hidden transition-colors duration-200">
-      {/* assistant-ui Thread Header */}
+      {/* Thread Header */}
       <div className="px-5 pt-3.5 shrink-0 bg-surface-0/60 dark:bg-[#121316]/60 backdrop-blur-md">
         <TerminalHeader onReset={handleReset} />
       </div>
@@ -413,12 +409,12 @@ export function TerminalView() {
                   {isInitialGreeting ? (
                     <div className="space-y-1">
                       <p className="text-xs text-ink-mute dark:text-neutral-400 font-sans">
-                        Hi, I&apos;m Anh&apos;s studio assistant.
+                        Hi, I&apos;m Anh&apos;s assistant.
                       </p>
                       <div className="pt-0.5">
                         <TypewriterTitle
                           sequences={[
-                            { text: 'What are you looking to explore today?', deleteAfter: false },
+                            { text: 'What are you building?', deleteAfter: false },
                           ]}
                           typingSpeed={20}
                           autoLoop={false}
@@ -469,7 +465,7 @@ export function TerminalView() {
         </div>
       </div>
 
-      {/* Floating / Docked Composer powered by Kokonut UI AI_Input_Search */}
+      {/* Floating / Docked Composer */}
       <div className="shrink-0 px-5 py-2.5 border-t border-rule/60 dark:border-white/10 bg-surface-0/80 dark:bg-[#121316]/80 backdrop-blur-xl">
         <div className="max-w-3xl mx-auto">
           <AI_Input_Search
@@ -477,7 +473,7 @@ export function TerminalView() {
             defaultTool="spec"
             models={SEARCH_MODELS}
             defaultModel="anhnd Agent"
-            placeholder="Describe your project (e.g. 'Next.js SaaS with Playwright QA') or select a tool..."
+            placeholder="Describe what you want to build, or pick an option..."
             onSearch={handleSearchSubmit}
             className="w-full max-w-2xl py-0"
           />

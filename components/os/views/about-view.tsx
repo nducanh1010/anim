@@ -17,24 +17,24 @@ const TABS: TabItem[] = [
 ];
 
 const CAPABILITIES = [
-  'Anything frontend',
-  'ByteDance Lynx Mini-Apps (Native rendering instead of DOM)',
-  'Mobile Viewport & Keyboard Physics (Safe-area handling)',
-  'Telecom Fault Management (nFM Infrastructure)',
-  'Realtime Telemetry & Alert Tables (Angular, NgRx, RxJS)',
-  'SMS Dispatch & Escalation Rules (Automated network alerts)',
-  'Provincial & Regional KPI Drill-downs (Chart.js)',
-  'SuperApp WebView Architecture (MyTV OTT checkout)',
-  'Next.js 15 & SSR Applications (App Router, Zustand)',
-  'Enterprise Vue 3 & Nuxt Dashboards (Composition API, Vite)',
-  'Multi-Tenant Admin CMS Systems (Omni-channel portals)',
-  'High-Throughput Data Export (Excel & CSV reconciliation)',
+  'Frontend engineering across React, Next.js, Angular, and Vue 3',
+  'ByteDance Lynx mini-apps (native mobile rendering without DOM)',
+  'Mobile web keyboard handling and safe-area layouts',
+  'Telecom network fault management (nFM)',
+  'Live alert tables and incident streams with Angular, NgRx, and RxJS',
+  'Automated SMS alert rules and escalation dispatch',
+  'Provincial and regional KPI charts (Chart.js)',
+  'SuperApp WebView checkout and subscription flows (MyTV)',
+  'Next.js SSR applications with App Router and Zustand',
+  'Admin portals and dashboards with Vue 3, Nuxt, and Vite',
+  'Multi-tenant CMS systems and permission controls',
+  'Large dataset exports to Excel and CSV',
   'Internationalization (next-intl, @ngx-translate, i18next)',
-  'Design Systems & Tailwind CSS (OLED dark mode contrast)',
-  'Modern Build Tooling (Rspack, Vite, Webpack bundling)',
-  'AI-Assisted Repo Workflows (Claude Code agent rules)',
-  'RESTful Architecture & Data Reconciliation (JSON streams)',
-  'CI/CD & Production Pipelines (GitLab CI, Docker, Jenkins)',
+  'Tailwind CSS design systems and dark mode',
+  'Build setups with Vite, Rspack, and Webpack',
+  'AI-assisted development rules for Claude Code and coding agents',
+  'REST API integration with error handling and retry logic',
+  'CI/CD pipelines with GitLab CI, Docker, and Jenkins',
 ];
 
 function CheckmarkBadge() {
@@ -118,10 +118,10 @@ export function AboutView() {
             {/* Lead Statement — tasteskill plain engineering copy */}
             <div className="space-y-3">
               <p className="text-[14.5px] sm:text-[15.5px] leading-relaxed text-ink-strong dark:text-zinc-100 font-normal tracking-[-0.01em]">
-                <strong className="font-semibold text-ink-strong dark:text-white">Frontend Engineer based in Hanoi.</strong> I build production interfaces across three ecosystems: native cross-platform mini-apps with ByteDance Lynx, real-time telecom fault management platforms with Angular &amp; RxJS, and high-performance web products with Next.js and Vue 3.
+                <strong className="font-semibold text-ink-strong dark:text-white">Frontend engineer in Hanoi.</strong> I build production web apps with Next.js, Vue 3, and Angular, along with cross-platform mobile mini-apps using ByteDance Lynx.
               </p>
               <p className="text-[13.5px] sm:text-[14px] leading-relaxed text-ink-mute dark:text-zinc-400">
-                Focused on viewport physics, clean state architecture, and systems that stay resilient when network connections drop.
+                Experienced in real-time telecom dashboards, offline-resilient UI state, and mobile web safe-area handling.
               </p>
             </div>
 
@@ -216,22 +216,22 @@ export function AboutView() {
                   </div>
                   <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
                     <li>
-                      Architected alarm notification configuration, group rules, and dispatch history (SMS alerts to on-duty engineers) with manual dispatch flow.
+                      Built configuration flows for alarm notifications, dispatch rules, and SMS alerts sent to on-duty engineers.
                     </li>
                     <li>
-                      Engineered alarm dashboard with provincial &amp; regional drill-down for telecom connectivity drop monitoring.
+                      Built regional and provincial dashboards to monitor telecom connectivity drops in real time.
                     </li>
                     <li>
-                      Developed shift dashboard with shift-scoped KPI views and automated ticket creation (turning incoming alarms into actionable tickets).
+                      Developed shift dashboards with KPI tracking and one-click ticket generation from incoming alarms.
                     </li>
                     <li>
-                      Built alarm, cell, RRU, site, and hardware report modules with high-throughput Excel/CSV export and production data reconciliation.
+                      Built report modules for cells, RRUs, and sites, with fast Excel and CSV export.
                     </li>
                     <li>
-                      Contributed to the shared realtime alert table and incident monitoring interface with severity coloring and live comment/edit/ticket actions.
+                      Worked on the live alert table with color-coded severity levels and inline actions for comments and ticket creation.
                     </li>
                     <li>
-                      Maintained an AI-assisted development workflow with Claude Code and repository-level agent rules.
+                      Maintained repo-level agent rules and development workflows with Claude Code.
                     </li>
                   </ul>
                 </div>
@@ -255,13 +255,13 @@ export function AboutView() {
                   </div>
                   <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
                     <li>
-                      Built autopay mini-app with ByteDance Lynx rendering native mobile components instead of the DOM for mobile top-up, electricity, and water bill payment flows.
+                      Built bill payment mini-apps (utilities, telecom top-up) using ByteDance Lynx with native mobile rendering.
                     </li>
                     <li>
-                      Engineered on-screen keyboard avoidance and device safe-area management in payment confirmation sheets for seamless small-screen mobile UX.
+                      Handled keyboard avoidance and device safe areas on payment confirmation screens to prevent input cutoff.
                     </li>
                     <li>
-                      Built MyTV subscription landing page with Next.js and Zustand for package catalogue browsing and checkout inside SuperApp WebView.
+                      Built MyTV subscription landing page with Next.js and Zustand for package browsing and checkout inside SuperApp WebView.
                     </li>
                   </ul>
                 </div>
@@ -285,10 +285,10 @@ export function AboutView() {
                   </div>
                   <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
                     <li>
-                      Built and maintained Omni Channel admin CMS and BI dashboard platform for data exploration, data lake integration, and ticket views.
+                      Built and maintained Omni Channel admin CMS and BI dashboards for data lake queries and ticket management.
                     </li>
                     <li>
-                      Delivered second-brand web properties and CMS using Vue 3 with Nuxt for public sites and a custom Vue admin app.
+                      Built public marketing sites and a custom admin dashboard using Vue 3 and Nuxt.
                     </li>
                   </ul>
                 </div>

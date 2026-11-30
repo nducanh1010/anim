@@ -29,13 +29,13 @@ export function GraveyardView() {
               />
             </div>
             <p className="mt-1 text-xs text-ink-mute font-mono">
-              Where ambitious side-projects rest in peace after colliding with reality.
+              Side projects that didn&apos;t work out, and what broke them.
             </p>
           </div>
 
           <div className="text-right">
             <span className="inline-block px-2 py-0.5 rounded text-[11px] font-mono bg-red-500/10 text-red-500 border border-red-500/20">
-              {filtered.length} casualties archived
+              {filtered.length} projects archived
             </span>
           </div>
         </div>
@@ -97,17 +97,17 @@ export function GraveyardView() {
               <div className="mt-3.5 pt-3 border-t border-rule/40">
                 <span className="text-[10px] uppercase font-mono tracking-wider text-red-500/90 font-semibold flex items-center gap-1.5 mb-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
-                  Why this idea failed (Post-Mortem):
+                  Why it failed:
                 </span>
 
                 <SpoilerText
-                  revealText="Click to uncover autopsy"
+                  revealText="Click to show details"
                   className="w-full text-xs"
                 >
                   <div className="p-2.5 rounded-lg bg-red-500/5 dark:bg-red-950/20 border border-red-500/20 text-xs text-ink/90 leading-relaxed">
                     <p className="mb-2">{item.failReason}</p>
                     <div className="pt-2 border-t border-red-500/15 text-[11px] text-ink-mute font-mono">
-                      <strong className="text-ink-strong">Lesson:</strong> {item.lessons}
+                      <strong className="text-ink-strong">Takeaway:</strong> {item.lessons}
                     </div>
                   </div>
                 </SpoilerText>

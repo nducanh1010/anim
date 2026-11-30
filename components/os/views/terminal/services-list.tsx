@@ -45,13 +45,13 @@ export function ServicesList({ onStartBrief }: ServicesListProps) {
 
       <div className="pt-2 flex items-center justify-between">
         <span className="text-[11px] text-ink-mute dark:text-neutral-400 font-sans">
-          Which capability matches your project goals?
+          Which area fits what you need?
         </span>
         <button
           onClick={onStartBrief}
           className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-ink-strong text-surface-0 dark:bg-white dark:text-black hover:opacity-90 active:scale-95 transition-all cursor-pointer font-sans shadow-xs"
         >
-          Start Project Brief →
+          Get an estimate →
         </button>
       </div>
     </div>
