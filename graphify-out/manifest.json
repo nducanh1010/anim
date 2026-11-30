@@ -217,9 +217,9 @@
     "semantic_hash": ""
   },
   "components/os/desktop-container.tsx": {
-    "mtime": 1796045827.5093503,
-    "seen": 1796045895.0463753,
-    "ast_hash": "88092084e278034db781a42637cb78da",
+    "mtime": 1796060391.434728,
+    "seen": 1796060583.527051,
+    "ast_hash": "6b9e3fe1f976dac8e174ed5f4fb9207e",
     "semantic_hash": ""
   },
   "components/os/desktop-icon.tsx": {
@@ -235,9 +235,9 @@
     "semantic_hash": ""
   },
   "components/os/dock.tsx": {
-    "mtime": 1796056951.2946246,
-    "seen": 1796057011.9465554,
-    "ast_hash": "98d597975a66aade3e206da43ecfe18a",
+    "mtime": 1796060379.3130102,
+    "seen": 1796060583.527051,
+    "ast_hash": "9de99b03316b6ef87733d851e64505f8",
     "semantic_hash": ""
   },
   "components/os/top-menu-bar.tsx": {
@@ -247,9 +247,9 @@
     "semantic_hash": ""
   },
   "components/os/views/about-view.tsx": {
-    "mtime": 1795976924.9232795,
-    "seen": 1796041920.4175863,
-    "ast_hash": "e9365d2610569f05fa7014fb56bd4777",
+    "mtime": 1796060502.195446,
+    "seen": 1796060583.527051,
+    "ast_hash": "0a77bc59272d0b51c6eb9222dcc7375c",
     "semantic_hash": ""
   },
   "components/os/views/journal-view.tsx": {
@@ -475,9 +475,9 @@
     "semantic_hash": "8f84d783b4706931420d94e2153786a7"
   },
   "lib/os/types.ts": {
-    "mtime": 1796045714.0732758,
-    "seen": 1796045895.0503752,
-    "ast_hash": "418e7ba4baa3134d4805c59c88d17c21",
+    "mtime": 1796060399.7756996,
+    "seen": 1796060583.5383756,
+    "ast_hash": "8e33367a9986bb82bcba202b481dab24",
     "semantic_hash": ""
   },
   "lib/os/window-context.tsx": {
@@ -11395,9 +11395,9 @@
     "semantic_hash": ""
   },
   "components/os/views/mail-view.tsx": {
-    "mtime": 1796045622.2093027,
-    "seen": 1796045895.0473752,
-    "ast_hash": "1089584965fca9686e22d8be9a6a3302",
+    "mtime": 1796060422.6000612,
+    "seen": 1796060583.5284495,
+    "ast_hash": "c32878a3ca7a6e8c558b88b022afe3e5",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -118,10 +118,10 @@ export function AboutView() {
             {/* Lead Statement — tasteskill plain engineering copy */}
             <div className="space-y-3">
               <p className="text-[14.5px] sm:text-[15.5px] leading-relaxed text-ink-strong dark:text-zinc-100 font-normal tracking-[-0.01em]">
-                <strong className="font-semibold text-ink-strong dark:text-white">Frontend Engineer based in Hanoi.</strong> I build production interfaces across three ecosystems: native cross-platform mini-apps with ByteDance Lynx, real-time telecom fault management platforms with Angular &amp; RxJS, and high-performance web products with Next.js and Vue 3.
+                <strong className="font-semibold text-ink-strong dark:text-white">Frontend Engineer based in Hanoi.</strong> I build interfaces across three areas: native cross-platform mini-apps with ByteDance Lynx, real-time telecom fault management platforms with Angular &amp; RxJS, and web applications with Next.js and Vue 3.
               </p>
               <p className="text-[13.5px] sm:text-[14px] leading-relaxed text-ink-mute dark:text-zinc-400">
-                Focused on viewport physics, clean state architecture, and systems that stay resilient when network connections drop.
+                Focused on solid mobile viewport physics, clean state architecture, and systems that stay reliable when network connections drop.
               </p>
             </div>
 
@@ -216,22 +216,22 @@ export function AboutView() {
                   </div>
                   <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
                     <li>
-                      Architected alarm notification configuration, group rules, and dispatch history (SMS alerts to on-duty engineers) with manual dispatch flow.
+                      Built the alarm notification rules, group settings, and SMS dispatch history for on-duty engineers, plus a manual dispatch flow.
                     </li>
                     <li>
-                      Engineered alarm dashboard with provincial &amp; regional drill-down for telecom connectivity drop monitoring.
+                      Built the alarm dashboard with province and regional drill-downs to track connectivity drops.
                     </li>
                     <li>
-                      Developed shift dashboard with shift-scoped KPI views and automated ticket creation (turning incoming alarms into actionable tickets).
+                      Built the shift dashboard with shift-scoped KPIs and automatic ticket creation from incoming alarms.
                     </li>
                     <li>
-                      Built alarm, cell, RRU, site, and hardware report modules with high-throughput Excel/CSV export and production data reconciliation.
+                      Built the report modules for alarms, cells, RRUs, sites, and hardware with Excel and CSV export, verified against production data.
                     </li>
                     <li>
-                      Contributed to the shared realtime alert table and incident monitoring interface with severity coloring and live comment/edit/ticket actions.
+                      Worked on the realtime alert table and incident tickets, adding severity colors and quick actions (comment, edit, escalate).
                     </li>
                     <li>
-                      Maintained an AI-assisted development workflow with Claude Code and repository-level agent rules.
+                      Used Claude Code with custom repo-level agent rules for daily development.
                     </li>
                   </ul>
                 </div>
@@ -255,13 +255,13 @@ export function AboutView() {
                   </div>
                   <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
                     <li>
-                      Built autopay mini-app with ByteDance Lynx rendering native mobile components instead of the DOM for mobile top-up, electricity, and water bill payment flows.
+                      Built the autopay mini-app with ByteDance Lynx (rendering native components instead of the DOM) for mobile top-up, electricity, and water bill payment.
                     </li>
                     <li>
-                      Engineered on-screen keyboard avoidance and device safe-area management in payment confirmation sheets for seamless small-screen mobile UX.
+                      Handled keyboard avoidance and device safe areas in payment confirmation sheets so they stay usable on small screens.
                     </li>
                     <li>
-                      Built MyTV subscription landing page with Next.js and Zustand for package catalogue browsing and checkout inside SuperApp WebView.
+                      Built the MyTV subscription landing page with Next.js and Zustand for package browsing and checkout inside the SuperApp WebView.
                     </li>
                   </ul>
                 </div>
@@ -285,10 +285,10 @@ export function AboutView() {
                   </div>
                   <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
                     <li>
-                      Built and maintained Omni Channel admin CMS and BI dashboard platform for data exploration, data lake integration, and ticket views.
+                      Built and maintained the Omni Channel admin CMS and BI dashboard for data exploration, data lake integration, and ticket views.
                     </li>
                     <li>
-                      Delivered second-brand web properties and CMS using Vue 3 with Nuxt for public sites and a custom Vue admin app.
+                      Built second-brand web properties and CMS using Vue 3 and Nuxt for public pages and a custom Vue admin panel.
                     </li>
                   </ul>
                 </div>

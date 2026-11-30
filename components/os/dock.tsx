@@ -18,8 +18,6 @@ interface DockItemProps {
 function DockItem({
   label,
   iconPath,
-  isOpen = false,
-  hasIndicator = true,
   onClick,
   href,
 }: DockItemProps) {
@@ -66,17 +64,6 @@ function DockItem({
           {iconElement}
         </button>
       )}
-
-      {/* Apple Running indicator dot */}
-      {hasIndicator ? (
-        <span
-          className={`w-1 h-1 rounded-full transition-opacity duration-150 mt-0.5 ${
-            isOpen ? 'bg-ink-strong dark:bg-white opacity-90' : 'opacity-0'
-          }`}
-        />
-      ) : (
-        <span className="w-1 h-1 mt-0.5 opacity-0" />
-      )}
     </div>
   );
 }
@@ -86,7 +73,6 @@ export function Dock() {
 
   const isWorksOpen = windows.works?.isOpen && !windows.works?.isMinimized;
   const isAboutOpen = windows.about?.isOpen && !windows.about?.isMinimized;
-  const isJournalOpen = windows.journal?.isOpen && !windows.journal?.isMinimized;
   const isMailOpen = windows.mail?.isOpen && !windows.mail?.isMinimized;
   const isTerminalOpen = windows.terminal?.isOpen && !windows.terminal?.isMinimized;
   const isGraveyardOpen = windows.graveyard?.isOpen && !windows.graveyard?.isMinimized;
@@ -101,7 +87,6 @@ export function Dock() {
         label="Works"
         iconPath="/images/Gallery.avif"
         isOpen={isWorksOpen}
-        hasIndicator={true}
         onClick={() => toggleWindow('works')}
       />
 
@@ -111,18 +96,7 @@ export function Dock() {
         label="About me"
         iconPath="/images/Note.avif"
         isOpen={isAboutOpen}
-        hasIndicator={true}
         onClick={() => toggleWindow('about')}
-      />
-
-      {/* Journal — Notes & Writing */}
-      <DockItem
-        id="journal"
-        label="Journal"
-        iconPath="/icons/dock/pages.svg"
-        isOpen={isJournalOpen}
-        hasIndicator={true}
-        onClick={() => toggleWindow('journal')}
       />
 
       {/* Mail — AI Send Window */}
@@ -131,7 +105,6 @@ export function Dock() {
         label="Mail"
         iconPath="/images/Mail.avif"
         isOpen={isMailOpen}
-        hasIndicator={true}
         onClick={() => toggleWindow('mail')}
       />
 
@@ -139,8 +112,6 @@ export function Dock() {
       <DockItem
         label="Telegram"
         iconPath="/icons/dock/telegram.svg"
-        isOpen={false}
-        hasIndicator={false}
         href="https://t.me/ducanh"
       />
 
@@ -150,7 +121,6 @@ export function Dock() {
         label="Terminal.app"
         iconPath="/images/terminal.png"
         isOpen={isTerminalOpen}
-        hasIndicator={true}
         onClick={() => toggleWindow('terminal')}
       />
 
@@ -162,7 +132,6 @@ export function Dock() {
         label="Bin of ideas"
         iconPath="/images/Bin.avif"
         isOpen={isGraveyardOpen}
-        hasIndicator={true}
         onClick={() => toggleWindow('graveyard')}
       />
     </footer>

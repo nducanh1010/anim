@@ -10,6 +10,7 @@ import { JournalView } from './views/journal-view';
 import { TerminalView } from './views/terminal-view';
 import { ProjectPreviewView } from './views/project-preview-view';
 import { GraveyardView } from './views/graveyard-view';
+import { MailView } from './views/mail-view';
 import { Dock } from './dock';
 import { Post } from '@/lib/posts';
 
@@ -48,56 +49,61 @@ export function DesktopContainer({ posts }: DesktopContainerProps) {
             <GraveyardView />
           </WindowFrame>
 
-          {/* Individual Project Detail Windows — can be open simultaneously */}
-          <WindowFrame id="kinetic-type" dragConstraintsRef={containerRef}>
+          {/* Mail Client Window with Kokonut UI AI-Send */}
+          <WindowFrame id="mail" dragConstraintsRef={containerRef} noPadding>
+            <MailView />
+          </WindowFrame>
+
+          {/* Individual Project Detail Windows — real Vivas / CV projects */}
+          <WindowFrame id="miniapp-gds" dragConstraintsRef={containerRef}>
             <ProjectPreviewView
-              id="kinetic-type"
-              title="Kinetic Motion Library"
-              filename="Kinetic_Type.jpg"
+              id="miniapp-gds"
+              title="MyTV SuperApp Mini-App & Portal"
+              filename="MyTV_MiniApp.tsx"
               image="/images/1.jpg"
-              year="2026"
-              category="Motion Design & Variable Typography"
-              description="A real-time typography motion engine exploring dynamic optical weight scaling, velocity-aware springs, and GPU kinetic text deformation."
-              tags={['Three.js', 'Framer Motion', 'Variable Fonts', 'WebGL']}
-            />
-          </WindowFrame>
-
-          <WindowFrame id="spatial-studio" dragConstraintsRef={containerRef}>
-            <ProjectPreviewView
-              id="spatial-studio"
-              title="Spatial Studio OS"
-              filename="Spatial_Studio.png"
-              image="/images/2.jpg"
-              year="2025"
-              category="VisionOS & Spatial Computing"
-              description="Experimental spatial operating system interface exploring depth layering, glassmorphism material refraction, and gestural window manipulation."
-              tags={['VisionOS', 'Spatial UI', 'SwiftUI', 'Depth Physics']}
-            />
-          </WindowFrame>
-
-          <WindowFrame id="fluid-canvas" dragConstraintsRef={containerRef}>
-            <ProjectPreviewView
-              id="fluid-canvas"
-              title="WebGL Fluid Simulation"
-              filename="Fluid_Canvas.jpg"
-              image="/images/3.jpg"
-              year="2025"
-              category="Interactive Shader Graphics"
-              description="Navier-Stokes fluid dynamics simulation running in real-time GLSL fragment shaders, responsive to cursor velocity and multi-touch vortexes."
-              tags={['GLSL', 'Shaders', 'WebAudio', 'Canvas API']}
-            />
-          </WindowFrame>
-
-          <WindowFrame id="fintech-system" dragConstraintsRef={containerRef}>
-            <ProjectPreviewView
-              id="fintech-system"
-              title="Fintech Surface System"
-              filename="Fintech_System.png"
-              image="/images/4.jpg"
               year="2024"
-              category="Design System & Architecture"
-              description="Multi-platform tokenized design system engineered for high-density financial transaction dashboards and tactile micro-interactions."
-              tags={['Design Tokens', 'Tailwind CSS', 'TypeScript', 'OKLCH']}
+              category="Mobile & Web"
+              description="ByteDance Lynx mini-app suite and unified Next.js webview checkout. Sub-second bundle loads with Rspeedy and atomic Zustand state."
+              tags={['Lynx', 'React', 'Next.js', 'Zustand', 'Rspeedy']}
+            />
+          </WindowFrame>
+
+          <WindowFrame id="nfm-telecom" dragConstraintsRef={containerRef}>
+            <ProjectPreviewView
+              id="nfm-telecom"
+              title="nFM — Network Fault Management"
+              filename="nFM_Core.ts"
+              image=""
+              year="2023"
+              category="Enterprise Infra"
+              description="Mission-critical telecom alarm interface tracking high-volume RAN and Core network alarms across 63 VNPT provinces with real-time NgRx state sync."
+              tags={['Angular 15', 'NgRx', 'RxJS', 'PrimeNG', 'Chart.js']}
+            />
+          </WindowFrame>
+
+          <WindowFrame id="bi-dashboard" dragConstraintsRef={containerRef}>
+            <ProjectPreviewView
+              id="bi-dashboard"
+              title="Omni-channel & BI Dashboard"
+              filename="Omni_BI.vue"
+              image="/images/2.jpg"
+              year="2023 - 2024"
+              category="Data & IoT"
+              description="Multi-channel enterprise dashboard aggregating customer care metrics, ticket SLAs, and call center performance data."
+              tags={['Vue 3', 'Nuxt', 'TypeScript', 'Pinia', 'Tailwind']}
+            />
+          </WindowFrame>
+
+          <WindowFrame id="ai-camera-web" dragConstraintsRef={containerRef}>
+            <ProjectPreviewView
+              id="ai-camera-web"
+              title="VNPT AI Camera Portal"
+              filename="AICamera_Portal.vue"
+              image=""
+              year="2022 - 2023"
+              category="Data & IoT"
+              description="Smart edge camera device management console. Integrates RTSP video streams, network configurations, and real-time operational telemetry."
+              tags={['Vue 3', 'Element Plus', 'Vite', 'RTSP', 'VueUse']}
             />
           </WindowFrame>
         </DesktopCanvas>

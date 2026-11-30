@@ -1,7 +1,7 @@
-# Graph Report - anim  (2026-11-30)
+# Graph Report - anim  (2026-12-01)
 
 ## Corpus Check
-- 415 files · ~1,317,796 words
+- 415 files · ~1,317,723 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 109 file(s) not represented in the graph (top: .css 89, (none) 6, .avif 5)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a056d061`
+- Built from commit: `d973a9e5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -182,8 +182,8 @@
   .agents/skills/design-taste-frontend/assets/moments/cursor-spotlight/moment.js → lib-ref/image-distortion/app/page.js
 - `destroy()` --indirect_call--> `raf()`  [INFERRED]
   .agents/skills/design-taste-frontend/assets/moments/liquid-type/moment.js → lib-ref/image-distortion/app/page.js
-- `DesktopIconProps` --references--> `WindowId`  [EXTRACTED]
-  components/os/desktop-icon.tsx → lib/os/types.ts
+- `DesktopContainerProps` --references--> `Post`  [EXTRACTED]
+  components/os/desktop-container.tsx → lib/posts.ts
 - `DockItemProps` --references--> `WindowId`  [EXTRACTED]
   components/os/dock.tsx → lib/os/types.ts
 
@@ -745,7 +745,7 @@ Nodes (8): creditLine(), creditList(), creditsCmd(), creditSources(), creditsPag
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `lib()` connect `lib` to `consistency.mjs`?**
-  _High betweenness centrality (0.101) - this node is a cross-community bridge._
+  _High betweenness centrality (0.102) - this node is a cross-community bridge._
 - **Are the 51 inferred relationships involving `lib()` (e.g. with `arrive()` and `audit()`) actually correct?**
   _`lib()` has 51 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `{ color, normalizePalette, readPalette, GLSL_LIB }` to the rest of the system?**
@@ -753,7 +753,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `components.json` be split into smaller, more focused modules?**
   _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `react` to `desktop-canvas.tsx`, `ai-tool-calls.tsx`, `rain-glass-background.tsx`, `image-distortion/components/Model.jsx`, `ripple/components/Model.jsx`, `graveyard-view.tsx`, `switch-button.tsx`, `dependencies`, `ai-prompt.tsx`, `image-distortion/app/page.js`, `package.json`, `layout.tsx`, `ai-loading.tsx`, `model.tsx`, `about-view.tsx`, `cn`?**
-  _High betweenness centrality (0.088) - this node is a cross-community bridge._
+  _High betweenness centrality (0.099) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `shader()` (e.g. with `fx.js` and `draw()`) actually correct?**
   _`shader()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `modern-screenshot.umd.js` be split into smaller, more focused modules?**
