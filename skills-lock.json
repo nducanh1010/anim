@@ -8,6 +8,13 @@
       "skillPath": "SKILL.md",
       "computedHash": "062014578059df4f38873a2469e4ce5a29e4f5625745ff2ee191a9a5d3276efa"
     },
+    "design-taste-frontend": {
+      "source": "Leonxlnx/taste-skill",
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "sourceType": "github",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc"
+    },
     "emil-design-eng": {
       "source": "emilkowalski/skills",
       "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
@@ -20,6 +27,13 @@
       "sourceType": "github",
       "skillPath": "skill/SKILL.md",
       "computedHash": "d54b0a13ad702ef00a93a09cc9fe4e8c273d3d25beebfb1887cd24da2ed17dc2"
+    },
+    "setup-matt-pocock-skills": {
+      "source": "mattpocock/skills",
+      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "computedHash": "9659e7025d4cf1c0a0b40ddff32ed4b8debb87a4b20d7a52ff89c506a638df69"
     }
   }
 }

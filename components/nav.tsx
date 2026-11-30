@@ -3,7 +3,6 @@
 import React from "react";
 import { Link } from "next-view-transitions";
 import { usePathname } from "next/navigation";
-import Magnetic from "@/components/magnetic";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 type NavItem = { href: string; label: string; external?: boolean };
@@ -44,14 +43,13 @@ export function Navbar({ ref }: { ref?: React.Ref<HTMLDivElement> }) {
                 aria-current={isCurrent ? "page" : undefined}
                 className="nav-link relative group"
               >
-
                 {item.label}
               </Link>
             );
           })}
-          <Magnetic ref={ref} sticky>
+          <div className="relative z-[99999]" data-theme-toggle>
             <ThemeToggle />
-          </Magnetic>
+          </div>
         </nav>
       </div>
     </header>

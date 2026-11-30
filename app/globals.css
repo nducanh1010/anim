@@ -563,3 +563,20 @@ code:not(pre code) {
     @apply font-sans;
   }
 }
+
+/* Theme Toggle Highest Z-Index During Transitions */
+html[data-theme-reveal] header,
+html[data-theme-reveal] [data-theme-toggle],
+[data-theme-toggle] {
+  z-index: 99999 !important;
+}
+
+::view-transition-group(theme-toggle) {
+  z-index: 99999 !important;
+}
+
+/* Prevent outer document scroll from shifting Desktop OS */
+html, body {
+  overscroll-behavior: none;
+}
+

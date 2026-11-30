@@ -40,7 +40,7 @@ export function DesktopContainer({ posts }: DesktopContainerProps) {
             <JournalView posts={posts} />
           </WindowFrame>
 
-          <WindowFrame id="terminal" dragConstraintsRef={containerRef}>
+          <WindowFrame id="terminal" dragConstraintsRef={containerRef} noPadding>
             <TerminalView />
           </WindowFrame>
 

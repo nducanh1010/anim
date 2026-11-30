@@ -62,9 +62,10 @@ export function DesktopProjectItem({
         top: defaultPosition.y,
         touchAction: 'none',
         userSelect: 'none',
+        zIndex: isHovered ? 9999 : isHighlighted ? 40 : 10,
       }}
-      className={`flex flex-col items-center select-none cursor-grab active:cursor-grabbing p-1 ${
-        isHighlighted ? 'z-30' : 'z-10'
+      className={`flex flex-col items-center select-none cursor-grab active:cursor-grabbing p-1 transition-[z-index] ${
+        isHovered ? 'z-[9999]' : isHighlighted ? 'z-40' : 'z-10'
       }`}
       title={`${title} (Click to open / close)`}
     >

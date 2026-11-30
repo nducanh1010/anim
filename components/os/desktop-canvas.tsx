@@ -22,7 +22,7 @@ const DESKTOP_PROJECTS = [
     defaultPosition: { x: 140, y: 30 },
   },
   {
-    id: 'editorial-folio',
+    id: 'spatial-studio',
     title: 'Spatial Studio OS',
     filename: 'Spatial_Studio.png',
     image: '/images/2.jpg',
@@ -36,7 +36,7 @@ const DESKTOP_PROJECTS = [
     defaultPosition: { x: 140, y: 185 },
   },
   {
-    id: 'fintech-checkout',
+    id: 'fintech-system',
     title: 'Fintech Surface System',
     filename: 'Fintech_System.png',
     image: '/images/4.jpg',
@@ -75,7 +75,7 @@ export function DesktopCanvas({ children }: DesktopCanvasProps) {
 
 
         {/* System Desktop Icons (Left side) */}
-        <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-10 flex flex-row sm:flex-col gap-4 sm:gap-5 flex-wrap">
+        <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-10 hover:z-[9999] flex flex-row sm:flex-col gap-4 sm:gap-5 flex-wrap transition-[z-index]">
           {iconList.map((item) => (
             <DesktopIcon
               key={item.id}

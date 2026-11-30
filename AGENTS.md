@@ -14,3 +14,14 @@ The registry is set in components.json as "@kokonutui".
 - Any docs page is available as Markdown, with the full source, by adding
   .md to its URL, e.g. https://kokonutui.com/docs/buttons/particle-button.md
 
+## Agent skills
+
+### Issue tracker
+
+Local markdown files under `.scratch/<feature>/` with optional GitHub mirror (`nducanh1010/anim`). See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context (`GLOSSARY.md`, `docs/PRODUCT.md`, `docs/DESIGN.md`, and `docs/adr/`). See `docs/agents/domain.md`.
+
+
