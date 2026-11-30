@@ -271,9 +271,9 @@
     "semantic_hash": ""
   },
   "components/os/window-frame.tsx": {
-    "mtime": 1796065214.089843,
-    "seen": 1796065300.7653,
-    "ast_hash": "73d324b8ac490b8dcafced026ca51f00",
+    "mtime": 1796065565.9803634,
+    "seen": 1796065619.2050648,
+    "ast_hash": "8995d834b90eb456ac041f601dd35318",
     "semantic_hash": ""
   },
   "components/post/post-body.tsx": {

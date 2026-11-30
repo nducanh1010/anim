@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, AnimatePresence, useDragControls } from "framer-motion";
+import React, { useRef, useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useWindowManager } from "@/lib/os/window-context";
 import { WindowId } from "@/lib/os/types";
 
@@ -15,7 +15,6 @@ interface WindowFrameProps {
 export function WindowFrame({
   id,
   children,
-  dragConstraintsRef,
   noPadding,
 }: WindowFrameProps) {
   const {
@@ -25,14 +24,17 @@ export function WindowFrame({
     minimizeWindow,
     maximizeWindow,
     focusWindow,
+    updateWindowPosition,
+    updateWindowSize,
   } = useWindowManager();
 
   const win = windows[id];
   const windowRef = useRef<HTMLDivElement>(null);
-  const dragControls = useDragControls();
-  const [isMobile, setIsMobile] = React.useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isResizing, setIsResizing] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 640);
     };
@@ -46,38 +48,153 @@ export function WindowFrame({
   const isMaximized = win?.isMaximized ?? false;
   const isExpanded = isMaximized || isMobile;
 
+  // Title bar drag handler — directly sets DOM position during drag for 60fps locked response,
+  // then persists final coordinates to window context on pointer up.
+  const handleTitleBarPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || isExpanded) return;
+    const target = e.target as HTMLElement;
+    if (target.closest("button") || target.closest("a")) return;
+
+    e.preventDefault();
+    focusWindow(id);
+    setIsDragging(true);
+
+    const startPointerX = e.clientX;
+    const startPointerY = e.clientY;
+    const startPosX = win.position.x;
+    const startPosY = win.position.y;
+    let finalPosX = startPosX;
+    let finalPosY = startPosY;
+
+    const onPointerMove = (moveEvent: PointerEvent) => {
+      const dx = moveEvent.clientX - startPointerX;
+      const dy = moveEvent.clientY - startPointerY;
+
+      // Keep window within reasonable viewport boundaries
+      const nextX = Math.max(8, Math.min(window.innerWidth - 120, startPosX + dx));
+      const nextY = Math.max(8, Math.min(window.innerHeight - 80, startPosY + dy));
+
+      finalPosX = nextX;
+      finalPosY = nextY;
+
+      if (windowRef.current) {
+        windowRef.current.style.left = `${nextX}px`;
+        windowRef.current.style.top = `${nextY}px`;
+      }
+    };
+
+    const onPointerUp = () => {
+      setIsDragging(false);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      updateWindowPosition(id, { x: finalPosX, y: finalPosY });
+    };
+
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+  };
+
+  // Edge and corner resize handler — implements Apple HIG resizable windows
+  const handleResizePointerDown = (
+    e: React.PointerEvent<HTMLDivElement>,
+    direction: "e" | "s" | "se" | "w" | "sw"
+  ) => {
+    if (e.button !== 0 || isExpanded) return;
+    e.preventDefault();
+    e.stopPropagation();
+    focusWindow(id);
+    setIsResizing(true);
+
+    const startPointerX = e.clientX;
+    const startPointerY = e.clientY;
+    const startPosX = win.position.x;
+    const startPosY = win.position.y;
+    const startWidth = win.size.width;
+    const startHeight = win.size.height;
+
+    const minW = win.minSize?.width ?? 380;
+    const minH = win.minSize?.height ?? 340;
+    const maxW = window.innerWidth - 16;
+    const maxH = window.innerHeight - 48;
+
+    let finalW = startWidth;
+    let finalH = startHeight;
+    let finalX = startPosX;
+
+    const onPointerMove = (moveEvent: PointerEvent) => {
+      const dx = moveEvent.clientX - startPointerX;
+      const dy = moveEvent.clientY - startPointerY;
+
+      if (direction === "e" || direction === "se") {
+        finalW = Math.min(maxW, Math.max(minW, startWidth + dx));
+      }
+      if (direction === "s" || direction === "se" || direction === "sw") {
+        finalH = Math.min(maxH, Math.max(minH, startHeight + dy));
+      }
+      if (direction === "w" || direction === "sw") {
+        const potentialW = startWidth - dx;
+        finalW = Math.min(maxW, Math.max(minW, potentialW));
+        finalX = startPosX + (startWidth - finalW);
+      }
+
+      if (windowRef.current) {
+        windowRef.current.style.width = `${finalW}px`;
+        windowRef.current.style.height = `${finalH}px`;
+        if (direction === "w" || direction === "sw") {
+          windowRef.current.style.left = `${finalX}px`;
+        }
+      }
+    };
+
+    const onPointerUp = () => {
+      setIsResizing(false);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+
+      updateWindowSize(id, { width: finalW, height: finalH });
+      if (direction === "w" || direction === "sw") {
+        updateWindowPosition(id, { x: finalX, y: startPosY });
+      }
+    };
+
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+  };
+
+  // Fluid Apple HIG spring curve for zoom / maximize transitions.
+  // Disabled during drag and resize for instant 60fps tracking.
+  const transitionStyle =
+    isDragging || isResizing
+      ? "none"
+      : "top 0.28s cubic-bezier(0.32, 0.72, 0, 1), left 0.28s cubic-bezier(0.32, 0.72, 0, 1), width 0.28s cubic-bezier(0.32, 0.72, 0, 1), height 0.28s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.2s ease-out";
+
   return (
     <AnimatePresence mode="wait">
       {isMounted && win && (
         <motion.div
           key={id}
           ref={windowRef}
-          initial={{ opacity: 0, scale: 0.94, y: 14 }}
+          initial={{ opacity: 0, scale: 0.94 }}
           animate={{
             opacity: 1,
             scale: 1,
-            y: 0,
             transition: {
-              type: "spring",
-              duration: 0.45,
-              bounce: 0.15, // Apple's spring approach (Emil Kowalski)
+              duration: 0.22,
+              ease: [0.32, 0.72, 0, 1], // Emil Kowalski iOS drawer curve
             },
           }}
           exit={{
             opacity: 0,
             scale: 0.95,
-            y: 10,
             transition: {
               duration: 0.16,
-              ease: [0.32, 0.72, 0, 1], // Emil Kowalski iOS drawer curve
+              ease: [0.32, 0.72, 0, 1],
             },
           }}
-          drag={!isExpanded}
-          dragListener={false}
-          dragControls={dragControls}
-          dragMomentum={false}
-          dragElastic={0.05}
-          dragConstraints={dragConstraintsRef}
           onPointerDown={() => focusWindow(id)}
           style={{
             zIndex: win.zIndex,
@@ -92,20 +209,21 @@ export function WindowFrame({
               : win.size.height,
             maxWidth: "calc(100vw - 16px)",
             maxHeight: isMobile ? "calc(100dvh - 6.75rem)" : "calc(100dvh - 3.5rem)",
+            transition: transitionStyle,
           }}
-          className={`pointer-events-auto flex flex-col rounded-xl overflow-hidden transition-shadow duration-fast ${
+          className={`pointer-events-auto flex flex-col rounded-xl overflow-hidden ${
             isActive
               ? "shadow-[0_24px_64px_-12px_rgba(0,0,0,0.35),0_0_0_1px_rgba(255,255,255,0.12)] dark:shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.14)]"
-              : "shadow-[0_12px_36px_-8px_rgba(0,0,0,0.2),0_0_0_1px_rgba(255,255,255,0.06)] dark:shadow-[0_12px_36px_-8px_rgba(0,0,0,0.6)] opacity-95"
+              : "shadow-[0_12px_36px_-8px_rgba(0,0,0,0.2),0_0_0_1px_rgba(255,255,255,0.06)] dark:shadow-[0_12px_36px_-8px_rgba(0,0,0,0.6)]"
           } bg-surface-0/95 dark:bg-[#0a0a0a]/95 backdrop-blur-2xl border border-rule/80 dark:border-white/15`}
         >
-          {/* Title Bar (Drag Handle) */}
+          {/* Title Bar (Drag Handle & Traffic Lights) */}
           <TitleBar
             id={id}
             title={win.title}
             isActive={isActive}
             isMaximized={isMaximized}
-            onDragStart={(e) => dragControls.start(e)}
+            onPointerDown={handleTitleBarPointerDown}
             onClose={() => closeWindow(id)}
             onMinimize={() => minimizeWindow(id)}
             onMaximize={() => maximizeWindow(id)}
@@ -121,6 +239,42 @@ export function WindowFrame({
           >
             {children}
           </div>
+
+          {/* Resizable Handles (Apple macOS standard resize edges & corners) */}
+          {!isExpanded && (
+            <>
+              {/* East / Right edge */}
+              <div
+                onPointerDown={(e) => handleResizePointerDown(e, "e")}
+                className="absolute top-2 bottom-2 -right-1 w-3 cursor-ew-resize select-none z-20"
+                aria-hidden="true"
+              />
+              {/* South / Bottom edge */}
+              <div
+                onPointerDown={(e) => handleResizePointerDown(e, "s")}
+                className="absolute left-2 right-2 -bottom-1 h-3 cursor-ns-resize select-none z-20"
+                aria-hidden="true"
+              />
+              {/* South-East / Bottom-Right corner */}
+              <div
+                onPointerDown={(e) => handleResizePointerDown(e, "se")}
+                className="absolute -bottom-1 -right-1 w-5 h-5 cursor-nwse-resize select-none z-30"
+                aria-hidden="true"
+              />
+              {/* West / Left edge */}
+              <div
+                onPointerDown={(e) => handleResizePointerDown(e, "w")}
+                className="absolute top-2 bottom-2 -left-1 w-3 cursor-ew-resize select-none z-20"
+                aria-hidden="true"
+              />
+              {/* South-West / Bottom-Left corner */}
+              <div
+                onPointerDown={(e) => handleResizePointerDown(e, "sw")}
+                className="absolute -bottom-1 -left-1 w-5 h-5 cursor-nesw-resize select-none z-30"
+                aria-hidden="true"
+              />
+            </>
+          )}
         </motion.div>
       )}
     </AnimatePresence>
@@ -132,7 +286,7 @@ interface TitleBarProps {
   title: string;
   isActive: boolean;
   isMaximized: boolean;
-  onDragStart: (e: React.PointerEvent<HTMLDivElement>) => void;
+  onPointerDown: (e: React.PointerEvent<HTMLDivElement>) => void;
   onClose: () => void;
   onMinimize: () => void;
   onMaximize: () => void;
@@ -143,65 +297,53 @@ function TitleBar({
   title,
   isActive,
   isMaximized,
-  onDragStart,
+  onPointerDown,
   onClose,
   onMinimize,
   onMaximize,
 }: TitleBarProps) {
   return (
     <div
-      onPointerDown={onDragStart}
+      onPointerDown={onPointerDown}
       onDoubleClick={onMaximize}
       className={`h-10 px-3.5 flex items-center justify-between border-b select-none cursor-grab active:cursor-grabbing transition-colors duration-fast ${
         isActive
-          ? "bg-ink/5 dark:bg-white/5 border-rule/70 dark:border-white/15"
+          ? "bg-ink/[0.04] dark:bg-white/[0.04] border-rule/70 dark:border-white/15"
           : "bg-transparent border-rule/40 dark:border-white/10"
       }`}
     >
       {/* Left: Traffic Lights & (if about) left-aligned title like ByChudy */}
       <div className="flex items-center gap-3.5 min-w-0">
-        <div className="flex items-center gap-2 py-1 group/traffic shrink-0">
-          {/* Close (Red) */}
+        <div className="flex items-center gap-2 py-1 shrink-0">
+          {/* Close (Red) — constant Apple hardware color without hover switching */}
           <button
             onClick={(e) => {
               e.stopPropagation();
               onClose();
             }}
-            className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
-              isActive
-                ? "bg-[#ff5f57]"
-                : "bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#ff5f57]"
-            }`}
+            className="w-3 h-3 rounded-full flex items-center justify-center bg-[#ff5f57] border border-[#e0443e]/50 shadow-xs active:scale-90 transition-transform cursor-pointer outline-none"
             aria-label="Close window"
-          ></button>
+          />
 
-          {/* Minimize (Yellow) */}
+          {/* Minimize (Yellow) — constant Apple hardware color without hover switching */}
           <button
             onClick={(e) => {
               e.stopPropagation();
               onMinimize();
             }}
-            className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
-              isActive
-                ? "bg-[#febc2e]"
-                : "bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#febc2e]"
-            }`}
+            className="w-3 h-3 rounded-full flex items-center justify-center bg-[#febc2e] border border-[#d89e24]/50 shadow-xs active:scale-90 transition-transform cursor-pointer outline-none"
             aria-label="Minimize window"
-          ></button>
+          />
 
-          {/* Maximize (Green) */}
+          {/* Maximize / Zoom (Green) — constant Apple hardware color without hover switching */}
           <button
             onClick={(e) => {
               e.stopPropagation();
               onMaximize();
             }}
-            className={`w-3 h-3 rounded-full flex items-center justify-center transition-all duration-fast active:scale-90 ${
-              isActive
-                ? "bg-[#28c840]"
-                : "bg-ink/20 dark:bg-white/20 group-hover/traffic:bg-[#28c840]"
-            }`}
+            className="w-3 h-3 rounded-full flex items-center justify-center bg-[#28c840] border border-[#1aab29]/50 shadow-xs active:scale-90 transition-transform cursor-pointer outline-none"
             aria-label={isMaximized ? "Restore window" : "Maximize window"}
-          ></button>
+          />
         </div>
 
         {id === "about" && (
@@ -219,10 +361,10 @@ function TitleBar({
 
       {/* Center: Title (SF Pro Text Medium) for windows other than about */}
       {id !== "about" && (
-        <div className="flex items-center justify-center flex-1 mx-3 truncate">
+        <div className="flex items-center justify-center flex-1 mx-3 truncate pointer-events-none">
           <span
             className={`text-[13px] font-sans font-medium tracking-tight truncate ${
-              isActive ? "text-ink-strong" : "text-ink-mute"
+              isActive ? "text-ink-strong dark:text-zinc-100" : "text-ink-mute dark:text-zinc-500"
             }`}
           >
             {title}
@@ -231,7 +373,7 @@ function TitleBar({
       )}
 
       {/* Right spacer for symmetrical centering */}
-      <div className="w-12 flex justify-end shrink-0">
+      <div className="w-12 flex justify-end shrink-0 pointer-events-none">
         {isMaximized && (
           <span className="text-[10px] font-mono text-ink-faint uppercase tracking-wider">
             Expanded
