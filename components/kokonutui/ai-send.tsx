@@ -93,13 +93,16 @@ export default function AISend({
   const id = useId();
   const [status, setStatus] = useState<Status>("draft");
   // Follows the draft as it streams in, until the person edits it.
+  const [editedFrom, setEditedFrom] = useState<string>();
   const [edited, setEdited] = useState<string>();
+  const from = editedFrom ?? draft.from;
   const body = edited ?? draft.body;
   const [left, setLeft] = useState(undoSeconds);
   const [error, setError] = useState<string>();
+  const fromRef = useRef<HTMLInputElement>(null);
   const sendRef = useRef<HTMLButtonElement>(null);
   const final = useRef<DraftEmail>(draft);
-  final.current = { ...draft, body };
+  final.current = { ...draft, from: from.trim(), body };
   const onSendRef = useRef(onSend);
   onSendRef.current = onSend;
 
@@ -123,6 +126,17 @@ export default function AISend({
   }, [status, left]);
 
   const send = () => {
+    const trimmedFrom = from.trim();
+    if (!trimmedFrom) {
+      setError("Enter your email address first.");
+      fromRef.current?.focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedFrom)) {
+      setError("Check that email address.");
+      fromRef.current?.focus();
+      return;
+    }
     setLeft(undoSeconds);
     setError(undefined);
     setStatus("pending");
@@ -205,6 +219,28 @@ export default function AISend({
                       {draft.toEmail}
                     </span>
                   </Field>
+                  <Field label="From">
+                    <label className="sr-only" htmlFor={`${id}-from`}>
+                      Your email
+                    </label>
+                    <input
+                      autoComplete="email"
+                      className={cn(
+                        "w-full min-w-0 select-text border-0 bg-transparent text-[13px] text-zinc-900 placeholder:text-zinc-400 caret-blue-500 outline-none focus:outline-none focus:ring-0 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:caret-blue-400",
+                        status !== "draft" && "opacity-50"
+                      )}
+                      id={`${id}-from`}
+                      onChange={(e) => {
+                        setEditedFrom(e.target.value);
+                        if (error) setError(undefined);
+                      }}
+                      placeholder="your@email.com"
+                      readOnly={status !== "draft" || writing}
+                      ref={fromRef}
+                      type="email"
+                      value={from}
+                    />
+                  </Field>
                   <Field label="Subject">
                     <span className="text-zinc-900 dark:text-zinc-100">
                       {draft.subject}
@@ -216,7 +252,7 @@ export default function AISend({
                 </label>
                 <textarea
                   className={cn(
-                    "field-sizing-content block w-full resize-none border-black/[0.06] border-t bg-transparent px-4 pt-3 pb-4 text-[14px] text-zinc-800 leading-6 caret-blue-500 outline-hidden transition-opacity duration-200 dark:border-white/[0.08] dark:text-zinc-200 dark:caret-blue-400",
+                    "field-sizing-content block w-full select-text resize-none border-black/[0.06] border-t bg-transparent px-4 pt-3 pb-4 text-[14px] text-zinc-800 leading-6 caret-blue-500 outline-hidden transition-opacity duration-200 dark:border-white/[0.08] dark:text-zinc-200 dark:caret-blue-400",
                     status !== "draft" && "opacity-50"
                   )}
                   id={id}
@@ -226,9 +262,11 @@ export default function AISend({
                   value={body}
                 />
                 <div className="flex items-center gap-2 border-black/[0.06] border-t px-3 py-2.5 dark:border-white/[0.08]">
-                  <span className="flex items-center gap-1.5 pl-1 text-[12px] text-zinc-500 dark:text-zinc-400">
-                    <Mail aria-hidden="true" className="size-3.5" />
-                    {draft.from}
+                  <span className="flex min-w-0 items-center gap-1.5 pl-1 text-[12px] text-zinc-500 dark:text-zinc-400">
+                    <Mail aria-hidden="true" className="size-3.5 shrink-0" />
+                    <span className="truncate">
+                      {from.trim() ? from : "Add your email above"}
+                    </span>
                   </span>
                   <div className="ml-auto flex items-center gap-1.5">
                     <AnimatePresence initial={false}>
@@ -283,7 +321,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
       <dt className="w-14 shrink-0 text-zinc-500 dark:text-zinc-400">
         {label}
       </dt>
-      <dd className="min-w-0 truncate">{children}</dd>
+      <dd className="min-w-0 flex-1 truncate">{children}</dd>
     </div>
   );
 }

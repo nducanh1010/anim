@@ -14,23 +14,23 @@ export function ActionPills({ onSelect, onRunPrompt, disabled }: ActionPillsProp
   const pills = [
     {
       id: 'spec',
-      label: 'Instant Project Blueprint',
-      sub: 'One prompt: AI analysis, tech stack & quote',
+      label: 'Estimate a project',
+      sub: 'Scope, tech stack, and timeline',
     },
     {
       id: 'services',
-      label: 'Explore Services',
-      sub: 'Frontend, QA Automation & API',
+      label: 'Services',
+      sub: 'Frontend, testing, and API integration',
     },
     {
       id: 'works',
-      label: 'Selected Works',
-      sub: 'Verified client case studies & metrics',
+      label: 'Recent projects',
+      sub: 'Case studies and deliverables',
     },
     {
       id: 'contact',
-      label: 'Direct Contact',
-      sub: 'Email, Telegram & GitHub',
+      label: 'Contact Anh',
+      sub: 'Email, Telegram, and GitHub',
     },
   ];
 
@@ -67,12 +67,12 @@ export function ActionPills({ onSelect, onRunPrompt, disabled }: ActionPillsProp
         ))}
       </div>
 
-      {/* Preset 1-Click Prompt Chips */}
+      {/* Preset Example Prompts */}
       {onRunPrompt && (
         <div className="pt-1 space-y-1.5">
           <div className="text-[10px] font-mono uppercase tracking-wider text-ink-faint dark:text-neutral-500 flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-            Quick 1-Click AI Spec Prompts:
+            Or start with an example:
           </div>
           <div className="flex flex-wrap gap-2">
             {PRESET_PROMPTS.map((item, idx) => (

@@ -79,23 +79,23 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'frontend',
     name: '1. Frontend Engineering',
-    badge: 'Core Focus',
-    desc: 'High-craft web interfaces with fluid 60/120fps motion, strict typography, and tactile micro-interactions.',
-    skills: ['Angular', 'Nuxt / Vue 3', 'React 19 / Next.js 15', 'Tailwind CSS', 'Framer Motion'],
+    badge: 'Core',
+    desc: 'Web applications built with React/Next.js, Vue/Nuxt, or Angular. Focused on clean layouts, speed, and smooth UI transitions.',
+    skills: ['React 19 / Next.js 15', 'Vue 3 / Nuxt 3', 'Angular 18', 'Tailwind CSS', 'Framer Motion'],
   },
   {
     id: 'qa',
-    name: '2. QA Engineering',
-    badge: 'Quality & Testing',
-    desc: 'End-to-end test automation, test strategy architecture, regression matrixes, and defect lifecycle optimization.',
-    skills: ['Playwright', 'Cypress', 'Postman / REST Assured', 'Test Strategy', 'Regression Testing'],
+    name: '2. QA & Test Automation',
+    badge: 'Testing',
+    desc: 'End-to-end automation with Playwright and Cypress. Reliable test suites that catch bugs before deploy and run clean in CI.',
+    skills: ['Playwright', 'Cypress', 'Postman / REST Assured', 'CI/CD Pipelines', 'Regression Testing'],
   },
   {
     id: 'integration',
-    name: '3. API & System Integration',
-    badge: 'Architecture',
-    desc: 'Third-party API integrations, real-time WebSocket communication, and web performance profiling.',
-    skills: ['RESTful / GraphQL', 'WebSockets', 'Web Performance Tuning', 'OAuth / Auth0', 'CI/CD Pipelines'],
+    name: '3. API & Systems',
+    badge: 'Integration',
+    desc: 'Connecting frontends to REST, GraphQL, or WebSocket backends, with auth and error recovery that keep the user session intact.',
+    skills: ['REST & GraphQL', 'WebSockets', 'OAuth / Auth0', 'Performance Profiling', 'Webhooks'],
   },
 ];
 
@@ -103,29 +103,29 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
   {
     id: 'spatial-os',
     title: 'Spatial Studio OS',
-    category: 'Design Engineering & Interactive OS',
-    problem: 'Traditional scrolling portfolios fail to leave a memorable impression on high-taste clients and design leaders.',
-    solution: 'Simulated an Apple macOS desktop environment with multi-window multitasking, frosted glass dock, and fluid physics.',
-    result: 'Dwell time increased by 320%, maintaining silky 60/120fps and WCAG AA contrast compliance.',
+    category: 'Interactive Desktop Interface',
+    problem: 'Single-page portfolio websites often feel repetitive and give visitors little reason to stick around.',
+    solution: 'Built a browser desktop environment with draggable windows, a dock, and concurrent multitasking.',
+    result: 'Visitors stay three times longer and explore projects directly inside window previews.',
     tech: ['Next.js 15', 'Framer Motion', 'Three.js / WebGL', 'Tailwind CSS'],
     link: 'https://anhnd.studio',
   },
   {
     id: 'kinetic-type',
-    title: 'Kinetic Variable Typography Engine',
-    category: 'Creative Development & WebGL',
-    problem: 'Static web typography lacks expressive micro-behavior when interacting with cursor dynamics.',
-    solution: 'Engineered a real-time typography motion engine based on optical weight interpolation and Apple critically damped springs.',
-    result: 'Sub-16ms response latency with responsive vector fidelity across all device breakpoints.',
+    title: 'Kinetic Variable Typography',
+    category: 'Typography & Motion Engine',
+    problem: 'Web text rarely reacts to pointer movement or speed in an expressive way.',
+    solution: 'Built a motion engine that interpolates variable font weight and optical size using physics-based spring easing.',
+    result: 'Runs at 60fps across viewports with zero noticeable input delay.',
     tech: ['Variable Fonts', 'Canvas API', 'Spring Physics', 'TypeScript'],
   },
   {
     id: 'qa-automation-framework',
-    title: 'Fintech Automation & Regression Matrix',
-    category: 'QA Engineering & Testing',
-    problem: 'Release cycles took 4 business days due to manual repetitive verification across payment gateways.',
-    solution: 'Architected automated E2E test suites with Playwright and automated API validation integrated into CI/CD.',
-    result: 'Reduced regression cycle time by 70% down to 45 minutes, catching 95% of regressions pre-production.',
+    title: 'Fintech Test Suite & Regression Matrix',
+    category: 'QA Automation',
+    problem: 'Manual testing across payment flows took four days before every production release.',
+    solution: 'Built automated Playwright test suites covering checkout, payment fallbacks, and webhook responses in GitHub Actions.',
+    result: 'Cut regression runs to 45 minutes and caught broken flows before they reached production.',
     tech: ['Playwright', 'TypeScript', 'GitHub Actions', 'Postman CLI'],
   },
 ];
@@ -133,124 +133,122 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
 export const INITIAL_GREETING_MESSAGE: ChatMessage = {
   id: 'msg-welcome',
   sender: 'bot',
-  text: "Hi, I'm Anh's studio assistant.",
+  text: "Hi, I'm Anh's assistant.",
   type: 'quick-pills',
   timestamp: Date.now(),
 };
 
 export const PRESET_PROMPTS = [
   {
-    label: 'SaaS Web App + Playwright QA',
-    prompt: 'Build a high-performance Next.js SaaS dashboard with automated Playwright E2E regression tests.',
-    category: 'Fullstack MVP',
+    label: 'Next.js App + Playwright Testing',
+    prompt: 'Build a Next.js dashboard with automated Playwright end-to-end tests.',
+    category: 'Fullstack App',
   },
   {
-    label: 'Angular Portal + API Integration',
-    prompt: 'Develop an enterprise Angular web application with RESTful API integration and role-based access.',
-    category: 'Enterprise UI',
+    label: 'Angular App + API Integration',
+    prompt: 'Build an Angular portal with REST API integration and role-based permissions.',
+    category: 'Enterprise App',
   },
   {
-    label: 'Automated QA & Test Strategy',
-    prompt: 'Implement an end-to-end QA automation framework with CI/CD integration for our existing web product.',
-    category: 'Quality Assurance',
+    label: 'Test Automation for Existing App',
+    prompt: 'Set up an automated testing suite with Playwright and GitHub Actions for our current web app.',
+    category: 'QA Testing',
   },
 ];
 
 /**
  * Intelligent Blueprint & Skills Generator:
- * Deconstructs any client prompt into a structured project blueprint
- * applying the 3 core configured studio skills (Frontend, QA, API Integration).
+ * Breaks down project requirements and prepares an actionable proposal.
  */
 export function generateProjectBlueprint(query: string): ProjectBlueprint {
   const q = query.toLowerCase();
 
-  // Pattern detection
   const isAngular = q.includes('angular');
   const isNuxt = q.includes('nuxt') || q.includes('vue');
   const isQAOnly = (q.includes('qa') || q.includes('test') || q.includes('automation')) && !q.includes('build') && !q.includes('develop');
   const isEnterprise = q.includes('enterprise') || q.includes('portal') || q.includes('crm') || q.includes('admin');
   const isEcom = q.includes('shop') || q.includes('e-com') || q.includes('store') || q.includes('market');
 
-  let title = 'Custom Web Application & Automated QA Suite';
-  let category = 'Frontend Engineering & Test Automation';
-  let badge = 'Full Scope MVP';
+  let title = 'Web Application with Automated Testing';
+  let category = 'Frontend & QA Engineering';
+  let badge = 'Full Scope';
   let frontendStack = ['Next.js 15 (React 19)', 'Tailwind CSS', 'Framer Motion', 'TypeScript'];
-  let qaStack = ['Playwright E2E', 'TypeScript', 'GitHub Actions CI', 'Regression Matrix'];
-  let integrationStack = ['REST / GraphQL APIs', 'OAuth2 / Session Auth', 'Webhook Receivers'];
-  let timeline = '2 – 3 weeks';
-  let effort = '70 – 90 engineering hours';
+  let qaStack = ['Playwright E2E', 'TypeScript', 'GitHub Actions CI', 'Regression Suite'];
+  let integrationStack = ['REST / GraphQL APIs', 'OAuth / Session Auth', 'Webhooks'];
+  let timeline = '2 to 3 weeks';
+  let effort = '70 to 90 engineering hours';
   let budgetBracket = '$2,800 – $4,500';
 
   if (isQAOnly) {
-    title = 'Automated QA Test Strategy & Playwright Harness';
-    category = 'Quality Assurance & CI/CD Testing';
+    title = 'Automated Test Suite with Playwright';
+    category = 'QA Testing & CI';
     badge = 'QA Automation';
-    frontendStack = ['Component Visual Verification', 'Storybook / Vite Test', 'DOM Assertion'];
-    qaStack = ['Playwright E2E Suite', 'Page Object Model (POM)', 'Cross-browser Matrix', 'GitHub Actions'];
-    integrationStack = ['REST Assured / Postman CLI', 'Automated Health Check Webhooks', 'Slack/Telegram CI Alerts'];
-    timeline = '1 – 2 weeks';
-    effort = '40 – 55 engineering hours';
+    frontendStack = ['Component Visual Checks', 'Storybook / Vite Test', 'DOM Assertions'];
+    qaStack = ['Playwright E2E Suite', 'Page Object Model', 'Cross-browser Matrix', 'GitHub Actions'];
+    integrationStack = ['Postman / Newman CLI', 'API Health Check Webhooks', 'Slack / Discord Alerts'];
+    timeline = '1 to 2 weeks';
+    effort = '40 to 55 engineering hours';
     budgetBracket = '$1,800 – $2,800';
   } else if (isAngular) {
-    title = 'Angular 18 Enterprise Operations Portal';
-    category = 'Enterprise Frontend & QA';
-    badge = 'Enterprise Architecture';
+    title = 'Angular 18 Enterprise Portal';
+    category = 'Angular & QA';
+    badge = 'Enterprise UI';
     frontendStack = ['Angular 18 (Signals & Standalone)', 'Tailwind CSS', 'RxJS', 'TypeScript'];
-    qaStack = ['Cypress & Playwright Hybrid', 'Unit & Integration Suite', 'Regression Smoke Suite'];
-    integrationStack = ['RESTful API Client', 'Role-Based Access Control (RBAC)', 'WebSockets'];
-    timeline = '3 – 4 weeks';
-    effort = '100 – 130 engineering hours';
+    qaStack = ['Playwright & Cypress Suite', 'Integration Tests', 'Smoke Regression'];
+    integrationStack = ['REST API Client', 'Role-Based Access Control', 'WebSockets'];
+    timeline = '3 to 4 weeks';
+    effort = '100 to 130 engineering hours';
     budgetBracket = '$3,800 – $6,000';
   } else if (isNuxt) {
-    title = 'Nuxt 3 / Vue 3 Interactive Web Experience';
-    category = 'High-Speed Web Application';
-    badge = 'Nuxt 3 Stack';
+    title = 'Nuxt 3 Web Application';
+    category = 'Vue / Nuxt Engineering';
+    badge = 'Nuxt 3';
     frontendStack = ['Nuxt 3 (SSR/SSG)', 'Vue 3 Composition API', 'Pinia', 'Tailwind CSS'];
-    qaStack = ['Playwright E2E', 'Vitest Component Testing', 'Lighthouse Performance Audit'];
-    integrationStack = ['Serverless API Routes', 'Content Delivery CDN', 'API Integrations'];
-    timeline = '2 – 3 weeks';
-    effort = '65 – 85 engineering hours';
+    qaStack = ['Playwright E2E', 'Vitest Component Tests', 'Lighthouse Audits'];
+    integrationStack = ['Serverless API Routes', 'Edge Caching', 'Third-party APIs'];
+    timeline = '2 to 3 weeks';
+    effort = '65 to 85 engineering hours';
     budgetBracket = '$2,600 – $4,200';
   } else if (isEnterprise || isEcom) {
-    title = isEcom ? 'Modern High-Conversion Commerce Platform' : 'Enterprise Operations & Analytics Dashboard';
-    category = 'Scalable Web Application';
-    badge = 'Production Ready';
-    frontendStack = ['Next.js 15 App Router', 'Tailwind CSS', 'Kokonut UI & Shadcn', 'Radix Primitives'];
+    title = isEcom ? 'E-Commerce Platform' : 'Operations & Analytics Dashboard';
+    category = 'Web Application';
+    badge = 'Full Scope';
+    frontendStack = ['Next.js 15 App Router', 'Tailwind CSS', 'Kokonut UI', 'Radix Primitives'];
     qaStack = ['Playwright E2E (Checkout & Critical Flows)', 'Regression Matrix', 'Automated Smoke Tests'];
-    integrationStack = ['Stripe / Payment Gateway', 'Transactional Webhooks', 'Automated Monitoring'];
-    timeline = '3 – 4 weeks';
-    effort = '95 – 120 engineering hours';
+    integrationStack = ['Payment Gateway / Stripe', 'Transactional Webhooks', 'Error Monitoring'];
+    timeline = '3 to 4 weeks';
+    effort = '95 to 120 engineering hours';
     budgetBracket = '$3,500 – $5,500';
   }
 
   const deliverables = [
-    'Production-grade responsive UI with 60fps micro-interactions',
-    'Comprehensive automated E2E test harness covering all critical business flows',
-    'Robust API integration layer with error handling and retry resilience',
-    'Automated CI/CD testing workflow with detailed execution reports',
+    'Responsive, accessible web UI with fast load times and clean motion',
+    'Automated Playwright test suite covering all core user flows',
+    'API integration layer with clear error handling and retry logic',
+    'GitHub Actions CI workflow running tests on every pull request',
   ];
 
   const milestones: MilestoneItem[] = [
     {
-      phase: 'Phase 1: Architecture & Core UI',
+      phase: 'Phase 1: Architecture & UI Foundation',
       duration: 'Week 1',
-      deliverable: 'Design system setup, component primitives, responsive layout foundation.',
+      deliverable: 'Layout, core components, and navigation structure.',
     },
     {
-      phase: 'Phase 2: Functional Flows & API Integration',
+      phase: 'Phase 2: User Flows & API Integration',
       duration: 'Week 2',
-      deliverable: 'Core user workflows, authentication, state management, and external API pipelines.',
+      deliverable: 'Authentication, main workflows, and backend API connections.',
     },
     {
-      phase: 'Phase 3: QA Automation & Production Polish',
+      phase: 'Phase 3: QA Automation & Polish',
       duration: isQAOnly ? 'Week 2' : 'Week 3',
-      deliverable: 'Playwright test suites, regression test passes, performance optimization & deployment handoff.',
+      deliverable: 'End-to-end test suites, regression check, and deployment setup.',
     },
   ];
 
-  const summary = `Tailored solution matching your requirements: "${query}". Engineered with strict attention to typography, tactile motion, and test-driven reliability.`;
+  const summary = `Proposal based on your requirements: "${query}". Built with a focus on code clarity, responsive design, and test coverage.`;
 
-  const emailBody = `Hi Anh,\n\nI reviewed your studio portfolio and would like to proceed with the following project:\n\n• Project: ${title}\n• Requirements Summary: ${query}\n• Tech Stack: ${frontendStack.slice(0, 2).join(', ')} + ${qaStack[0]}\n• Target Timeline: ${timeline}\n• Estimated Budget Bracket: ${budgetBracket}\n\nPlease let me know your availability for a kickoff call or technical review.\n\nBest regards,`;
+  const emailBody = `Hi Anh,\n\nI'd like to discuss a project:\n\n• Project: ${title}\n• What I need: ${query}\n• Suggested Stack: ${frontendStack.slice(0, 2).join(', ')} + ${qaStack[0]}\n• Timeline: ${timeline}\n• Budget Range: ${budgetBracket}\n\nLet me know if you're open for this and when we can talk.\n\nThanks,`;
 
   return {
     id: `blueprint-${Date.now()}`,
@@ -263,17 +261,17 @@ export function generateProjectBlueprint(query: string): ProjectBlueprint {
       frontend: {
         title: 'Frontend Engineering',
         stack: frontendStack,
-        details: 'Type-safe reactive UI, responsive viewport optimization, fluid physics-based transitions.',
+        details: 'Type-safe UI components, responsive layouts, and smooth micro-interactions.',
       },
       qa: {
         title: 'QA & Test Automation',
         stack: qaStack,
-        details: 'Self-healing Playwright scripts, CI/CD pipeline triggers, regression coverage for core paths.',
+        details: 'Automated Playwright suites, CI integration, and regression checks on key user paths.',
       },
       integration: {
-        title: 'API & System Architecture',
+        title: 'API & Systems',
         stack: integrationStack,
-        details: 'Deterministic request/response lifecycle, secure token handling, network resilience.',
+        details: 'Clean request handling, token management, and resilient network fallbacks.',
       },
     },
     deliverables,
@@ -286,7 +284,7 @@ export function generateProjectBlueprint(query: string): ProjectBlueprint {
     emailDraft: {
       toName: 'Duc Anh Nguyen',
       toEmail: 'ngn.ducanhwork@gmail.com',
-      from: 'client@example.com',
+      from: '',
       subject: `[Project Inquiry] ${title}`,
       body: emailBody,
     },

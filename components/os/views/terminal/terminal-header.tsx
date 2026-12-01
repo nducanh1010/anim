@@ -18,7 +18,7 @@ export function TerminalHeader({ onReset }: TerminalHeaderProps) {
         </div>
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-ink-strong dark:text-white tracking-tight font-sans">
-            Anh Studio Assistant
+            Anh&apos;s Assistant
           </span>
           <span className="flex items-center gap-1 text-[11px] text-ink-mute dark:text-neutral-400 font-sans">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />

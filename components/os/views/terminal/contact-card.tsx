@@ -9,7 +9,7 @@ export function ContactCard() {
       label: 'Email',
       value: 'ngn.ducanhwork@gmail.com',
       href: 'mailto:ngn.ducanhwork@gmail.com',
-      sub: 'Response within 2-4 hours',
+      sub: 'Replies within a few hours',
     },
     {
       label: 'Telegram',
@@ -27,7 +27,7 @@ export function ContactCard() {
       label: 'Zalo / Tel',
       value: '+84 901 846 996',
       href: 'https://zalo.me/0901846996',
-      sub: 'Direct phone & chat',
+      sub: 'Phone and messaging',
     },
   ];
 
