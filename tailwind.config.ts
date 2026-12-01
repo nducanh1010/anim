@@ -10,31 +10,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: [
-          "ui-sans-serif",
-          "system-ui",
-          "-apple-system",
-          "BlinkMacSystemFont",
-          '"Segoe UI"',
-          "Helvetica Neue",
-          "Arial",
-          "sans-serif",
-        ],
-        body: [
-          "ui-serif",
-          "Georgia",
-          "Cambria",
-          '"Times New Roman"',
-          "Times",
-          "serif",
-        ],
-        mono: [
-          "ui-monospace",
-          "SFMono-Regular",
-          "Menlo",
-          "Consolas",
-          "monospace",
-        ],
+        sans: ["var(--font-body)"],
+        display: ["var(--font-display)"],
+        body: ["var(--font-body)"],
+        mono: ["var(--font-mono)"],
         script: ["var(--font-script)", '"DN Cursive"', "cursive"],
       },
       colors: {

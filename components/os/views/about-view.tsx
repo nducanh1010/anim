@@ -39,7 +39,7 @@ const CAPABILITIES = [
 
 function CheckmarkBadge() {
   return (
-    <div className="w-[18px] h-[18px] rounded-full bg-[#f59e0b] flex items-center justify-center shrink-0 shadow-[0_1px_2px_rgba(245,158,11,0.25)]">
+    <div className="w-[18px] h-[18px] rounded-full bg-accent flex items-center justify-center shrink-0">
       <svg
         className="w-2.5 h-2.5 text-white"
         viewBox="0 0 12 12"
@@ -73,7 +73,7 @@ export function AboutView() {
   };
 
   return (
-    <div className="flex flex-col sm:flex-row h-full w-full select-text bg-surface-0 dark:bg-[#0a0a0a] text-ink dark:text-zinc-100 font-sans">
+    <div className="flex flex-col sm:flex-row h-full w-full select-text bg-surface-0 dark:bg-[#1d1d1f] text-ink dark:text-[#f5f5f7] font-sans">
       {/* =========================================================================
           LEFT SIDEBAR (TABS) — Authentic ByChudy Layout
           ========================================================================= */}
@@ -191,13 +191,13 @@ export function AboutView() {
                     </h3>
                     <span className="text-xs text-ink-mute dark:text-zinc-400">Hanoi, Vietnam</span>
                   </div>
-                  <span className="text-xs font-mono text-[#f59e0b] font-medium">
+                  <span className="text-xs font-mono text-accent font-medium">
                     10/2024 — Present
                   </span>
                 </div>
 
                 {/* Project 1: nFM */}
-                <div className="border-l-2 border-[#f59e0b] pl-3.5 py-0.5 space-y-1.5">
+                <div className="border-l-2 border-accent pl-3.5 py-0.5 space-y-1.5">
                   <div className="flex items-baseline justify-between text-[13px]">
                     <span className="font-semibold text-ink-strong dark:text-white">
                       nFM — Network Fault Management

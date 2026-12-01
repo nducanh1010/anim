@@ -85,14 +85,14 @@ export function TopMenuBar() {
                 exit={{ opacity: 0, scale: 0.95, y: -4 }}
                 transition={{ duration: 0.14, ease: [0.23, 1, 0.32, 1] }}
                 style={{ transformOrigin: 'top left' }}
-                className="absolute top-8 left-0 w-52 p-1.5 rounded-xl bg-surface-0/95 dark:bg-[#0a0a0a]/95 backdrop-blur-2xl border border-rule/60 dark:border-white/15 shadow-2xl z-[110] text-[13px] font-sans"
+                className="absolute top-8 left-0 w-52 p-1.5 rounded-xl bg-surface-0/95 dark:bg-[#272729]/95 backdrop-blur-2xl border border-rule/60 dark:border-white/15 shadow-2xl z-[110] text-[13px] font-sans"
               >
                 <button
                   onClick={() => {
                     openWindow('about');
                     setAppleMenuOpen(false);
                   }}
-                  className="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-accent hover:text-white dark:hover:bg-white/10 dark:hover:text-white transition-colors duration-fast flex items-center justify-between group"
+                  className="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-accent hover:text-white dark:hover:bg-accent dark:hover:text-white transition-colors duration-fast flex items-center justify-between group"
                 >
                   <span className="font-normal text-ink-strong group-hover:text-white">About This Folio</span>
                   <span className="text-[11px] font-mono text-ink-mute group-hover:text-white/80">⌘I</span>
@@ -102,7 +102,7 @@ export function TopMenuBar() {
                     openWindow('works');
                     setAppleMenuOpen(false);
                   }}
-                  className="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-accent hover:text-white dark:hover:bg-white/10 dark:hover:text-white transition-colors duration-fast flex items-center justify-between group"
+                  className="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-accent hover:text-white dark:hover:bg-accent dark:hover:text-white transition-colors duration-fast flex items-center justify-between group"
                 >
                   <span className="font-normal text-ink-strong group-hover:text-white">Selected Projects</span>
                   <span className="text-[11px] font-mono text-ink-mute group-hover:text-white/80">⌘1</span>
@@ -112,7 +112,7 @@ export function TopMenuBar() {
                     openWindow('terminal');
                     setAppleMenuOpen(false);
                   }}
-                  className="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-accent hover:text-white dark:hover:bg-white/10 dark:hover:text-white transition-colors duration-fast flex items-center justify-between group"
+                  className="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-accent hover:text-white dark:hover:bg-accent dark:hover:text-white transition-colors duration-fast flex items-center justify-between group"
                 >
                   <span className="font-normal text-ink-strong group-hover:text-white">Open Terminal...</span>
                   <span className="text-[11px] font-mono text-ink-mute group-hover:text-white/80">⌘T</span>
@@ -123,11 +123,11 @@ export function TopMenuBar() {
                     toggleRainWallpaper();
                     setAppleMenuOpen(false);
                   }}
-                  className="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-accent hover:text-white dark:hover:bg-white/10 dark:hover:text-white transition-colors duration-fast flex items-center justify-between group"
+                  className="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-accent hover:text-white dark:hover:bg-accent dark:hover:text-white transition-colors duration-fast flex items-center justify-between group"
                 >
                   <span className="font-normal text-ink-strong group-hover:text-white flex items-center gap-2">
                     <span>Rain Glass Wallpaper</span>
-                    {isRainWallpaper && <span className="w-1.5 h-1.5 rounded-full bg-accent" />}
+                    {isRainWallpaper && <span className="w-1.5 h-1.5 rounded-full bg-accent group-hover:bg-white" />}
                   </span>
                   <span className="text-[11px] font-mono text-ink-mute group-hover:text-white/80">
                     {isRainWallpaper ? 'ON' : 'OFF'}

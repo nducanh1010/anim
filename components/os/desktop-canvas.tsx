@@ -27,7 +27,7 @@ export function DesktopCanvas({ children }: DesktopCanvasProps) {
       {/* Studio Wallpaper Ground */}
       <div
         ref={canvasRef}
-        className="relative flex-1 w-full h-[calc(100dvh-2.25rem)] mt-9 overflow-hidden bg-[radial-gradient(circle_at_50%_30%,oklch(99%_0.008_80)_0%,oklch(95%_0.012_80)_100%)] dark:bg-[radial-gradient(circle_at_50%_25%,#111111_0%,#000000_100%)] dark:bg-black transition-colors duration-300"
+        className="relative flex-1 w-full h-[calc(100dvh-2.25rem)] mt-9 overflow-hidden bg-[radial-gradient(circle_at_50%_30%,#ffffff_0%,#f5f5f7_100%)] dark:bg-[radial-gradient(circle_at_50%_25%,#1d1d1f_0%,#000000_100%)] dark:bg-black transition-colors duration-300"
       >
         {/* Dynamic Rain Glass Wallpaper (Interactive Fog Wipe Enabled) */}
         {isRainWallpaper && (

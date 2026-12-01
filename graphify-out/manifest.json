@@ -151,9 +151,9 @@
     "semantic_hash": ""
   },
   "app/layout.tsx": {
-    "mtime": 1795624281.7507334,
-    "seen": 1796041920.4175863,
-    "ast_hash": "1254e584681fb436e74ff7c61e88647e",
+    "mtime": 1796142200.9466076,
+    "seen": 1796142380.6909513,
+    "ast_hash": "ba23dee48c18d7406edc3a417cc65ccf",
     "semantic_hash": ""
   },
   "app/page.tsx": {
@@ -211,9 +211,9 @@
     "semantic_hash": ""
   },
   "components/os/desktop-canvas.tsx": {
-    "mtime": 1796065227.3683114,
-    "seen": 1796065300.7623007,
-    "ast_hash": "931c57e18f68279e4e44d4eb1681809f",
+    "mtime": 1796142287.7530282,
+    "seen": 1796142380.6909513,
+    "ast_hash": "8aebfd3dc2e3b603c45e87ea3d73c380",
     "semantic_hash": ""
   },
   "components/os/desktop-container.tsx": {
@@ -235,21 +235,21 @@
     "semantic_hash": ""
   },
   "components/os/dock.tsx": {
-    "mtime": 1796135075.1245217,
-    "seen": 1796135129.2960203,
-    "ast_hash": "9472edfff377219cdfae83ed709d8469",
+    "mtime": 1796142291.4386356,
+    "seen": 1796142380.6909513,
+    "ast_hash": "94c86287e0ceef086471033621073402",
     "semantic_hash": ""
   },
   "components/os/top-menu-bar.tsx": {
-    "mtime": 1795974920.8157246,
-    "seen": 1796041920.4175863,
-    "ast_hash": "b14c13fc7c6cd50881c5551decaff559",
+    "mtime": 1796142318.3166108,
+    "seen": 1796142380.6909513,
+    "ast_hash": "f31f8d001f6eae7e62a469cd07b75e77",
     "semantic_hash": ""
   },
   "components/os/views/about-view.tsx": {
-    "mtime": 1796065151.3215284,
-    "seen": 1796065300.7632995,
-    "ast_hash": "f0965a3d6274122d50c51459084154fc",
+    "mtime": 1796142290.4784446,
+    "seen": 1796142380.6909513,
+    "ast_hash": "3ac81cd5bcfdd7e5d2315910ee28254c",
     "semantic_hash": ""
   },
   "components/os/views/journal-view.tsx": {
@@ -271,9 +271,9 @@
     "semantic_hash": ""
   },
   "components/os/window-frame.tsx": {
-    "mtime": 1796065565.9803634,
-    "seen": 1796065619.2050648,
-    "ast_hash": "8995d834b90eb456ac041f601dd35318",
+    "mtime": 1796142288.541754,
+    "seen": 1796142380.6909513,
+    "ast_hash": "eb32d0934b25798e0ed711250faa0646",
     "semantic_hash": ""
   },
   "components/post/post-body.tsx": {
@@ -517,9 +517,9 @@
     "semantic_hash": ""
   },
   "tailwind.config.ts": {
-    "mtime": 1795625901.157884,
-    "seen": 1796041920.4175863,
-    "ast_hash": "cec2fc875f18d561efc6859f84b41046",
+    "mtime": 1796142202.1850953,
+    "seen": 1796142380.7004726,
+    "ast_hash": "afce81d44763a05ff3ee96679482f868",
     "semantic_hash": ""
   },
   "tsconfig.json": {

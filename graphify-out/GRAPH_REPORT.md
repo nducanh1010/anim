@@ -1,17 +1,17 @@
 # Graph Report - anim  (2026-12-01)
 
 ## Corpus Check
-- 416 files · ~1,323,152 words
+- 416 files · ~1,323,143 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 109 file(s) not represented in the graph (top: .css 89, (none) 6, .avif 5)
 
 ## Summary
-- 3525 nodes · 7763 edges · 164 communities (140 shown, 24 thin omitted)
+- 3525 nodes · 7757 edges · 165 communities (141 shown, 24 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 352 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a6d659d6`
+- Built from commit: `9b03efc9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -166,6 +166,7 @@
 - browserChecks
 - staticChecks
 - runSweep
+- graveyard-view.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `lib()` - 148 edges
@@ -186,15 +187,15 @@
   .agents/skills/design-taste-frontend/assets/moments/cursor-spotlight/moment.js → lib-ref/image-distortion/app/page.js
 - `destroy()` --indirect_call--> `raf()`  [INFERRED]
   .agents/skills/design-taste-frontend/assets/moments/liquid-type/moment.js → lib-ref/image-distortion/app/page.js
-- `DesktopContainerProps` --references--> `Post`  [EXTRACTED]
-  components/os/desktop-container.tsx → lib/posts.ts
-- `DesktopIconProps` --references--> `WindowId`  [EXTRACTED]
-  components/os/desktop-icon.tsx → lib/os/types.ts
+- `RootLayout()` --calls--> `cn()`  [EXTRACTED]
+  app/layout.tsx → lib/utils.ts
+- `WindowFrameProps` --references--> `WindowId`  [EXTRACTED]
+  components/os/window-frame.tsx → lib/os/types.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (164 total, 24 thin omitted)
+## Communities (165 total, 24 thin omitted)
 
 ### Community 0 - "components.json"
 Cohesion: 0.08
@@ -209,8 +210,8 @@ Cohesion: 0.11
 Nodes (14): args, child, guard, here, kill(), MIME, opt(), portFile (+6 more)
 
 ### Community 3 - "posts.ts"
-Cohesion: 0.09
-Nodes (33): BlogIndex(), metadata, formatDate(), generateMetadata(), generateStaticParams(), Params, PostPage(), Home() (+25 more)
+Cohesion: 0.12
+Nodes (25): BlogIndex(), metadata, formatDate(), generateMetadata(), generateStaticParams(), Params, PostPage(), DesktopContainerProps (+17 more)
 
 ### Community 4 - "live-accept.mjs"
 Cohesion: 0.10
@@ -222,7 +223,7 @@ Nodes (36): buildCollapsible(), buildColorModels(), buildListHtml(), buildRadiiM
 
 ### Community 6 - "react"
 Cohesion: 0.10
-Nodes (29): DraftEmail, ActionPills(), ActionPillsProps, BlueprintCard(), BlueprintCardProps, ContactCard(), ProjectCards(), ProjectCardsProps (+21 more)
+Nodes (30): Magnetic, MagneticProps, ActionPills(), ActionPillsProps, BlueprintCard(), BlueprintCardProps, ContactCard(), ProjectCards() (+22 more)
 
 ### Community 7 - "handleClick"
 Cohesion: 0.13
@@ -241,8 +242,8 @@ Cohesion: 0.14
 Nodes (23): checkpointPayload(), clearHandled(), compileShader(), cycleVariant(), extractContext(), handleGo(), hideShaderOverlay(), id8() (+15 more)
 
 ### Community 11 - "react"
-Cohesion: 0.08
-Nodes (17): GlitchText(), GlitchTextProps, SpoilerText(), SpoilerTextProps, Magnetic, MagneticProps, DesktopProjectItemProps, GraveyardView() (+9 more)
+Cohesion: 0.15
+Nodes (6): TypewriterTextProps, Home(), Header, Framer(), index(), react
 
 ### Community 12 - "impeccable-paths.mjs"
 Cohesion: 0.16
@@ -322,7 +323,7 @@ Nodes (61): FLAT, inks(), mount(), params, mount(), params, analyse(), analyses 
 
 ### Community 31 - "Dock.tsx"
 Cohesion: 0.09
-Nodes (28): Actions, CheckGlyph(), ChevronGlyph(), clamp(), Dock(), DockMenu(), DockMenuItem, DockMenuProps (+20 more)
+Nodes (29): Actions, CheckGlyph(), ChevronGlyph(), clamp(), Dock(), DockItemData, DockMenu(), DockMenuItem (+21 more)
 
 ### Community 32 - "steps"
 Cohesion: 0.11
@@ -333,8 +334,8 @@ Cohesion: 0.06
 Nodes (69): ALIAS, argv, byId, cmdPath(), craftFits(), craftOf(), CRAFTS, credit() (+61 more)
 
 ### Community 36 - "desktop-canvas.tsx"
-Cohesion: 0.17
-Nodes (21): DockItemData, DesktopCanvas(), DesktopCanvasProps, DesktopIcon(), DesktopIconProps, Dock(), DockIconImage(), TopMenuBar() (+13 more)
+Cohesion: 0.13
+Nodes (28): Home(), DesktopCanvas(), DesktopCanvasProps, DesktopContainer(), DesktopIcon(), DesktopIconProps, Dock(), DockIconImage() (+20 more)
 
 ### Community 37 - "consistency.mjs"
 Cohesion: 0.03
@@ -365,8 +366,8 @@ Cohesion: 0.20
 Nodes (10): detectCsp(), INLINE_HEADER_SIGNALS, LAYOUT_EXTS, MONOREPO_HELPER_SIGNALS, NUXT_ROUTE_RULES_SIGNALS, NUXT_SECURITY_SIGNALS, SCAN_EXTS, SKIP_DIRS (+2 more)
 
 ### Community 44 - "switch-button.tsx"
-Cohesion: 0.14
-Nodes (19): ANIMATED_PROPS, ensureRevealStyle(), morph(), prefersReducedMotion(), RAY_ANGLES, RAYS, revealFrom(), SIZES (+11 more)
+Cohesion: 0.10
+Nodes (25): Header(), ANIMATED_PROPS, ensureRevealStyle(), morph(), prefersReducedMotion(), RAY_ANGLES, RAYS, revealFrom() (+17 more)
 
 ### Community 45 - "ref_node_path"
 Cohesion: 0.10
@@ -513,8 +514,8 @@ Cohesion: 0.24
 Nodes (19): alpha(), banned(), blendsClean(), companion(), darkLight(), fallback(), guard(), hueGap() (+11 more)
 
 ### Community 81 - "package.json"
-Cohesion: 0.12
-Nodes (22): devDependencies, eslint@^9, eslint-config-next@15.1.5, postcss@^8, shadcn@^4.23.0, tailwindcss@^3.4.1, @types/node@^20, @types/react@^19 (+14 more)
+Cohesion: 0.11
+Nodes (24): devDependencies, eslint@^9, eslint-config-next@15.1.5, @eslint/eslintrc@^3, postcss@^8, shadcn@^4.23.0, tailwindcss@^3.4.1, @types/node@^20 (+16 more)
 
 ### Community 82 - "sleep"
 Cohesion: 0.22
@@ -670,7 +671,7 @@ Nodes (14): bakeDpr(), bakeDraw(), bakeOne(), grounds(), groundSpec(), liveOn(),
 
 ### Community 142 - "ai-send.tsx"
 Cohesion: 0.20
-Nodes (12): AISend(), AISendProps, AutoHeight(), DEMO_DRAFT, DEMO_TEXT, EASE_DRAWER, EASE_OUT, Field() (+4 more)
+Nodes (12): AISend(), AISendProps, AutoHeight(), DEMO_DRAFT, DEMO_TEXT, DraftEmail, EASE_DRAWER, EASE_OUT (+4 more)
 
 ### Community 143 - "updateBarContent"
 Cohesion: 0.22
@@ -693,8 +694,8 @@ Cohesion: 0.40
 Nodes (4): interface, default_prompt, display_name, short_description
 
 ### Community 148 - "layout.tsx"
-Cohesion: 0.13
-Nodes (14): dnCursive, geist, metadata, RootLayout(), themeScript, Footer(), links, Header() (+6 more)
+Cohesion: 0.20
+Nodes (8): dnCursive, inter, metadata, RootLayout(), themeScript, Footer(), links, SkipLink()
 
 ### Community 149 - "model.tsx"
 Cohesion: 0.21
@@ -709,16 +710,16 @@ Cohesion: 0.52
 Nodes (6): cool(), mount(), params, sheenTurn(), tones(), uniforms()
 
 ### Community 152 - "eslint.config.mjs"
-Cohesion: 0.22
-Nodes (6): compat, __dirname, eslintConfig, __filename, @eslint/eslintrc@^3, @eslint/eslintrc
+Cohesion: 0.29
+Nodes (4): compat, __dirname, eslintConfig, __filename
 
 ### Community 153 - "spotlight-cone/effect.js"
 Cohesion: 0.67
 Nodes (5): mount(), params, poolX(), tones(), uniforms()
 
 ### Community 154 - "next"
-Cohesion: 0.09
-Nodes (13): metadata, VisitorsPage(), Now(), Section(), inter, metadata, Home(), Scene (+5 more)
+Cohesion: 0.07
+Nodes (16): metadata, VisitorsPage(), Now(), Section(), DesktopProjectItemProps, Project, PROJECTS, inter (+8 more)
 
 ### Community 155 - "about-view.tsx"
 Cohesion: 0.33
@@ -742,7 +743,7 @@ Nodes (5): init(), init(), reset(), init(), POINTER_SVG
 
 ### Community 160 - "hello.tsx"
 Cohesion: 0.29
-Nodes (6): greetings, Hello(), gsap@^3.12.7, @gsap/react@^2.1.2, gsap, @gsap/react
+Nodes (5): greetings, gsap@^3.12.7, @gsap/react@^2.1.2, gsap, @gsap/react
 
 ### Community 161 - "browserChecks"
 Cohesion: 0.40
@@ -756,16 +757,20 @@ Nodes (6): codeOnly(), hashOf(), kitIndex(), kitTwin(), norm(), staticChecks()
 Cohesion: 0.67
 Nodes (4): bySev(), clean(), lostFindings(), runSweep()
 
+### Community 164 - "graveyard-view.tsx"
+Cohesion: 0.29
+Nodes (7): GlitchText(), GlitchTextProps, SpoilerText(), SpoilerTextProps, GraveyardView(), GRAVEYARD_PROJECTS, GraveyardProject
+
 ## Knowledge Gaps
 - **1 isolated node(s):** `{ color, normalizePalette, readPalette, GLSL_LIB }`
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 1040 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 1041 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `posts.ts`, `react`, `ai-send.tsx`, `ai-input-search.tsx`, `layout.tsx`, `model.tsx`, `about-view.tsx`, `image-distortion/app/page.js`, `Dock.tsx`, `hello.tsx`, `desktop-canvas.tsx`, `ai-tool-calls.tsx`, `rain-glass-background.tsx`, `ripple/components/Model.jsx`, `dependencies`, `switch-button.tsx`, `package.json`, `ai-loading.tsx`, `cn`, `image-distortion/components/Model.jsx`, `ai-prompt.tsx`, `dropdown-menu.tsx`?**
-  _High betweenness centrality (0.103) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `posts.ts`, `react`, `ai-send.tsx`, `ai-input-search.tsx`, `model.tsx`, `next`, `about-view.tsx`, `image-distortion/app/page.js`, `Dock.tsx`, `hello.tsx`, `graveyard-view.tsx`, `desktop-canvas.tsx`, `ai-tool-calls.tsx`, `rain-glass-background.tsx`, `ripple/components/Model.jsx`, `dependencies`, `switch-button.tsx`, `package.json`, `ai-loading.tsx`, `cn`, `image-distortion/components/Model.jsx`, `ai-prompt.tsx`, `dropdown-menu.tsx`?**
+  _High betweenness centrality (0.123) - this node is a cross-community bridge._
 - **Are the 51 inferred relationships involving `lib()` (e.g. with `arrive()` and `audit()`) actually correct?**
   _`lib()` has 51 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `{ color, normalizePalette, readPalette, GLSL_LIB }` to the rest of the system?**

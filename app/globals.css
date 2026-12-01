@@ -3,67 +3,74 @@
 @tailwind utilities;
 
 /* =========================================================================
-   PRIMITIVES — OKLCH only. Hue 80 (warm ochre) for neutrals, 195 for teal,
-   75 for saffron. Never #000, never #fff. No HSL.
+   APPLE DESIGN TOKENS — Aligned with DESIGN-apple.md
+   Light: Pure White (#ffffff), Parchment (#f5f5f7), Near-Black Ink (#1d1d1f),
+          Action Blue (#0066cc), Focus Blue (#0071e3).
+   Dark:  Pure Black (#000000), Near-Black Tiles (#272729 / #2a2a2c),
+          White (#ffffff) / Muted (#cccccc), Sky Link Blue (#2997ff).
    ========================================================================= */
 :root {
-  --palette-paper-0: oklch(98.5% 0.010 80);
-  --palette-paper-1: oklch(96% 0.012 80);
-  --palette-paper-2: oklch(92% 0.014 80);
-  --palette-ink-9: oklch(14% 0.014 80);
-  --palette-ink-8: oklch(22% 0.014 80);
-  --palette-ink-7: oklch(34% 0.012 80);
-  --palette-ink-5: oklch(52% 0.010 80);
-  --palette-ink-3: oklch(72% 0.008 80);
-  --palette-teal-3: oklch(78% 0.080 195);
-  --palette-teal-5: oklch(62% 0.130 195);
-  --palette-teal-7: oklch(46% 0.130 195);
-  --palette-saffron: oklch(78% 0.140 75);
-  --palette-clay: oklch(58% 0.110 35);
-  --palette-moss: oklch(58% 0.110 150);
+  --palette-paper-0: #ffffff;
+  --palette-paper-1: #f5f5f7;
+  --palette-paper-2: #fafafc;
+  --palette-ink-9: #1d1d1f;
+  --palette-ink-8: #1d1d1f;
+  --palette-ink-7: #333333;
+  --palette-ink-5: #7a7a7a;
+  --palette-ink-3: #d2d2d7;
+  --palette-blue-soft: rgba(0, 102, 204, 0.14);
+  --palette-blue: #0066cc;
+  --palette-blue-focus: #0071e3;
+  --palette-blue-ink: #004c99;
+  --palette-saffron: #0066cc;
+  --palette-clay: #ff3b30;
+  --palette-moss: #28c840;
 
-  /* SEMANTIC — light theme */
+  /* SEMANTIC — light theme (Apple.com / macOS) */
   --surface-0: var(--palette-paper-0);
   --surface-1: var(--palette-paper-1);
   --surface-2: var(--palette-paper-2);
   --ink-strong: var(--palette-ink-9);
   --ink: var(--palette-ink-8);
-  --ink-mute: var(--palette-ink-7);
+  --ink-mute: #6e6e73;
   --ink-faint: var(--palette-ink-5);
-  --rule: oklch(85% 0.012 80 / 0.7);
-  --accent: var(--palette-teal-5);
-  --accent-soft: var(--palette-teal-3);
-  --accent-ink: oklch(20% 0.020 195);
+  --rule: #e0e0e0;
+  --accent: var(--palette-blue);
+  --accent-focus: var(--palette-blue-focus);
+  --accent-soft: var(--palette-blue-soft);
+  --accent-ink: var(--palette-blue-ink);
+  --accent-foreground: #ffffff;
   --signature: var(--palette-saffron);
-  --ok: var(--palette-moss);
+  --ok: #1f7a34;
   --warn: var(--palette-clay);
 
-  /* TYPE — Apple SF Pro system stack matching macOS & bychudy.com */
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  /* TYPE — Apple SF Pro system stack + Inter fallback with ss03 */
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, var(--font-inter), system-ui, sans-serif;
+  --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-body);
   --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-script: var(--font-script), "DN Cursive", "Brush Script MT", cursive;
 
   --text-xs: 0.8125rem; /* 13px fixed */
-  --text-sm: 0.9375rem; /* 15px fixed */
-  --text-base: 1.0625rem; /* 17px fixed */
-  --text-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-sm: 0.875rem; /* 14px caption per Apple scale */
+  --text-base: 1.0625rem; /* 17px Apple body */
+  --text-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.5rem);
   --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --text-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
-  --text-h1: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  --text-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+  --text-h1: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
   --text-display: clamp(3rem, 1.5rem + 9vw, 9rem);
 
-  --leading-body: 1.6;
-  --leading-tight: 1.12;
-  --tracking-body: 0;
+  --leading-body: 1.47;
+  --leading-tight: 1.1;
+  --tracking-body: -0.022em;
   --tracking-caps: 0.08em;
-  --tracking-tight: -0.02em;
+  --tracking-tight: -0.022em;
 
-    --color-fd-background: #faf7f2;
-  --color-fd-card: #f5f1ea;
-  --color-fd-popover: #faf7f2;
-  --color-fd-border: #00000018;
-  --color-fd-accent: #0000000a;
+  --color-fd-background: #ffffff;
+  --color-fd-card: #f5f5f7;
+  --color-fd-popover: #ffffff;
+  --color-fd-border: #e0e0e0;
+  --color-fd-accent: #0066cc;
 
   /* SPACING */
   --space-1: 0.25rem;
@@ -108,45 +115,36 @@
   --z-modal: 60;
   --z-toast: 80;
 
-  /* Surface-invert: localized dark band used only for the hero mix-blend-mode
-     band and the project-row hover. Site stays paper-0 by default; this
-     token exists for two specific contrast moments. Tinted near-black on
-     hue 80 to keep the brand palette intact (never pure #000). */
-  --surface-invert: oklch(14% 0.010 80);
-  --ink-on-invert: oklch(96% 0.010 80);
+  /* Surface-invert: localized dark tile matching Apple surface-tile-1 */
+  --surface-invert: #272729;
+  --ink-on-invert: #ffffff;
 }
 
-/* DARK — semantic overrides only. Primitives unchanged. */
+/* DARK — Apple near-black tiles & Sky Link Blue (#2997ff) */
 .dark {
-  --color-fd-background: #000;
-  --color-fd-card: #0a0a0a;
-  --color-fd-popover: #0a0a0a;
-  --color-fd-border: #ffffff24;
-  --color-fd-accent: #ffffff12;
+  --color-fd-background: #000000;
+  --color-fd-card: #272729;
+  --color-fd-popover: #2a2a2c;
+  --color-fd-border: rgba(255, 255, 255, 0.14);
+  --color-fd-accent: #2997ff;
 
   --surface-0: var(--color-fd-background);
   --surface-1: var(--color-fd-card);
   --surface-2: var(--color-fd-popover);
   --rule: var(--color-fd-border);
   --accent: var(--color-fd-accent);
-  --accent-soft: var(--color-fd-accent);
-  --accent-ink: #fafafa;
-  --accent-foreground: #fafafa;
+  --accent-focus: #2997ff;
+  --accent-soft: rgba(41, 151, 255, 0.22);
+  --accent-ink: #66b3ff;
+  --accent-foreground: #ffffff;
+  --signature: #2997ff;
+  --ok: #30d158;
+  --warn: #ff453a;
 
-  --ink-strong: #fafafa;
-  --ink: #e5e5e5;
-  --ink-mute: #a3a3a3;
-  --ink-faint: #737373;
-}
-
-.dark a {
-  color: var(--accent-foreground, #fafafa);
-}
-.dark a:hover {
-  color: #ffffff;
-}
-.dark .text-accent {
-  color: var(--accent-foreground, #fafafa);
+  --ink-strong: #ffffff;
+  --ink: #f5f5f7;
+  --ink-mute: #cccccc;
+  --ink-faint: #86868b;
 }
 
 /* =========================================================================
@@ -166,14 +164,9 @@ body {
   color: var(--ink);
   background: var(--surface-0);
   min-height: 100dvh;
-  font-feature-settings: "kern", "liga", "calt";
+  font-feature-settings: "kern", "liga", "calt", "ss03";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-.dark body {
-  /* Light type on dark reads heavier: bump leading and tracking slightly. */
-  letter-spacing: 0.005em;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -184,34 +177,34 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   text-wrap: balance;
 }
-.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
-  font-weight: 500;
-}
 
 p { text-wrap: pretty; }
 
-a {
-  color: var(--accent);
-  text-decoration: none;
-  text-underline-offset: 0.18em;
-  text-decoration-thickness: 1px;
-  transition: color var(--dur-fast) var(--ease-out);
+@layer base {
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  a:hover { color: var(--accent-ink); }
 }
-a:hover { color: var(--accent-ink); }
+
 a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-focus);
   outline-offset: 3px;
   border-radius: var(--radius-1);
 }
 
 ::selection {
   background: var(--accent-soft);
-  color: var(--accent-ink);
+  color: var(--ink-strong);
 }
 
 hr {
@@ -505,73 +498,71 @@ code:not(pre code) {
 
 @layer base {
   .theme {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
+    --font-heading: var(--font-display);
+    --font-sans: var(--font-body);
   }
   :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --background: #ffffff;
+    --foreground: #1d1d1f;
+    --card: #ffffff;
+    --card-foreground: #1d1d1f;
+    --popover: #ffffff;
+    --popover-foreground: #1d1d1f;
+    --primary: #0066cc;
+    --primary-foreground: #ffffff;
+    --secondary: #f5f5f7;
+    --secondary-foreground: #1d1d1f;
+    --muted: #f5f5f7;
+    --muted-foreground: #6e6e73;
+    --destructive: #ff3b30;
+    --border: #e0e0e0;
+    --input: #e0e0e0;
+    --ring: #0071e3;
+    --chart-1: #0066cc;
+    --chart-2: #5ac8fa;
+    --chart-3: #34c759;
+    --chart-4: #af52de;
+    --chart-5: #ff9500;
+    --radius: 0.6875rem;
+    --sidebar: #f5f5f7;
+    --sidebar-foreground: #1d1d1f;
+    --sidebar-primary: #0066cc;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #0066cc;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #e0e0e0;
+    --sidebar-ring: #0071e3;
   }
   .dark {
-    --background: var(--color-fd-background);
-    --foreground: #fafafa;
-    --card: var(--color-fd-card);
-    --card-foreground: #fafafa;
-    --popover: var(--color-fd-popover);
-    --popover-foreground: #fafafa;
-    --primary: #fafafa;
-    --primary-foreground: #000000;
-    --secondary: var(--color-fd-card);
-    --secondary-foreground: #fafafa;
-    --muted: var(--color-fd-accent);
-    --muted-foreground: #a3a3a3;
-    --accent: var(--color-fd-accent);
-    --accent-foreground: #fafafa;
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: var(--color-fd-border);
-    --input: var(--color-fd-border);
-    --ring: var(--color-fd-border);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: var(--color-fd-card);
-    --sidebar-foreground: #fafafa;
-    --sidebar-primary: #fafafa;
-    --sidebar-primary-foreground: #000000;
-    --sidebar-accent: var(--color-fd-accent);
-    --sidebar-accent-foreground: #fafafa;
-    --sidebar-border: var(--color-fd-border);
-    --sidebar-ring: var(--color-fd-border);
+    --background: #000000;
+    --foreground: #ffffff;
+    --card: #272729;
+    --card-foreground: #ffffff;
+    --popover: #2a2a2c;
+    --popover-foreground: #ffffff;
+    --primary: #2997ff;
+    --primary-foreground: #ffffff;
+    --secondary: #272729;
+    --secondary-foreground: #f5f5f7;
+    --muted: #272729;
+    --muted-foreground: #cccccc;
+    --destructive: #ff453a;
+    --border: rgba(255, 255, 255, 0.14);
+    --input: rgba(255, 255, 255, 0.14);
+    --ring: #2997ff;
+    --chart-1: #2997ff;
+    --chart-2: #64d2ff;
+    --chart-3: #30d158;
+    --chart-4: #bf5af2;
+    --chart-5: #ff9f0a;
+    --sidebar: #272729;
+    --sidebar-foreground: #ffffff;
+    --sidebar-primary: #2997ff;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #2997ff;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgba(255, 255, 255, 0.14);
+    --sidebar-ring: #2997ff;
   }
   * {
     @apply border-border;

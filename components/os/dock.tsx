@@ -128,6 +128,7 @@ export function Dock() {
       tiles={false}
       showLabels={!isMobile}
       showIndicators={false}
+      accentColor={theme === 'dark' ? '#2997ff' : '#0066cc'}
       style={{
         zIndex: 80,
         bottom: 'max(10px, env(safe-area-inset-bottom))',

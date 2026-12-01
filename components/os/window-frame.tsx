@@ -213,9 +213,9 @@ export function WindowFrame({
           }}
           className={`pointer-events-auto flex flex-col rounded-xl overflow-hidden ${
             isActive
-              ? "shadow-[0_24px_64px_-12px_rgba(0,0,0,0.35),0_0_0_1px_rgba(255,255,255,0.12)] dark:shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.14)]"
-              : "shadow-[0_12px_36px_-8px_rgba(0,0,0,0.2),0_0_0_1px_rgba(255,255,255,0.06)] dark:shadow-[0_12px_36px_-8px_rgba(0,0,0,0.6)]"
-          } bg-surface-0/95 dark:bg-[#0a0a0a]/95 backdrop-blur-2xl border border-rule/80 dark:border-white/15`}
+              ? "shadow-[0_24px_64px_-12px_rgba(0,0,0,0.28),0_0_0_1px_rgba(29,29,31,0.08)] dark:shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.14)]"
+              : "shadow-[0_12px_36px_-8px_rgba(0,0,0,0.14),0_0_0_1px_rgba(29,29,31,0.06)] dark:shadow-[0_12px_36px_-8px_rgba(0,0,0,0.6)]"
+          } bg-surface-0/95 dark:bg-[#1d1d1f]/95 backdrop-blur-2xl border border-rule/80 dark:border-white/15`}
         >
           {/* Title Bar (Drag Handle & Traffic Lights) */}
           <TitleBar
@@ -231,7 +231,7 @@ export function WindowFrame({
 
           {/* Window Content Body */}
           <div
-            className={`flex-1 min-h-0 text-ink dark:text-[#e5e5e5] selection:bg-accent/20 ${
+            className={`flex-1 min-h-0 text-ink dark:text-[#f5f5f7] selection:bg-[var(--accent-soft)] selection:text-ink-strong ${
               noPadding
                 ? "overflow-hidden flex flex-col"
                 : "overflow-y-auto overflow-x-hidden p-4 sm:p-6"

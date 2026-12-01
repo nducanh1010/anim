@@ -6,10 +6,14 @@ import Header from "@/components/header";
 import { SkipLink } from "@/components/skip-link";
 import Footer from "@/components/footer";
 import Hello from "@/components/hello";
-import { Geist } from "next/font/google";
+import { Inter } from "next/font/google";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 
 // Local script font for the handwritten signature role.
@@ -47,7 +51,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <ViewTransitions>
-      <html lang="en" className={cn("font-sans", dnCursive.variable, geist.variable)} suppressHydrationWarning>
+      <html lang="en" className={cn("font-sans", dnCursive.variable, inter.variable)} suppressHydrationWarning>
         <head>
           <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         </head>
