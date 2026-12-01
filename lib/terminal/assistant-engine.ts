@@ -284,7 +284,7 @@ export function generateProjectBlueprint(query: string): ProjectBlueprint {
     emailDraft: {
       toName: 'Duc Anh Nguyen',
       toEmail: 'ngn.ducanhwork@gmail.com',
-      from: 'client@example.com',
+      from: '',
       subject: `[Project Inquiry] ${title}`,
       body: emailBody,
     },

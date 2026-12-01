@@ -1992,9 +1992,9 @@
     "semantic_hash": ""
   },
   "components/kokonutui/ai-send.tsx": {
-    "mtime": 1796011733.6908207,
-    "seen": 1796094295.0984657,
-    "ast_hash": "eccb532f483a59b513f21d39c0ce3b24",
+    "mtime": 1796097609.7011514,
+    "seen": 1796097654.0157132,
+    "ast_hash": "38e1201640ed69419fbc9a1293f0513c",
     "semantic_hash": ""
   },
   "components/kokonutui/ai-tool-calls.tsx": {
@@ -2076,8 +2076,8 @@
     "semantic_hash": ""
   },
   "components/os/dock.tsx": {
-    "mtime": 1796093478.6270523,
-    "seen": 1796094295.0984657,
+    "mtime": 1796095119.5536454,
+    "seen": 1796097199.7459176,
     "ast_hash": "2381f90ed89486546c309bd21066e721",
     "semantic_hash": ""
   },
@@ -2106,9 +2106,9 @@
     "semantic_hash": ""
   },
   "components/os/views/mail-view.tsx": {
-    "mtime": 1796093478.6310737,
-    "seen": 1796094295.0984657,
-    "ast_hash": "3b626c1de1b10f84087f5363de3d06f5",
+    "mtime": 1796097939.8969557,
+    "seen": 1796097995.5958524,
+    "ast_hash": "42fe774d3687299f781977f1c94197a2",
     "semantic_hash": ""
   },
   "components/os/views/project-preview-view.tsx": {
@@ -2118,9 +2118,9 @@
     "semantic_hash": ""
   },
   "components/os/views/terminal-view.tsx": {
-    "mtime": 1796031015.154624,
-    "seen": 1796094295.0984657,
-    "ast_hash": "3b3f8c01897b723bc8aa9c377e24cd2e",
+    "mtime": 1796097942.310453,
+    "seen": 1796097995.5958524,
+    "ast_hash": "a910dd537cf2080b8083826adc30fb45",
     "semantic_hash": ""
   },
   "components/os/views/terminal/action-pills.tsx": {
@@ -2292,9 +2292,9 @@
     "semantic_hash": ""
   },
   "lib/terminal/assistant-engine.ts": {
-    "mtime": 1796093478.6844385,
-    "seen": 1796094295.0984657,
-    "ast_hash": "97112168e2b458609615e3f65ef5be68",
+    "mtime": 1796097955.9568458,
+    "seen": 1796097995.6063771,
+    "ast_hash": "0ecb869731beb1d9c732a13afa9f9fbb",
     "semantic_hash": ""
   },
   "lib/unsplash.ts": {
@@ -2316,9 +2316,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1796093478.6875477,
-    "seen": 1796094295.0984657,
-    "ast_hash": "2bf6357e9984802df9b967be812fb783",
+    "mtime": 1796096871.9926863,
+    "seen": 1796097199.7589343,
+    "ast_hash": "169a188469afaef480696dbac0665e55",
     "semantic_hash": ""
   },
   "postcss.config.mjs": {
@@ -11267,10 +11267,16 @@
     "ast_hash": "a2760511c65806022ad20adf74370ff3",
     "semantic_hash": ""
   },
+  "lib/emailjs.ts": {
+    "mtime": 1796097937.4346027,
+    "seen": 1796097995.6043742,
+    "ast_hash": "62c5cf775943a88ce733087b7ee6a916",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1796093478.6875477,
-    "seen": 1796094295.101003,
-    "ast_hash": "c2b3cb80c53e90e97345168cdf7a2727",
+    "mtime": 1796097880.3139565,
+    "seen": 1796097996.2517593,
+    "ast_hash": "b3637511085564e005204d61bfe5825a",
     "semantic_hash": ""
   }
 }

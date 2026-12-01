@@ -1,17 +1,17 @@
 # Graph Report - next_anim  (2026-12-01)
 
 ## Corpus Check
-- 393 files · ~1,315,650 words
+- 394 files · ~1,315,869 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 100 file(s) not represented in the graph (top: .css 86, (none) 6, .avif 5)
 
 ## Summary
-- 3430 nodes · 7601 edges · 162 communities (138 shown, 24 thin omitted)
+- 3434 nodes · 7609 edges · 160 communities (136 shown, 24 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 347 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `29acdb8d`
+- Built from commit: `c1632b2c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,7 +19,7 @@
 - lib
 - shared.js
 - diagram.js
-- ai-input-search.tsx
+- ai-prompt.tsx
 - scenes/lib.js
 - photo.js
 - photos.mjs
@@ -58,7 +58,7 @@
 - system.js
 - kit.js
 - build.js
-- package.json
+- pick.mjs
 - moments/lib.js
 - color
 - resumeSession
@@ -68,8 +68,8 @@
 - runWidth
 - components.json
 - ai-tool-calls.tsx
-- dependencies
-- ascii-shade/effect.js
+- package.json
+- rng
 - motion.js
 - norm
 - sync-agents-skills.mjs
@@ -81,7 +81,7 @@
 - barPaletteForTheme
 - posts.ts
 - ai-loading.tsx
-- switch-button.tsx
+- react
 - compilerOptions
 - clamp
 - frameAlong
@@ -100,7 +100,7 @@
 - refreshParamsPanel
 - renderAllPins
 - rain-glass-background.tsx
-- pick.mjs
+- ai-input-search.tsx
 - mountProduct
 - stage
 - bakeDraw
@@ -112,15 +112,15 @@
 - build
 - s
 - block
-- fluted-glass/effect.js
+- dropdown-menu.tsx
 - start
 - die
 - staticChecks
-- findCmd
+- cmdShoot
 - body
 - cleanup-deprecated.mjs
 - critique-storage.mjs
-- live-session-store.mjs
+- god-rays/effect.js
 - halftone-screen/effect.js
 - orb-sphere/effect.js
 - ruled-grounds/effect.js
@@ -136,23 +136,20 @@
 - humanizer/package.json
 - sendEvent
 - graveyard-view.tsx
-- button.tsx
 - _scenes/auto.js
 - marketplace.json
 - live-poll.mjs
-- next-view-transitions
+- prism-dispersion/effect.js
 - scripts
 - print-globe/object.js
 - dotOf
 - about-view.tsx
 - eslint.config.mjs
-- contour-lines/effect.js
+- silk-folds/effect.js
 - _print-core/auto.js
 - tpAdd
 - contact_links
 - interface
-- visitors/page.tsx
-- unsplash.ts
 - picture-develops/moment.js
 - _print-core/demo.js
 - interface
@@ -162,6 +159,7 @@
 - postcss.config.mjs
 - word-highlight/moment.js
 - { color, normalizePalette, readPalette, GLSL_LIB }
+- spotlight-cone/effect.js
 
 ## God Nodes (most connected - your core abstractions)
 1. `lib()` - 148 edges
@@ -171,26 +169,26 @@
 5. `loop()` - 46 edges
 6. `shown()` - 45 edges
 7. `inFixed()` - 42 edges
-8. `palette()` - 41 edges
-9. `bag()` - 41 edges
+8. `bag()` - 41 edges
+9. `palette()` - 41 edges
 10. `cn()` - 41 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `generateStaticParams()` --calls--> `getAllPosts()`  [EXTRACTED]
-  app/blog/[slug]/page.tsx → lib/posts.ts
-- `generateMetadata()` --calls--> `getPostBySlug()`  [EXTRACTED]
-  app/blog/[slug]/page.tsx → lib/posts.ts
-- `BlogIndex()` --calls--> `getAllPosts()`  [EXTRACTED]
-  app/blog/page.tsx → lib/posts.ts
-- `RootLayout()` --calls--> `cn()`  [EXTRACTED]
-  app/layout.tsx → lib/utils.ts
-- `Home()` --calls--> `getAllPosts()`  [EXTRACTED]
-  app/page.tsx → lib/posts.ts
+- `BlueprintCardProps` --references--> `ProjectBlueprint`  [EXTRACTED]
+  components/os/views/terminal/blueprint-card.tsx → lib/terminal/assistant-engine.ts
+- `DesktopContainerProps` --references--> `Post`  [EXTRACTED]
+  components/os/desktop-container.tsx → lib/posts.ts
+- `JournalViewProps` --references--> `Post`  [EXTRACTED]
+  components/os/views/journal-view.tsx → lib/posts.ts
+- `DesktopIconProps` --references--> `WindowId`  [EXTRACTED]
+  components/os/desktop-icon.tsx → lib/os/types.ts
+- `DockItemProps` --references--> `WindowId`  [EXTRACTED]
+  components/os/dock.tsx → lib/os/types.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (162 total, 24 thin omitted)
+## Communities (160 total, 24 thin omitted)
 
 ### Community 0 - "lib"
 Cohesion: 0.06
@@ -204,9 +202,9 @@ Nodes (92): init(), PARAMS, init(), PARAMS, DATA, FULL, init(), MONTHS (+84 more
 Cohesion: 0.05
 Nodes (46): api, auto(), axesOf(), CAPS, clamp(), cleanName(), Diagram, ease() (+38 more)
 
-### Community 3 - "ai-input-search.tsx"
-Cohesion: 0.06
-Nodes (67): AI_Input_Search(), AIInputSearchProps, DEFAULT_MODELS, DEFAULT_TOOLS, DEMO_SOURCES, demoRun(), EASE_OUT, FileChip() (+59 more)
+### Community 3 - "ai-prompt.tsx"
+Cohesion: 0.13
+Nodes (25): AI_Prompt(), AIPromptProps, AttachmentChip(), carryEffort(), CommandMenu(), CommandPill(), DEFAULT_COMMANDS, DEFAULT_MODELS (+17 more)
 
 ### Community 4 - "scenes/lib.js"
 Cohesion: 0.08
@@ -230,19 +228,19 @@ Nodes (58): argv, asJson, AUDIENCE, BANNED, BUSY_EDGE, BUSY_RNG, CATEGORY, CHECK
 
 ### Community 9 - "dotted-globe/effect.js"
 Cohesion: 0.08
-Nodes (56): CITIES, earthSampler(), easeInOut(), easeOut(), fib(), hueIn(), LAKES, LAND (+48 more)
+Nodes (54): CITIES, earthSampler(), easeInOut(), easeOut(), fib(), hueIn(), LAKES, LAND (+46 more)
 
 ### Community 10 - "modern-screenshot.umd.js"
 Cohesion: 0.09
 Nodes (53): ae(), be(), bt(), Ce(), Ct(), de(), dt(), _e() (+45 more)
 
 ### Community 11 - "fx.js"
-Cohesion: 0.06
-Nodes (49): BASE_UNIFORMS, CALM_SPOTS, clamp(), compile(), compose(), cssToHex(), DEFAULT_PALETTE, enforceBudget() (+41 more)
+Cohesion: 0.07
+Nodes (45): BASE_UNIFORMS, CALM_SPOTS, clamp(), compose(), cssToHex(), DEFAULT_PALETTE, enforceBudget(), FOCAL (+37 more)
 
 ### Community 12 - "react"
-Cohesion: 0.06
-Nodes (37): SearchSource, SearchTool, SpoilerTextProps, Magnetic, MagneticProps, DesktopProjectItemProps, ActionPills(), ActionPillsProps (+29 more)
+Cohesion: 0.08
+Nodes (35): SearchSource, SearchTool, DraftEmail, MailView(), ActionPills(), ActionPillsProps, BlueprintCard(), BlueprintCardProps (+27 more)
 
 ### Community 13 - "start.mjs"
 Cohesion: 0.05
@@ -281,8 +279,8 @@ Cohesion: 0.13
 Nodes (36): calmMax(), clamp01(), coverScale(), finish(), guard(), hueDist(), isMuddy(), isViolet() (+28 more)
 
 ### Community 22 - "shader"
-Cohesion: 0.11
-Nodes (32): mount(), params, tones(), uniforms(), violet(), HAS_WEBGL(), prepareHost(), shader() (+24 more)
+Cohesion: 0.14
+Nodes (26): mount(), params, tones(), uniforms(), violet(), lit(), mount(), params (+18 more)
 
 ### Community 23 - "print3d.js"
 Cohesion: 0.08
@@ -302,11 +300,11 @@ Nodes (29): at(), L(), mount(), params, tones(), uniforms(), mount(), params (+2
 
 ### Community 27 - "layout.tsx"
 Cohesion: 0.08
-Nodes (23): dnCursive, geist, metadata, RootLayout(), themeScript, Footer(), links, Header() (+15 more)
+Nodes (19): dnCursive, geist, metadata, RootLayout(), themeScript, metadata, VisitorsPage(), Footer() (+11 more)
 
 ### Community 28 - "_demo/shoot.mjs"
-Cohesion: 0.12
-Nodes (31): argv, buildIndex(), chrome(), cmdMake(), cmdProbe(), cmdShoot(), COSTS, decodePNG() (+23 more)
+Cohesion: 0.13
+Nodes (19): argv, buildIndex(), COSTS, DIR, encodePNG(), FITS, fwd(), hasScenes() (+11 more)
 
 ### Community 29 - "ui.js"
 Cohesion: 0.09
@@ -317,16 +315,16 @@ Cohesion: 0.16
 Nodes (31): buildColor(), CANONICAL_SECTIONS, collectBullets(), collectColorValues(), collectParagraphs(), detectFormat(), extractColors(), extractComponents() (+23 more)
 
 ### Community 31 - "icons.mjs"
-Cohesion: 0.11
-Nodes (29): ALIAS, argv, CACHE, clean(), colours(), contentBox(), hasInk(), hasPaper() (+21 more)
+Cohesion: 0.09
+Nodes (41): ALIAS, argv, CACHE, clean(), colours(), contentBox(), fetchCached(), findCmd() (+33 more)
 
 ### Community 32 - "scripts/shoot.mjs"
 Cohesion: 0.09
 Nodes (22): tilesMod, args, call(), child, defaultProfile(), guard, HEIGHTS, jumpTo() (+14 more)
 
 ### Community 33 - "live-server.mjs"
-Cohesion: 0.11
-Nodes (26): acknowledgePendingEvent(), annotRoot, args, broadcast(), CONTEXT_DIR, createRequestHandler(), { detectScript, sessionPath, livePath }, __dirname (+18 more)
+Cohesion: 0.10
+Nodes (29): getDesignSidecarPath(), removeLiveServerInfo(), acknowledgePendingEvent(), annotRoot, args, broadcast(), CONTEXT_DIR, createRequestHandler() (+21 more)
 
 ### Community 34 - "loop"
 Cohesion: 0.10
@@ -360,25 +358,25 @@ Nodes (22): creditsLine(), demo(), esc(), PALETTES, baseURI(), config, credit(),
 Cohesion: 0.09
 Nodes (22): AXES, BUILTIN, FILL, FINISH, hexRgb(), I3, knownKind, LENGTH_ARRAYS (+14 more)
 
-### Community 42 - "package.json"
-Cohesion: 0.11
-Nodes (24): devDependencies, eslint@^9, eslint-config-next@15.1.5, @eslint/eslintrc@^3, postcss@^8, shadcn@^4.23.0, tailwindcss@^3.4.1, @types/node@^20 (+16 more)
+### Community 42 - "pick.mjs"
+Cohesion: 0.19
+Nodes (11): DARK, deal(), FLAT_TYPES, HERE, OWN_LOUD, random(), roleOf(), strHash() (+3 more)
 
 ### Community 43 - "moments/lib.js"
 Cohesion: 0.11
 Nodes (14): clamp(), ease, phone(), reduced(), scrub(), still(), stillWhy(), BASE (+6 more)
 
 ### Community 44 - "color"
-Cohesion: 0.18
-Nodes (23): color, makeLayer(), mount(), calmAt(), colours(), count(), draw(), drawGrid() (+15 more)
+Cohesion: 0.14
+Nodes (29): fallback(), mount(), params, tones(), uniforms(), normalizePalette(), paletteKind(), makeLayer() (+21 more)
 
 ### Community 45 - "resumeSession"
 Cohesion: 0.14
 Nodes (23): checkpointPayload(), clearHandled(), compileShader(), cycleVariant(), extractContext(), handleGo(), hideShaderOverlay(), id8() (+15 more)
 
 ### Community 46 - "mount"
-Cohesion: 0.15
-Nodes (21): config, lifecycle(), loop(), sync(), makeGL(), makeNoise(), mount(), applyMask() (+13 more)
+Cohesion: 0.25
+Nodes (14): makeGL(), mount(), applyMask(), ctxLine(), draw(), dropSurface(), fit(), glFlush() (+6 more)
 
 ### Community 47 - "layout/check.mjs"
 Cohesion: 0.09
@@ -400,13 +398,13 @@ Nodes (22): aliases, components, hooks, lib, ui, utils, iconLibrary, menuAccent 
 Cohesion: 0.18
 Nodes (22): AIToolCalls(), AIToolCallsProps, CallRow(), DEMO_CALLS, EASE_OUT, ended(), failed(), iconFor() (+14 more)
 
-### Community 52 - "dependencies"
-Cohesion: 0.09
-Nodes (23): dependencies, framer-motion@^12.42.2, geist@^1.3.1, gh-pages@^6.3.0, gray-matter@^4.0.3, lenis@^1.1.20, react@^19.0.0, react-dom@^19.0.0 (+15 more)
+### Community 52 - "package.json"
+Cohesion: 0.04
+Nodes (68): Button(), buttonVariants, PublicPhotoResult, unsplash, dependencies, @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, clsx@^2.1.1 (+60 more)
 
-### Community 53 - "ascii-shade/effect.js"
-Cohesion: 0.16
-Nodes (20): BAYER4, fallbackCSS(), hash2(), makeNoise(), mountAscii(), buildAtlas(), draw(), layout() (+12 more)
+### Community 53 - "rng"
+Cohesion: 0.11
+Nodes (29): BAYER4, fallbackCSS(), hash2(), makeNoise(), mountAscii(), buildAtlas(), draw(), layout() (+21 more)
 
 ### Community 54 - "motion.js"
 Cohesion: 0.19
@@ -421,8 +419,8 @@ Cohesion: 0.13
 Nodes (21): AGENTS_DIR, buildPlaceholders(), CLAUDE_DIR, DRY_RUN, DST_RULES, DST_SKILLS, ensureDir(), loadCommandNames() (+13 more)
 
 ### Community 57 - "impeccable-paths.mjs"
-Cohesion: 0.16
-Nodes (19): CRITIQUE_DIR, firstExisting(), getDesignSidecarCandidates(), getDesignSidecarPath(), getImpeccableDir(), getLegacyLiveConfigPath(), getLegacyLiveServerPath(), getLiveAnnotationsDir() (+11 more)
+Cohesion: 0.19
+Nodes (15): CRITIQUE_DIR, firstExisting(), getDesignSidecarCandidates(), getImpeccableDir(), getLegacyLiveConfigPath(), getLiveAnnotationsDir(), getLiveConfigPath(), getLiveDir() (+7 more)
 
 ### Community 58 - "soft-light-bars/effect.js"
 Cohesion: 0.24
@@ -437,24 +435,24 @@ Cohesion: 0.22
 Nodes (14): cropTo(), deadIoPass(), glFallbackPass(), hiddenNow(), hiddenWalk(), lose(), narrowPass(), reducedPass() (+6 more)
 
 ### Community 61 - "live.mjs"
-Cohesion: 0.18
-Nodes (18): __dirname, ensureServerRunning(), globToRegex(), globToRegex(), resolveFiles(), liveCli(), runScript(), safeParse() (+10 more)
+Cohesion: 0.20
+Nodes (16): __dirname, ensureServerRunning(), globToRegex(), liveCli(), runScript(), safeParse(), scanForDrift(), cli() (+8 more)
 
 ### Community 62 - "barPaletteForTheme"
 Cohesion: 0.18
 Nodes (17): barPaletteForTheme(), buildDesignHeader(), defangOutsideHandlers(), designPanelCss(), detectPageTheme(), fetchDesignSystem(), initActionPicker(), initBar() (+9 more)
 
 ### Community 63 - "posts.ts"
-Cohesion: 0.18
-Nodes (16): formatDate(), generateMetadata(), generateStaticParams(), Params, PostPage(), PostBody(), Props, getAllPosts() (+8 more)
+Cohesion: 0.13
+Nodes (22): BlogIndex(), metadata, formatDate(), generateMetadata(), generateStaticParams(), Params, PostPage(), PostBody() (+14 more)
 
 ### Community 64 - "ai-loading.tsx"
 Cohesion: 0.16
 Nodes (18): advanceDemo(), AgentStep, AgentStepStatus, AILoadingState(), AILoadingStateProps, DEMO_STEPS, DemoPosition, EASE_OUT (+10 more)
 
-### Community 65 - "switch-button.tsx"
-Cohesion: 0.16
-Nodes (17): ANIMATED_PROPS, ensureRevealStyle(), morph(), prefersReducedMotion(), RAY_ANGLES, RAYS, revealFrom(), SIZES (+9 more)
+### Community 65 - "react"
+Cohesion: 0.08
+Nodes (26): ANIMATED_PROPS, ensureRevealStyle(), morph(), prefersReducedMotion(), RAY_ANGLES, RAYS, revealFrom(), SIZES (+18 more)
 
 ### Community 66 - "compilerOptions"
 Cohesion: 0.11
@@ -473,16 +471,16 @@ Cohesion: 0.11
 Nodes (17): runs-on, steps, jobs, check, name, on, pull_request, push (+9 more)
 
 ### Community 70 - "model.tsx"
-Cohesion: 0.16
-Nodes (15): RippleShader, RippleShaderComponent(), RippleShaderProps, Model(), setNewWave(), trackMousePos(), ModelProps, fragmentShader (+7 more)
+Cohesion: 0.22
+Nodes (11): RippleShader, RippleShaderComponent(), RippleShaderProps, Model(), setNewWave(), trackMousePos(), ModelProps, fragmentShader (+3 more)
 
 ### Community 71 - "deal.mjs"
 Cohesion: 0.15
 Nodes (16): args, darkIds(), dealOnce(), draw(), fits(), HAS, here, hero (+8 more)
 
 ### Community 72 - "readLiveServerInfo"
-Cohesion: 0.21
-Nodes (14): getLegacyLiveSessionsDir(), readLiveServerInfo(), completeCli(), completeThroughServer(), parseArgs(), readServerInfo(), parseArgs(), resumeCli() (+6 more)
+Cohesion: 0.12
+Nodes (24): getLegacyLiveServerPath(), getLegacyLiveSessionsDir(), readLiveServerInfo(), completeCli(), completeThroughServer(), parseArgs(), readServerInfo(), parseArgs() (+16 more)
 
 ### Community 73 - "updateBarContent"
 Cohesion: 0.22
@@ -493,20 +491,20 @@ Cohesion: 0.20
 Nodes (14): createLiveBrowserSessionState(), clearHandled(), clearScrollY(), clearSession(), isHandled(), loadSession(), markHandled(), nextCheckpointRevision() (+6 more)
 
 ### Community 75 - "ai-send.tsx"
-Cohesion: 0.17
-Nodes (15): AISend(), AISendProps, AutoHeight(), DEMO_DRAFT, DEMO_TEXT, DraftEmail, EASE_DRAWER, EASE_OUT (+7 more)
+Cohesion: 0.19
+Nodes (13): AISend(), AISendProps, AutoHeight(), DEMO_DRAFT, DEMO_TEXT, EASE_DRAWER, EASE_OUT, Field() (+5 more)
 
 ### Community 76 - "live-inject.mjs"
-Cohesion: 0.23
-Nodes (15): appendOriginToDirective(), buildTagBlock(), commentClose(), commentOpen(), CONFIG_PATH, __dirname, findCspMetaTags(), getAttr() (+7 more)
+Cohesion: 0.21
+Nodes (17): appendOriginToDirective(), buildTagBlock(), commentClose(), commentOpen(), CONFIG_PATH, __dirname, findCspMetaTags(), getAttr() (+9 more)
 
 ### Community 77 - "type-writer.tsx"
 Cohesion: 0.17
 Nodes (15): Caret(), createRandom(), DEFAULT_SEQUENCES, getTypingDelay(), KEY_ROWS, neighbours(), Position, Screen (+7 more)
 
 ### Community 78 - "edge-glow/effect.js"
-Cohesion: 0.23
-Nodes (13): clearOfViolet(), crossesViolet(), mount(), neighbour(), params, tones(), uniforms(), cool() (+5 more)
+Cohesion: 0.46
+Nodes (7): clearOfViolet(), crossesViolet(), mount(), neighbour(), params, tones(), uniforms()
 
 ### Community 79 - "product-render/auto.js"
 Cohesion: 0.21
@@ -528,9 +526,9 @@ Nodes (15): beginEditPin(), buildAnnotationsForCapture(), buildPinElement(), can
 Cohesion: 0.22
 Nodes (13): compile(), createPane(), Drop, dropSprite(), paintWater(), Pane, rainDrop(), RainGlassBackground() (+5 more)
 
-### Community 84 - "pick.mjs"
-Cohesion: 0.19
-Nodes (11): DARK, deal(), FLAT_TYPES, HERE, OWN_LOUD, random(), roleOf(), strHash() (+3 more)
+### Community 84 - "ai-input-search.tsx"
+Cohesion: 0.14
+Nodes (26): AI_Input_Search(), AIInputSearchProps, DEFAULT_MODELS, DEFAULT_TOOLS, DEMO_SOURCES, demoRun(), EASE_OUT, FileChip() (+18 more)
 
 ### Community 85 - "mountProduct"
 Cohesion: 0.36
@@ -576,9 +574,9 @@ Nodes (3): glslLint(), header(), s
 Cohesion: 0.23
 Nodes (13): allow(), applyWaivers(), block(), errorReason(), guard, killTree(), readJson(), readLedger() (+5 more)
 
-### Community 96 - "fluted-glass/effect.js"
-Cohesion: 0.30
-Nodes (10): lit(), mount(), params, tones(), uniforms(), fallbackCSS(), mount(), params (+2 more)
+### Community 96 - "dropdown-menu.tsx"
+Cohesion: 0.17
+Nodes (14): ModelMenu(), ToolPill(), EffortBars(), EffortMenu(), ModelMenu(), DropdownMenu(), DropdownMenuCheckboxItem(), DropdownMenuContent() (+6 more)
 
 ### Community 97 - "start"
 Cohesion: 0.29
@@ -592,9 +590,9 @@ Nodes (9): CDP, die(), findChrome(), inProject(), launch(), perf(), serve(), sho
 Cohesion: 0.20
 Nodes (12): applyFlags(), codeOnly(), fileAt(), findPage(), hashOf(), isUrl(), kindArg(), kitIndex() (+4 more)
 
-### Community 100 - "findCmd"
-Cohesion: 0.20
-Nodes (12): fetchCached(), findCmd(), iconify(), logoIndex(), logoListUrl(), logoNames(), rank(), setJson() (+4 more)
+### Community 100 - "cmdShoot"
+Cohesion: 0.29
+Nodes (12): chrome(), cmdMake(), cmdProbe(), cmdShoot(), decodePNG(), defaultProfile(), die(), findChrome() (+4 more)
 
 ### Community 101 - "body"
 Cohesion: 0.17
@@ -608,9 +606,9 @@ Nodes (11): buildTargetNames(), cleanSkillsLock(), cleanup(), DEPRECATED_NAMES, 
 Cohesion: 0.36
 Nodes (11): kebab(), listSnapshotsForSlug(), main(), nowFilenameStamp(), parseFrontmatter(), readLatestSnapshot(), readTrend(), serializeFrontmatter() (+3 more)
 
-### Community 104 - "live-session-store.mjs"
-Cohesion: 0.26
-Nodes (9): applyEvent(), baseSnapshot(), COMPLETED_PHASES, getJournalPath(), getSnapshotPath(), rebuildSnapshotFromJournal(), safeSessionId(), toPendingEvent() (+1 more)
+### Community 104 - "god-rays/effect.js"
+Cohesion: 0.50
+Nodes (7): aim(), fits(), mount(), params, tones(), uniforms(), warm()
 
 ### Community 105 - "halftone-screen/effect.js"
 Cohesion: 0.38
@@ -634,7 +632,7 @@ Nodes (10): CAM, cross(), dot(), fitCamera(), FORMS, LABELS, NAMES, norm() (+2 m
 
 ### Community 110 - "init"
 Cohesion: 0.18
-Nodes (5): init(), init(), reset(), init(), POINTER_SVG
+Nodes (5): init(), init(), done(), init(), POINTER_SVG
 
 ### Community 111 - "browserChecks"
 Cohesion: 0.20
@@ -665,12 +663,8 @@ Cohesion: 0.22
 Nodes (8): bufferToBase64(), captureAndEmit(), captureElementToBlob(), collectFontCssText(), inlineFontUrls(), loadModernScreenshot(), maybePrefetchPage(), sendEvent()
 
 ### Community 119 - "graveyard-view.tsx"
-Cohesion: 0.36
-Nodes (6): GlitchText(), GlitchTextProps, SpoilerText(), GraveyardView(), GRAVEYARD_PROJECTS, GraveyardProject
-
-### Community 120 - "button.tsx"
-Cohesion: 0.25
-Nodes (8): Button(), buttonVariants, @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @base-ui/react, class-variance-authority, cn
+Cohesion: 0.29
+Nodes (7): GlitchText(), GlitchTextProps, SpoilerText(), SpoilerTextProps, GraveyardView(), GRAVEYARD_PROJECTS, GraveyardProject
 
 ### Community 121 - "_scenes/auto.js"
 Cohesion: 0.36
@@ -684,9 +678,9 @@ Nodes (7): description, name, owner, name, url, plugins, $schema
 Cohesion: 0.50
 Nodes (6): completionAckForAcceptResult(), completionTypeForAcceptResult(), buildPollReplyPayload(), pollCli(), postReply(), readServerInfo()
 
-### Community 124 - "next-view-transitions"
-Cohesion: 0.36
-Nodes (6): BlogIndex(), metadata, formatDate(), PostList(), next-view-transitions@^0.3.5, next-view-transitions
+### Community 124 - "prism-dispersion/effect.js"
+Cohesion: 0.50
+Nodes (7): hd(), layout(), mount(), params, spectrumCentre(), tones(), uniforms()
 
 ### Community 125 - "scripts"
 Cohesion: 0.25
@@ -701,12 +695,12 @@ Cohesion: 0.33
 Nodes (6): AboutView(), CAPABILITIES, CheckmarkBadge(), TabId, TabItem, TABS
 
 ### Community 129 - "eslint.config.mjs"
-Cohesion: 0.29
-Nodes (4): compat, __dirname, eslintConfig, __filename
+Cohesion: 0.22
+Nodes (6): compat, __dirname, eslintConfig, __filename, @eslint/eslintrc@^3, @eslint/eslintrc
 
-### Community 130 - "contour-lines/effect.js"
-Cohesion: 0.60
-Nodes (5): fallback(), mount(), params, tones(), uniforms()
+### Community 130 - "silk-folds/effect.js"
+Cohesion: 0.52
+Nodes (6): cool(), mount(), params, sheenTurn(), tones(), uniforms()
 
 ### Community 131 - "_print-core/auto.js"
 Cohesion: 0.47
@@ -724,14 +718,6 @@ Nodes (5): blank_issues_enabled, contact_links, about, name, url
 Cohesion: 0.33
 Nodes (5): interface, display_name, short_description, policy, allow_implicit_invocation
 
-### Community 135 - "visitors/page.tsx"
-Cohesion: 0.53
-Nodes (4): metadata, VisitorsPage(), Now(), Section()
-
-### Community 136 - "unsplash.ts"
-Cohesion: 0.33
-Nodes (4): PublicPhotoResult, unsplash, unsplash-js@^8.0.1, unsplash-js
-
 ### Community 138 - "_print-core/demo.js"
 Cohesion: 0.40
 Nodes (3): EFFECT_LABEL, PAPERS, EFFECTS
@@ -744,6 +730,10 @@ Nodes (4): interface, default_prompt, display_name, short_description
 Cohesion: 0.50
 Nodes (4): glslIn(), isGLSL(), lintGLSL(), shaderLint()
 
+### Community 162 - "spotlight-cone/effect.js"
+Cohesion: 0.67
+Nodes (5): mount(), params, poolX(), tones(), uniforms()
+
 ## Knowledge Gaps
 - **1 isolated node(s):** `{ color, normalizePalette, readPalette, GLSL_LIB }`
   These have ≤1 connection - possible missing edges. (Counts symbols only; 1004 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
@@ -752,16 +742,16 @@ Nodes (4): glslIn(), isGLSL(), lintGLSL(), shaderLint()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `ai-loading.tsx`, `switch-button.tsx`, `about-view.tsx`, `ai-input-search.tsx`, `model.tsx`, `package.json`, `ai-send.tsx`, `type-writer.tsx`, `desktop-container.tsx`, `ai-tool-calls.tsx`, `rain-glass-background.tsx`, `dependencies`, `graveyard-view.tsx`, `layout.tsx`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
+- **Why does `lib()` connect `lib` to `consistency.mjs`?**
+  _High betweenness centrality (0.089) - this node is a cross-community bridge._
 - **Are the 51 inferred relationships involving `lib()` (e.g. with `arrive()` and `audit()`) actually correct?**
   _`lib()` has 51 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `{ color, normalizePalette, readPalette, GLSL_LIB }` to the rest of the system?**
   _1 weakly-connected nodes found - possible missing edges._
 - **Should `lib` be split into smaller, more focused modules?**
   _Cohesion score 0.05791505791505792 - nodes in this community are weakly interconnected._
-- **Why does `lib()` connect `lib` to `consistency.mjs`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `ai-loading.tsx`, `about-view.tsx`, `dropdown-menu.tsx`, `ai-prompt.tsx`, `model.tsx`, `ai-send.tsx`, `react`, `type-writer.tsx`, `desktop-container.tsx`, `ai-tool-calls.tsx`, `ai-input-search.tsx`, `rain-glass-background.tsx`, `package.json`, `graveyard-view.tsx`, `layout.tsx`?**
+  _High betweenness centrality (0.088) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `shader()` (e.g. with `fx.js` and `draw()`) actually correct?**
   _`shader()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `shared.js` be split into smaller, more focused modules?**

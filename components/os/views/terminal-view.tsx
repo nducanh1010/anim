@@ -9,6 +9,7 @@ import { ContactCard } from './terminal/contact-card';
 import { BlueprintCard } from './terminal/blueprint-card';
 import TypewriterTitle from '@/components/kokonutui/type-writer';
 import AISend, { DraftEmail } from '@/components/kokonutui/ai-send';
+import { sendEmailDraft } from '@/lib/emailjs';
 import AIToolCalls, { ToolCallItem } from '@/components/kokonutui/ai-tool-calls';
 import AI_Input_Search, { SearchTool, SearchSource } from '@/components/kokonutui/ai-input-search';
 import { FileText, Telescope, Globe, Lightbulb } from 'lucide-react';
@@ -363,7 +364,7 @@ export function TerminalView() {
 
   // Handle final send from @kokonutui/ai-send
   const handleSendBrief = async (draft: DraftEmail) => {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await sendEmailDraft(draft);
 
     addBotMessage(
       `Brief sent to Anh at ngn.ducanhwork@gmail.com.\n\n• Subject: ${draft.subject}\n• From: ${draft.from}\n\nHe usually reviews new inquiries and replies within a few hours.`
