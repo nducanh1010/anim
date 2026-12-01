@@ -235,9 +235,9 @@
     "semantic_hash": ""
   },
   "components/os/dock.tsx": {
-    "mtime": 1796065197.5395446,
-    "seen": 1796065300.7632995,
-    "ast_hash": "6cd2d2885aad0c1293ab81ab3561780d",
+    "mtime": 1796135075.1245217,
+    "seen": 1796135129.2960203,
+    "ast_hash": "9472edfff377219cdfae83ed709d8469",
     "semantic_hash": ""
   },
   "components/os/top-menu-bar.tsx": {
@@ -499,8 +499,8 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1796056422.8135736,
-    "seen": 1796057011.9515555,
+    "mtime": 1796135048.9563787,
+    "seen": 1796135129.2960203,
     "ast_hash": "2bf6357e9984802df9b967be812fb783",
     "semantic_hash": ""
   },
@@ -985,9 +985,9 @@
     "semantic_hash": ""
   },
   "components.json": {
-    "mtime": 1795620152.8684866,
-    "seen": 1796041920.4175863,
-    "ast_hash": "94f4b7fd6d7765a153e1bb1416ba0531",
+    "mtime": 1796134821.5998557,
+    "seen": 1796135129.2955132,
+    "ast_hash": "61eabda3b137d9be3ae7cd6a109f6eb4",
     "semantic_hash": ""
   },
   "components/ui/button.tsx": {
@@ -11400,9 +11400,15 @@
     "ast_hash": "ec49df8676b0c7e5ace60dc2448c3a1b",
     "semantic_hash": ""
   },
+  "components/Dock.tsx": {
+    "mtime": 1796134987.177963,
+    "seen": 1796135129.2955132,
+    "ast_hash": "2058af2dd73ef13742e3f743cc038a97",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1796044573.3053894,
-    "seen": 1796044745.293824,
+    "mtime": 1796135050.0677497,
+    "seen": 1796135129.4154956,
     "ast_hash": "c2b3cb80c53e90e97345168cdf7a2727",
     "semantic_hash": ""
   }

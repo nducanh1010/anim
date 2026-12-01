@@ -1,139 +1,137 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
+import ReactBitsDock, { DockItemData } from '@/components/Dock';
 import { useWindowManager } from '@/lib/os/window-context';
 import { WindowId } from '@/lib/os/types';
 
-interface DockItemProps {
-  id?: WindowId;
-  label: string;
-  iconPath: string;
-  isOpen?: boolean;
-  hasIndicator?: boolean;
-  onClick?: () => void;
-  href?: string;
-}
-
-function DockItem({
-  label,
-  iconPath,
-  onClick,
-  href,
-}: DockItemProps) {
-  const iconElement = (
+function DockIconImage({ src, alt }: { src: string; alt: string }) {
+  return (
     <Image
-      src={iconPath}
-      alt={label}
-      width={40}
-      height={40}
+      src={src}
+      alt={alt}
+      width={68}
+      height={68}
       className="w-full h-full object-contain drop-shadow-md select-none pointer-events-none"
     />
-  );
-
-  return (
-    <div className="relative flex flex-col items-center group">
-      {/* 
-        Impeccable Tooltip — Origin-aware, frosted material, WCAG AAA contrast in both Light & Dark themes.
-        Visible on desktop hover; hidden on mobile touch devices.
-      */}
-      <div className="hidden sm:block absolute -top-10 px-2 py-0.5 rounded-md text-[11px] font-sans font-medium tracking-tight bg-surface-0/95 dark:bg-surface-1/95 text-ink-strong dark:text-white border border-rule/60 dark:border-white/15 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.2)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.5)] pointer-events-none opacity-0 translate-y-1 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-150 ease-out whitespace-nowrap z-50">
-        {label}
-        {/* Tooltip bottom pointer arrow */}
-        <div className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-1.5 h-1.5 rotate-45 bg-surface-0/95 dark:bg-surface-1/95 border-r border-b border-rule/60 dark:border-white/15" />
-      </div>
-
-      {/* Dock Icon Button or External Link */}
-      {href ? (
-        <a
-          href={href}
-          {...(href.startsWith('mailto:')
-            ? {}
-            : { target: '_blank', rel: 'noopener noreferrer' })}
-          className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center p-0.5 rounded-xl transition-transform duration-100 ease-out hover:scale-105 active:scale-90 outline-none"
-          aria-label={label}
-        >
-          {iconElement}
-        </a>
-      ) : (
-        <button
-          onClick={onClick}
-          className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center p-0.5 rounded-xl transition-transform duration-100 ease-out hover:scale-105 active:scale-90 outline-none cursor-pointer"
-          aria-label={`Open ${label}`}
-        >
-          {iconElement}
-        </button>
-      )}
-    </div>
   );
 }
 
 export function Dock() {
-  const { toggleWindow, windows } = useWindowManager();
+  const { toggleWindow, openWindow, closeWindow, focusWindow, windows } = useWindowManager();
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  const [isMobile, setIsMobile] = useState(false);
 
-  const isWorksOpen = windows.works?.isOpen && !windows.works?.isMinimized;
-  const isAboutOpen = windows.about?.isOpen && !windows.about?.isMinimized;
-  const isMailOpen = windows.mail?.isOpen && !windows.mail?.isMinimized;
-  const isTerminalOpen = windows.terminal?.isOpen && !windows.terminal?.isMinimized;
-  const isGraveyardOpen = windows.graveyard?.isOpen && !windows.graveyard?.isMinimized;
+  // Sync Dock theme with root <html> `.dark` class
+  useEffect(() => {
+    const root = document.documentElement;
+    const syncTheme = () => {
+      setTheme(root.classList.contains('dark') ? 'dark' : 'light');
+    };
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
+
+  // Track mobile viewport to size dock neatly below mobile window bottom margin
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const isWindowOpen = (id: WindowId) =>
+    Boolean(windows[id]?.isOpen && !windows[id]?.isMinimized);
+
+  const windowMenu = (id: WindowId) => {
+    const open = isWindowOpen(id);
+    return open
+      ? [
+          { label: 'Bring to Front', onClick: () => focusWindow(id) },
+          { separator: true },
+          { label: 'Close Window', onClick: () => closeWindow(id) },
+        ]
+      : [{ label: 'Open', onClick: () => openWindow(id) }];
+  };
+
+  const items: DockItemData[] = [
+    {
+      label: 'Works',
+      icon: <DockIconImage src="/images/Gallery.avif" alt="Works" />,
+      active: isWindowOpen('works'),
+      onClick: () => toggleWindow('works'),
+      menu: windowMenu('works'),
+    },
+    {
+      label: 'About me',
+      icon: <DockIconImage src="/images/Note.avif" alt="About me" />,
+      active: isWindowOpen('about'),
+      onClick: () => toggleWindow('about'),
+      menu: windowMenu('about'),
+    },
+    {
+      label: 'Mail',
+      icon: <DockIconImage src="/images/Mail.avif" alt="Mail" />,
+      active: isWindowOpen('mail'),
+      onClick: () => toggleWindow('mail'),
+      menu: windowMenu('mail'),
+    },
+    {
+      label: 'Telegram',
+      icon: <DockIconImage src="/icons/dock/telegram.svg" alt="Telegram" />,
+      onClick: () => window.open('https://t.me/ducanhnh', '_blank', 'noopener,noreferrer'),
+      menu: [
+        {
+          label: 'Open Telegram',
+          onClick: () => window.open('https://t.me/ducanhnh', '_blank', 'noopener,noreferrer'),
+        },
+        {
+          label: 'Copy @ducanhnh',
+          onClick: () => navigator.clipboard?.writeText('@ducanhnh'),
+        },
+      ],
+    },
+    {
+      label: 'Terminal.app',
+      icon: <DockIconImage src="/images/terminal.png" alt="Terminal.app" />,
+      active: isWindowOpen('terminal'),
+      onClick: () => toggleWindow('terminal'),
+      menu: windowMenu('terminal'),
+    },
+    { separator: true },
+    {
+      label: 'Bin of ideas',
+      icon: <DockIconImage src="/images/Bin.avif" alt="Bin of ideas" />,
+      active: isWindowOpen('graveyard'),
+      onClick: () => toggleWindow('graveyard'),
+      menu: windowMenu('graveyard'),
+    },
+  ];
 
   return (
-    <footer
-      className="fixed bottom-[max(0.625rem,env(safe-area-inset-bottom))] sm:bottom-3 left-1/2 -translate-x-1/2 z-40 flex flex-row items-center sm:items-end gap-1.5 p-1.5 sm:px-3 sm:py-1.5 rounded-2xl bg-surface-0/85 dark:bg-[#121212]/85 backdrop-blur-2xl border border-rule/50 dark:border-white/10 shadow-[0_20px_48px_-8px_rgba(0,0,0,0.35)] dark:shadow-[0_24px_56px_-8px_rgba(0,0,0,0.65)] select-none max-w-[calc(100vw-1.5rem)]"
-    >
-      {/* Works — Projects */}
-      <DockItem
-        id="works"
-        label="Works"
-        iconPath="/images/Gallery.avif"
-        isOpen={isWorksOpen}
-        onClick={() => toggleWindow('works')}
-      />
-
-      {/* About — Profile */}
-      <DockItem
-        id="about"
-        label="About me"
-        iconPath="/images/Note.avif"
-        isOpen={isAboutOpen}
-        onClick={() => toggleWindow('about')}
-      />
-
-      {/* Mail — AI Send Window */}
-      <DockItem
-        id="mail"
-        label="Mail"
-        iconPath="/images/Mail.avif"
-        isOpen={isMailOpen}
-        onClick={() => toggleWindow('mail')}
-      />
-
-      {/* Telegram — Chat contact */}
-      <DockItem
-        label="Telegram"
-        iconPath="/icons/dock/telegram.svg"
-        href="https://t.me/ducanhnh"
-      />
-
-      {/* Terminal — zsh */}
-      <DockItem
-        id="terminal"
-        label="Terminal.app"
-        iconPath="/images/terminal.png"
-        isOpen={isTerminalOpen}
-        onClick={() => toggleWindow('terminal')}
-      />
-
-      <div className="w-px h-5 bg-rule/50 dark:bg-white/10 mx-0.5 self-center" />
-
-      {/* Bin of ideas (The Graveyard) */}
-      <DockItem
-        id="graveyard"
-        label="Bin of ideas"
-        iconPath="/images/Bin.avif"
-        isOpen={isGraveyardOpen}
-        onClick={() => toggleWindow('graveyard')}
-      />
-    </footer>
+    <ReactBitsDock
+      items={items}
+      position="bottom"
+      theme={theme}
+      baseItemSize={isMobile ? 38 : 44}
+      magnification={isMobile ? 48 : 66}
+      distance={isMobile ? 110 : 170}
+      panelHeight={isMobile ? 52 : 60}
+      gap={isMobile ? 6 : 8}
+      roundness={0.55}
+      spring={{ mass: 0.1, stiffness: 170, damping: 14 }}
+      bounce={true}
+      tiles={false}
+      showLabels={!isMobile}
+      showIndicators={false}
+      style={{
+        zIndex: 80,
+        bottom: 'max(10px, env(safe-area-inset-bottom))',
+      }}
+    />
   );
 }
