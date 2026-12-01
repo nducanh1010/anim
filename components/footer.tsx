@@ -4,7 +4,8 @@ import { usePathname } from 'next/navigation';
 
 const links: { href: string; label: string }[] = [
   { href: "/rss.xml", label: "rss" },
-  { href: "https://github.com/ducanh", label: "github" },
+  { href: "https://github.com/nducanh1010", label: "github" },
+  { href: "https://t.me/ducanhnh", label: "telegram" },
   { href: "mailto:ngn.ducanhwork@gmail.com", label: "email" },
 ];
 

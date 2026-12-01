@@ -118,10 +118,10 @@ export function AboutView() {
             {/* Lead Statement — tasteskill plain engineering copy */}
             <div className="space-y-3">
               <p className="text-[14.5px] sm:text-[15.5px] leading-relaxed text-ink-strong dark:text-zinc-100 font-normal tracking-[-0.01em]">
-                <strong className="font-semibold text-ink-strong dark:text-white">Frontend engineer in Hanoi.</strong> I build production web apps with Next.js, Vue 3, and Angular, along with cross-platform mobile mini-apps using ByteDance Lynx.
+                <strong className="font-semibold text-ink-strong dark:text-white">Frontend Engineer based in Hanoi.</strong> I build interfaces across three areas: native cross-platform mini-apps with ByteDance Lynx, real-time telecom fault management platforms with Angular &amp; RxJS, and web applications with Next.js and Vue 3.
               </p>
               <p className="text-[13.5px] sm:text-[14px] leading-relaxed text-ink-mute dark:text-zinc-400">
-                Experienced in real-time telecom dashboards, offline-resilient UI state, and mobile web safe-area handling.
+                Focused on solid mobile viewport physics, clean state architecture, and systems that stay reliable when network connections drop.
               </p>
             </div>
 
@@ -154,7 +154,7 @@ export function AboutView() {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
                 <div>
                   <h2 className="text-lg sm:text-xl font-bold text-ink-strong dark:text-white">
-                    Nguyễn Đức Anh
+                    Duc Anh Nguyen
                   </h2>
                   <p className="text-xs sm:text-[13px] font-medium text-ink-mute dark:text-zinc-300 mt-0.5">
                     Frontend Developer — ReactJS / Lynx / Next.js / Angular / Vue
@@ -216,22 +216,22 @@ export function AboutView() {
                   </div>
                   <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
                     <li>
-                      Built configuration flows for alarm notifications, dispatch rules, and SMS alerts sent to on-duty engineers.
+                      Built the alarm notification rules, group settings, and SMS dispatch history for on-duty engineers, plus a manual dispatch flow.
                     </li>
                     <li>
-                      Built regional and provincial dashboards to monitor telecom connectivity drops in real time.
+                      Built the alarm dashboard with province and regional drill-downs to track connectivity drops.
                     </li>
                     <li>
-                      Developed shift dashboards with KPI tracking and one-click ticket generation from incoming alarms.
+                      Built the shift dashboard with shift-scoped KPIs and automatic ticket creation from incoming alarms.
                     </li>
                     <li>
-                      Built report modules for cells, RRUs, and sites, with fast Excel and CSV export.
+                      Built the report modules for alarms, cells, RRUs, sites, and hardware with Excel and CSV export, verified against production data.
                     </li>
                     <li>
-                      Worked on the live alert table with color-coded severity levels and inline actions for comments and ticket creation.
+                      Worked on the realtime alert table and incident tickets, adding severity colors and quick actions (comment, edit, escalate).
                     </li>
                     <li>
-                      Maintained repo-level agent rules and development workflows with Claude Code.
+                      Used Claude Code with custom repo-level agent rules for daily development.
                     </li>
                   </ul>
                 </div>
@@ -255,13 +255,13 @@ export function AboutView() {
                   </div>
                   <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
                     <li>
-                      Built bill payment mini-apps (utilities, telecom top-up) using ByteDance Lynx with native mobile rendering.
+                      Built the autopay mini-app with ByteDance Lynx (rendering native components instead of the DOM) for mobile top-up, electricity, and water bill payment.
                     </li>
                     <li>
-                      Handled keyboard avoidance and device safe areas on payment confirmation screens to prevent input cutoff.
+                      Handled keyboard avoidance and device safe areas in payment confirmation sheets so they stay usable on small screens.
                     </li>
                     <li>
-                      Built MyTV subscription landing page with Next.js and Zustand for package browsing and checkout inside SuperApp WebView.
+                      Built the MyTV subscription landing page with Next.js and Zustand for package browsing and checkout inside the SuperApp WebView.
                     </li>
                   </ul>
                 </div>
@@ -285,10 +285,10 @@ export function AboutView() {
                   </div>
                   <ul className="text-[12.5px] text-ink-mute dark:text-zinc-400 space-y-1 list-disc list-inside leading-relaxed pt-1">
                     <li>
-                      Built and maintained Omni Channel admin CMS and BI dashboards for data lake queries and ticket management.
+                      Built and maintained the Omni Channel admin CMS and BI dashboard for data exploration, data lake integration, and ticket views.
                     </li>
                     <li>
-                      Built public marketing sites and a custom admin dashboard using Vue 3 and Nuxt.
+                      Built second-brand web properties and CMS using Vue 3 and Nuxt for public pages and a custom Vue admin panel.
                     </li>
                   </ul>
                 </div>
@@ -408,6 +408,16 @@ export function AboutView() {
                 className="px-3 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] active:scale-95 transition-all flex items-center gap-1"
               >
                 <span>LinkedIn</span>
+                <span className="text-ink-mute dark:text-zinc-500">&rarr;</span>
+              </a>
+
+              <a
+                href="https://t.me/ducanhnh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-rule/60 dark:border-white/20 hover:bg-ink/[0.04] dark:hover:bg-white/[0.08] active:scale-95 transition-all flex items-center gap-1"
+              >
+                <span>Telegram</span>
                 <span className="text-ink-mute dark:text-zinc-500">&rarr;</span>
               </a>
 

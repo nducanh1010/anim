@@ -82,14 +82,28 @@ export function DesktopProjectItem({
         className="relative p-0.5 rounded-[4px] border border-white/50 bg-black/25 pointer-events-none"
       >
         <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-[3px] overflow-hidden pointer-events-none">
-          <Image
-            src={image}
-            alt={title}
-            fill
-            draggable={false}
-            className="object-cover pointer-events-none select-none"
-            sizes="120px"
-          />
+          {image ? (
+            <Image
+              src={image}
+              alt={title}
+              fill
+              draggable={false}
+              className="object-cover pointer-events-none select-none"
+              sizes="120px"
+            />
+          ) : (
+            <div className="w-full h-full bg-[#161b22] border border-white/10 flex flex-col items-center justify-center p-2 text-center select-none">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-accent font-semibold">
+                SYSTEM
+              </div>
+              <div className="text-[9px] font-mono text-white/70 mt-1 max-w-[70px] truncate">
+                {filename.split('.').pop()?.toUpperCase() || 'SPEC'}
+              </div>
+              <div className="text-[8px] font-mono text-white/40 mt-1">
+                INTERNAL
+              </div>
+            </div>
+          )}
         </div>
       </motion.div>
 

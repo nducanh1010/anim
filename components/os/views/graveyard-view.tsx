@@ -8,7 +8,7 @@ import { GRAVEYARD_PROJECTS, GraveyardProject } from '@/lib/os/graveyard-data';
 export function GraveyardView() {
   const [filter, setFilter] = useState<string>('All');
 
-  const categories = ['All', 'No PMF', 'Scope Creep', 'Overengineering', 'Economic Death'];
+  const categories = ['All', 'Archived', 'Platform Ban', 'Architecture Pivot'];
   const filtered =
     filter === 'All'
       ? GRAVEYARD_PROJECTS
@@ -97,7 +97,7 @@ export function GraveyardView() {
               <div className="mt-3.5 pt-3 border-t border-rule/40">
                 <span className="text-[10px] uppercase font-mono tracking-wider text-red-500/90 font-semibold flex items-center gap-1.5 mb-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
-                  Why it failed:
+                  Why this was shelved (Post-Mortem):
                 </span>
 
                 <SpoilerText

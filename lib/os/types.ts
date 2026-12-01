@@ -3,10 +3,11 @@ export type WindowId =
   | "about"
   | "journal"
   | "terminal"
-  | "kinetic-type"
-  | "spatial-studio"
-  | "fluid-canvas"
-  | "fintech-system"
+  | "mail"
+  | "miniapp-gds"
+  | "nfm-telecom"
+  | "bi-dashboard"
+  | "ai-camera-web"
   | "graveyard"
   | (string & {});
 
@@ -64,7 +65,7 @@ export const INITIAL_WINDOWS: Record<WindowId, WindowConfig> = {
   },
   about: {
     id: "about",
-    title: "Information about: Nguyễn Đức Anh, ngn.ducanhwork@gmail.com",
+    title: "Information about: Duc Anh Nguyen, ngn.ducanhwork@gmail.com",
     label: "About me",
     iconName: "file-text",
     defaultPosition: { x: 120, y: 70 },
@@ -92,43 +93,53 @@ export const INITIAL_WINDOWS: Record<WindowId, WindowConfig> = {
     minSize: { width: 560, height: 440 },
     initiallyOpen: true,
   },
-  "kinetic-type": {
-    id: "kinetic-type",
-    title: "Kinetic Type.jpg — Preview",
-    label: "Kinetic Type",
+  mail: {
+    id: "mail",
+    title: "Mail — Compose Message",
+    label: "Mail",
+    iconName: "mail",
+    defaultPosition: { x: 300, y: 70 },
+    defaultSize: { width: 620, height: 570 },
+    minSize: { width: 460, height: 440 },
+    initiallyOpen: false,
+  },
+  "miniapp-gds": {
+    id: "miniapp-gds",
+    title: "MyTV_MiniApp.tsx — Preview",
+    label: "MyTV MiniApp",
     iconName: "image",
-    defaultPosition: { x: 400, y: 70 },
-    defaultSize: { width: 540, height: 500 },
+    defaultPosition: { x: 380, y: 70 },
+    defaultSize: { width: 560, height: 520 },
     minSize: { width: 380, height: 340 },
     initiallyOpen: false,
   },
-  "spatial-studio": {
-    id: "spatial-studio",
-    title: "Spatial Studio.png — Preview",
-    label: "Spatial Studio",
-    iconName: "image",
-    defaultPosition: { x: 470, y: 110 },
-    defaultSize: { width: 540, height: 500 },
+  "nfm-telecom": {
+    id: "nfm-telecom",
+    title: "nFM_Core.ts — Telecom Alarm Spec",
+    label: "nFM Core",
+    iconName: "file-text",
+    defaultPosition: { x: 440, y: 95 },
+    defaultSize: { width: 560, height: 520 },
     minSize: { width: 380, height: 340 },
     initiallyOpen: false,
   },
-  "fluid-canvas": {
-    id: "fluid-canvas",
-    title: "Fluid Canvas.jpg — Preview",
-    label: "Fluid Canvas",
+  "bi-dashboard": {
+    id: "bi-dashboard",
+    title: "Omni_BI.vue — Preview",
+    label: "Omni BI",
     iconName: "image",
-    defaultPosition: { x: 340, y: 130 },
-    defaultSize: { width: 540, height: 500 },
+    defaultPosition: { x: 320, y: 120 },
+    defaultSize: { width: 560, height: 520 },
     minSize: { width: 380, height: 340 },
     initiallyOpen: false,
   },
-  "fintech-system": {
-    id: "fintech-system",
-    title: "Fintech System.png — Preview",
-    label: "Fintech System",
-    iconName: "image",
-    defaultPosition: { x: 260, y: 90 },
-    defaultSize: { width: 540, height: 500 },
+  "ai-camera-web": {
+    id: "ai-camera-web",
+    title: "AICamera_Portal.vue — Edge Camera Portal",
+    label: "AI Camera Portal",
+    iconName: "file-text",
+    defaultPosition: { x: 280, y: 100 },
+    defaultSize: { width: 560, height: 520 },
     minSize: { width: 380, height: 340 },
     initiallyOpen: false,
   },

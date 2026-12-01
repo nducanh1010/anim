@@ -467,20 +467,40 @@ code:not(pre code) {
   }
 }
 
-/* Minimal macOS-style scrollbar */
+/* Visible, polished macOS-style scrollbar for all scrollable containers */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(130, 130, 130, 0.45) transparent;
+}
+
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--ink-faint);
+  background: rgba(130, 130, 130, 0.4);
   border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-mute);
+  background: rgba(130, 130, 130, 0.7);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 @layer base {

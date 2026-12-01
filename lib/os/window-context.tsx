@@ -181,34 +181,16 @@ export function WindowProvider({ children }: { children: React.ReactNode }) {
 
   const toggleWindow = useCallback(
     (id: WindowId) => {
-      setWindows((prev) => {
-        const target = prev[id];
-        if (!target) return prev;
+      const target = windows[id];
+      if (!target) return;
 
-        if (!target.isOpen) {
-          // Open and focus
-          openWindow(id);
-          return prev;
-        }
-
-        if (target.isMinimized) {
-          // Unminimize and focus
-          focusWindow(id);
-          return prev;
-        }
-
-        if (activeWindowId === id) {
-          // Already active, minimize it
-          minimizeWindow(id);
-          return prev;
-        }
-
-        // Open but not active -> focus it
-        focusWindow(id);
-        return prev;
-      });
+      if (target.isOpen && !target.isMinimized) {
+        closeWindow(id);
+      } else {
+        openWindow(id);
+      }
     },
-    [activeWindowId, focusWindow, openWindow, minimizeWindow]
+    [windows, closeWindow, openWindow]
   );
 
   const updateWindowPosition = useCallback((id: WindowId, position: { x: number; y: number }) => {
